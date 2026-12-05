@@ -239,6 +239,10 @@ When enabled, the root directory canonicalization at startup is skipped. This al
 
 Enable markdown content negotiation. When a client sends `Accept: text/markdown`, serve `.md` or `.html.md` files if available. See [Markdown Content Negotiation](../features/markdown-content-negotiation.md) for details. Default `false`.
 
+## SERVER_IMAGE_NEGOTIATION
+
+Enable image format negotiation. A request for a JPEG, PNG or GIF image is served from its `.avif` or `.webp` variant next to it (e.g. `photo.jpg.avif`) when the client's `Accept` header explicitly lists that format. See [Image Format Negotiation](../features/image-negotiation.md) for details. Default `false`.
+
 ## SERVER_TEXT_CHARSET
 
 Set a default `charset=utf-8` parameter on limited set of `text` responses that don't already have one. See [Default Charset for Text Responses](../features/text-charset.md) for details. Default `true`; set to `false` to disable.

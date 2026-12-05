@@ -63,6 +63,7 @@ SWS is designed to be **simple by default, powerful when needed**. You can point
 | [**Blocking Threads**](./features/blocking-threads)                             | Reserve threads for blocking I/O to keep the event loop responsive.                                  |
 | [**In-Memory Cache**](./features/memory-cache)                                  | Cache frequently accessed files in RAM with configurable TTL and capacity for even faster responses. |
 | [**Markdown Content Negotiation**](./features/markdown-content-negotiation)     | Serve Markdown sources to clients that ask for `text/markdown` in the `Accept` header.               |
+| [**Image Format Negotiation**](./features/image-negotiation)                    | Serve AVIF or WebP versions of JPEG, PNG and GIF images to clients that ask for them in `Accept`.    |
 | [**Default Charset for Text Responses**](./features/text-charset)               | Set a fallback charset (e.g. `utf-8`) for text-based content types.                                  |
 | [**Open in Browser**](./features/open-browser)                                  | Open the server URL in the default web browser on startup.                                           |
 | [**Man Pages & Shell Completions**](./features/man-pages-completions)           | Built-in `--help`, man page, and shell completions for Bash, Zsh, Fish, and PowerShell.              |

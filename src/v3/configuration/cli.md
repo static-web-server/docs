@@ -134,6 +134,8 @@ Options:
           Resolve the web root directory at request time rather than at startup, allowing symlinked root directories to be swapped at runtime [env: SERVER_USE_RELATIVE_ROOT=] [default: false] [possible values: true, false]
       --accept-markdown [<ACCEPT_MARKDOWN>]
           Enable markdown content negotiation. When a client sends Accept: text/markdown, serve .md or .html.md files if available [env: SERVER_ACCEPT_MARKDOWN=] [default: false] [possible values: true, false]
+      --image-negotiation [<IMAGE_NEGOTIATION>]
+          Enable image format negotiation. A request for a JPEG, PNG or GIF image is served from its `.avif` or `.webp` variant next to it (e.g. `photo.jpg.avif`) when the client's Accept header explicitly lists that format [env: SERVER_IMAGE_NEGOTIATION=] [default: false] [possible values: true, false]
       --text-charset [<TEXT_CHARSET>]
           Set a default `charset=utf-8` parameter on limited set of `text` responses that don't already have one [env: SERVER_TEXT_CHARSET=] [default: true] [possible values: true, false]
       --health [<HEALTH>]

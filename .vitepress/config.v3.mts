@@ -77,6 +77,7 @@ export const v3: DefaultTheme.Config = {
           { text: 'Open in Browser', link: '/v3/features/open-browser' },
           { text: 'Man Pages and Shell Completions', link: '/v3/features/man-pages-completions' },
           { text: 'Markdown Content Negotiation', link: '/v3/features/markdown-content-negotiation' },
+          { text: 'Image Format Negotiation', link: '/v3/features/image-negotiation' },
           { text: 'Default Charset for Text Responses', link: '/v3/features/text-charset' },
         ]
       },
