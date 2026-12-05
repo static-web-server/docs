@@ -145,6 +145,9 @@ metrics = false
 #### Markdown content negotiation
 accept-markdown = false
 
+#### Image format negotiation
+image-negotiation = false
+
 #### Default charset for text responses
 text-charset = true
 
