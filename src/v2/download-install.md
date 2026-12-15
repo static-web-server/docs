@@ -5,7 +5,7 @@ outline: deep
 
 # Download and Install
 
-Latest **v2.44.3** release `2026-11-15` ([changelog](https://github.com/static-web-server/static-web-server/releases/tag/v2.44.3), [sha256sum](https://github.com/static-web-server/static-web-server/releases/download/v2.44.3/static-web-server-v2.44.3-SHA256SUM))
+Latest **v2.44.4** release `2026-12-15` ([changelog](https://github.com/static-web-server/static-web-server/releases/tag/v2.44.4), [sha256sum](https://github.com/static-web-server/static-web-server/releases/download/v2.44.4/static-web-server-v2.44.4-SHA256SUM))
 
 <style scoped>
 .featured-downloads {
@@ -53,15 +53,15 @@ html.dark .featured-downloads a:hover {
 
 <div class="featured-downloads">
     <a class="sws-btn sws-btn-ghost"
-        href="https://github.com/static-web-server/static-web-server/releases/download/v2.44.3/static-web-server-v2.44.3-x86_64-unknown-linux-gnu.tar.gz"><img src="/assets/linux.svg" alt="Linux" width="24" height="24"> Linux
+        href="https://github.com/static-web-server/static-web-server/releases/download/v2.44.4/static-web-server-v2.44.4-x86_64-unknown-linux-gnu.tar.gz"><img src="/assets/linux.svg" alt="Linux" width="24" height="24"> Linux
         x64</a> <a class="sws-btn sws-btn-ghost"
-        href="https://github.com/static-web-server/static-web-server/releases/download/v2.44.3/static-web-server-v2.44.3-x86_64-apple-darwin.tar.gz"><img src="/assets/macos.svg" alt="macOS" width="24" height="24"> macOS
+        href="https://github.com/static-web-server/static-web-server/releases/download/v2.44.4/static-web-server-v2.44.4-x86_64-apple-darwin.tar.gz"><img src="/assets/macos.svg" alt="macOS" width="24" height="24"> macOS
         x64</a>
     <a class="sws-btn sws-btn-ghost"
-        href="https://github.com/static-web-server/static-web-server/releases/download/v2.44.3/static-web-server-v2.44.3-x86_64-pc-windows-msvc.zip"><img src="/assets/windows.svg" alt="Windows" width="24" height="24"> Windows
+        href="https://github.com/static-web-server/static-web-server/releases/download/v2.44.4/static-web-server-v2.44.4-x86_64-pc-windows-msvc.zip"><img src="/assets/windows.svg" alt="Windows" width="24" height="24"> Windows
         x64</a>
     <a class="sws-btn sws-btn-ghost"
-        href="https://github.com/static-web-server/static-web-server/releases/download/v2.44.3/static-web-server-v2.44.3-x86_64-unknown-freebsd.tar.gz"><img src="/assets/freebsd.svg" alt="FreeBSD" width="24" height="24"> FreeBSD
+        href="https://github.com/static-web-server/static-web-server/releases/download/v2.44.4/static-web-server-v2.44.4-x86_64-unknown-freebsd.tar.gz"><img src="/assets/freebsd.svg" alt="FreeBSD" width="24" height="24"> FreeBSD
         x64</a>
 </div>
 
@@ -96,7 +96,7 @@ wget --https-only --secure-protocol=TLSv1_2 -qO- https://get.static-web-server.n
 Alternatively, you can install a specific version of SWS to a custom location by setting environment variables.
 
 ```sh
-export SWS_INSTALL_VERSION="2.44.3" # full list at https://github.com/static-web-server/static-web-server/tags
+export SWS_INSTALL_VERSION="2.44.4" # full list at https://github.com/static-web-server/static-web-server/tags
 export SWS_INSTALL_DIR="~/.local/bin"
 curl --proto '=https' --tlsv1.2 -sSfL https://get.static-web-server.net | sh
 ```
@@ -183,85 +183,85 @@ Pre-compiled binaries are grouped by CPU architectures or features, depending on
 
 ### x86_64
 
-- [static-web-server-v2.44.3-x86_64-apple-darwin.tar.gz](https://github.com/static-web-server/static-web-server/releases/download/v2.44.3/static-web-server-v2.44.3-x86_64-apple-darwin.tar.gz)<br>
-<small>**SHA256SUM:** `0db04b0f885f7329ff229533d6d3ba300527e97fd81205d6bf5bd5ce9e1c7870`</small>
-- [static-web-server-v2.44.3-x86_64-pc-windows-gnu.zip](https://github.com/static-web-server/static-web-server/releases/download/v2.44.3/static-web-server-v2.44.3-x86_64-pc-windows-gnu.zip)<br>
-<small>**SHA256SUM:** `1f778d21779151f368ece32c24eab9bbde7299773e77c6f97cd6f3e5d699d3a2`</small>
-- [static-web-server-v2.44.3-x86_64-pc-windows-msvc.zip](https://github.com/static-web-server/static-web-server/releases/download/v2.44.3/static-web-server-v2.44.3-x86_64-pc-windows-msvc.zip)<br>
-<small>**SHA256SUM:** `105429b8e86af80f2a73f14c146fc79961252265d30136de3c2b58c97f6104e0`</small>
-- [static-web-server-v2.44.3-x86_64-unknown-freebsd.tar.gz](https://github.com/static-web-server/static-web-server/releases/download/v2.44.3/static-web-server-v2.44.3-x86_64-unknown-freebsd.tar.gz)<br>
-<small>**SHA256SUM:** `aee1a46a2f5df817765608b90da24acf838e53176a13a290fc3be0183ea5ea29`</small>
-- [static-web-server-v2.44.3-x86_64-unknown-linux-gnu.tar.gz](https://github.com/static-web-server/static-web-server/releases/download/v2.44.3/static-web-server-v2.44.3-x86_64-unknown-linux-gnu.tar.gz)<br>
-<small>**SHA256SUM:** `fb996f02936fc795026ae63b7027b9ab00b5389ff3a760f2ae2f3ca9a4a029b5`</small>
-- [static-web-server-v2.44.3-x86_64-unknown-linux-musl.tar.gz](https://github.com/static-web-server/static-web-server/releases/download/v2.44.3/static-web-server-v2.44.3-x86_64-unknown-linux-musl.tar.gz)<br>
-<small>**SHA256SUM:** `d97a9c74be2e547c80669bcf797c1254fb3d4bac92600967081dc60f594ce30a`</small>
-- [static-web-server-v2.44.3-x86_64-unknown-netbsd.tar.gz](https://github.com/static-web-server/static-web-server/releases/download/v2.44.3/static-web-server-v2.44.3-x86_64-unknown-netbsd.tar.gz)<br>
-<small>**SHA256SUM:** `341a55a1684ce6132357e6970d20ba39ac1134bff6591d6508bbb7a12a467616`</small>
-- [static-web-server-v2.44.3-x86_64-unknown-illumos.tar.gz](https://github.com/static-web-server/static-web-server/releases/download/v2.44.3/static-web-server-v2.44.3-x86_64-unknown-illumos.tar.gz)<br>
-<small>**SHA256SUM:** `1772fa3694fd0fe4bdd2058d90b2b540017b611d2c4522710fd5239acd5a9cb7`</small>
+- [static-web-server-v2.44.4-x86_64-apple-darwin.tar.gz](https://github.com/static-web-server/static-web-server/releases/download/v2.44.4/static-web-server-v2.44.4-x86_64-apple-darwin.tar.gz)<br>
+<small>**SHA256SUM:** `a2f8588f17d0f67e97e7edbaef88cceec3b3cc1a59afe95a8ff065edf36e4982`</small>
+- [static-web-server-v2.44.4-x86_64-pc-windows-gnu.zip](https://github.com/static-web-server/static-web-server/releases/download/v2.44.4/static-web-server-v2.44.4-x86_64-pc-windows-gnu.zip)<br>
+<small>**SHA256SUM:** `0826d46f62c98664ed50276cba9ea07cc5e06b7419f6e67b4f904328965ed097`</small>
+- [static-web-server-v2.44.4-x86_64-pc-windows-msvc.zip](https://github.com/static-web-server/static-web-server/releases/download/v2.44.4/static-web-server-v2.44.4-x86_64-pc-windows-msvc.zip)<br>
+<small>**SHA256SUM:** `6ff0d3b54a85a95e64604061043c73cd2c0ba11082ea9ebd1c9d1e0879746237`</small>
+- [static-web-server-v2.44.4-x86_64-unknown-freebsd.tar.gz](https://github.com/static-web-server/static-web-server/releases/download/v2.44.4/static-web-server-v2.44.4-x86_64-unknown-freebsd.tar.gz)<br>
+<small>**SHA256SUM:** `3203a5e5e70d19cdedf570f6d3e0defc52cea1a73f3650253894d639f59cdc55`</small>
+- [static-web-server-v2.44.4-x86_64-unknown-linux-gnu.tar.gz](https://github.com/static-web-server/static-web-server/releases/download/v2.44.4/static-web-server-v2.44.4-x86_64-unknown-linux-gnu.tar.gz)<br>
+<small>**SHA256SUM:** `b950d12005a29dc7b5e14cc90b4ae82473677685165cc2ecdee2a71e2eeb61f7`</small>
+- [static-web-server-v2.44.4-x86_64-unknown-linux-musl.tar.gz](https://github.com/static-web-server/static-web-server/releases/download/v2.44.4/static-web-server-v2.44.4-x86_64-unknown-linux-musl.tar.gz)<br>
+<small>**SHA256SUM:** `96b70fbe509f5f1daf02cd641248df8d0b9301d998b4d26a650d799fff1cb740`</small>
+- [static-web-server-v2.44.4-x86_64-unknown-netbsd.tar.gz](https://github.com/static-web-server/static-web-server/releases/download/v2.44.4/static-web-server-v2.44.4-x86_64-unknown-netbsd.tar.gz)<br>
+<small>**SHA256SUM:** `aa62c0e476c51c514e2c96ace9c8a2d6a5217a0f7cc8d5e7f91e856e7b97ee88`</small>
+- [static-web-server-v2.44.4-x86_64-unknown-illumos.tar.gz](https://github.com/static-web-server/static-web-server/releases/download/v2.44.4/static-web-server-v2.44.4-x86_64-unknown-illumos.tar.gz)<br>
+<small>**SHA256SUM:** `0e858c09e2231713e74c1e81f134c7ea40efcd59e3f04f5b6396bcac5270681b`</small>
 
 #### FIPS {#fips-x86_64}
 
-- [static-web-server-v2.44.3-x86_64-unknown-linux-gnu-fips.tar.gz](https://github.com/static-web-server/static-web-server/releases/download/v2.44.3/static-web-server-v2.44.3-x86_64-unknown-linux-gnu-fips.tar.gz)<br>
-<small>**SHA256SUM:** `45230ddb00fb1bf8e2df1f78faeba317f4f9eaf413f3b71cee969f0ca48884d4`</small>
-- [static-web-server-v2.44.3-x86_64-unknown-linux-musl-fips.tar.gz](https://github.com/static-web-server/static-web-server/releases/download/v2.44.3/static-web-server-v2.44.3-x86_64-unknown-linux-musl-fips.tar.gz)<br>
-<small>**SHA256SUM:** `60652bc8af0510c72081b74169b4061a4986c8fe80cec02097dfa9b03271fce8`</small>
+- [static-web-server-v2.44.4-x86_64-unknown-linux-gnu-fips.tar.gz](https://github.com/static-web-server/static-web-server/releases/download/v2.44.4/static-web-server-v2.44.4-x86_64-unknown-linux-gnu-fips.tar.gz)<br>
+<small>**SHA256SUM:** `b348c0fd869b281b14e78493551fc003e9edf3dbf5cffc748505fb0b0883a87e`</small>
+- [static-web-server-v2.44.4-x86_64-unknown-linux-musl-fips.tar.gz](https://github.com/static-web-server/static-web-server/releases/download/v2.44.4/static-web-server-v2.44.4-x86_64-unknown-linux-musl-fips.tar.gz)<br>
+<small>**SHA256SUM:** `3d9a786118344d2ff8dbea87545b418acd5868bebc1805b7fcc1b9a1694d55c1`</small>
 
 ### ARM64
 
-- [static-web-server-v2.44.3-aarch64-unknown-linux-gnu.tar.gz](https://github.com/static-web-server/static-web-server/releases/download/v2.44.3/static-web-server-v2.44.3-aarch64-unknown-linux-gnu.tar.gz)<br>
-<small>**SHA256SUM:** `235938a683697fe267e3f26696d516622db77d8317c344542a22861fd7da0da1`</small>
-- [static-web-server-v2.44.3-aarch64-unknown-linux-musl.tar.gz](https://github.com/static-web-server/static-web-server/releases/download/v2.44.3/static-web-server-v2.44.3-aarch64-unknown-linux-musl.tar.gz)<br>
-<small>**SHA256SUM:** `92122a4006e2d7c8dfd6525809fe266e220c7a047c98739566506614f0f16edd`</small>
-- [static-web-server-v2.44.3-aarch64-apple-darwin.tar.gz](https://github.com/static-web-server/static-web-server/releases/download/v2.44.3/static-web-server-v2.44.3-aarch64-apple-darwin.tar.gz)<br>
-<small>**SHA256SUM:** `23221b2dbd5f0e89fee8c614deb7995eaf81448a67e067f4adeadfff4fe292b4`</small>
-- [static-web-server-v2.44.3-aarch64-linux-android.tar.gz](https://github.com/static-web-server/static-web-server/releases/download/v2.44.3/static-web-server-v2.44.3-aarch64-linux-android.tar.gz)<br>
-<small>**SHA256SUM:** `e1c5a47761c782009181321ccb08537f83c169f0aa182a11601926e8f8cf3cd0`</small>
-- [static-web-server-v2.44.3-aarch64-pc-windows-msvc.zip](https://github.com/static-web-server/static-web-server/releases/download/v2.44.3/static-web-server-v2.44.3-aarch64-pc-windows-msvc.zip)<br>
-<small>**SHA256SUM:** `651bb420c04d6e8eace74a82427f82a84a95aa9cafbfc2c268894fe7d5db945e`</small>
+- [static-web-server-v2.44.4-aarch64-unknown-linux-gnu.tar.gz](https://github.com/static-web-server/static-web-server/releases/download/v2.44.4/static-web-server-v2.44.4-aarch64-unknown-linux-gnu.tar.gz)<br>
+<small>**SHA256SUM:** `ca68f47095d92cc1d91019a9f75a53694977bdbbf4bb3f14b06e4005ebac5f54`</small>
+- [static-web-server-v2.44.4-aarch64-unknown-linux-musl.tar.gz](https://github.com/static-web-server/static-web-server/releases/download/v2.44.4/static-web-server-v2.44.4-aarch64-unknown-linux-musl.tar.gz)<br>
+<small>**SHA256SUM:** `9a83cac3e44ca536c33afb60e70d24adfcea409a443a9c984bdb90ae87b87bf6`</small>
+- [static-web-server-v2.44.4-aarch64-apple-darwin.tar.gz](https://github.com/static-web-server/static-web-server/releases/download/v2.44.4/static-web-server-v2.44.4-aarch64-apple-darwin.tar.gz)<br>
+<small>**SHA256SUM:** `dfc6fba3150146d075f90d064e0814779e8e57baf0d01809b95b799d1622eda1`</small>
+- [static-web-server-v2.44.4-aarch64-linux-android.tar.gz](https://github.com/static-web-server/static-web-server/releases/download/v2.44.4/static-web-server-v2.44.4-aarch64-linux-android.tar.gz)<br>
+<small>**SHA256SUM:** `ac1e16ad9be1264a4c8b738a0389dab052df9a05183b90ff83747b5725c3a07f`</small>
+- [static-web-server-v2.44.4-aarch64-pc-windows-msvc.zip](https://github.com/static-web-server/static-web-server/releases/download/v2.44.4/static-web-server-v2.44.4-aarch64-pc-windows-msvc.zip)<br>
+<small>**SHA256SUM:** `436792b722103f08d7cc794dd9ff394419fdca8066e06488d374852bd8b638d7`</small>
 
 #### FIPS {#fips-aarch64}
 
-- [static-web-server-v2.44.3-aarch64-unknown-linux-gnu-fips.tar.gz](https://github.com/static-web-server/static-web-server/releases/download/v2.44.3/static-web-server-v2.44.3-aarch64-unknown-linux-gnu-fips.tar.gz)<br>
-<small>**SHA256SUM:** `6130c88b319b8203954fd7927762ba9621ac55fd1aca23dd584ec3ad1d31077b`</small>
-- [static-web-server-v2.44.3-aarch64-unknown-linux-musl-fips.tar.gz](https://github.com/static-web-server/static-web-server/releases/download/v2.44.3/static-web-server-v2.44.3-aarch64-unknown-linux-musl-fips.tar.gz)<br>
-<small>**SHA256SUM:** `63964805ebbdff9c9a12f7d4df682ee97fdca2220aba03a4da9e0c0afb6a4367`</small>
+- [static-web-server-v2.44.4-aarch64-unknown-linux-gnu-fips.tar.gz](https://github.com/static-web-server/static-web-server/releases/download/v2.44.4/static-web-server-v2.44.4-aarch64-unknown-linux-gnu-fips.tar.gz)<br>
+<small>**SHA256SUM:** `0fd67d6b369244cf679f67fb909ef8c192a727c6483247fdb661e1b7e6cfaf5c`</small>
+- [static-web-server-v2.44.4-aarch64-unknown-linux-musl-fips.tar.gz](https://github.com/static-web-server/static-web-server/releases/download/v2.44.4/static-web-server-v2.44.4-aarch64-unknown-linux-musl-fips.tar.gz)<br>
+<small>**SHA256SUM:** `3d558ec679bc767c3f7756fe2aee87c5c2cc22ba6f20dc0cbe23247e6d6f9b8a`</small>
 
 ### x86
 
-- [static-web-server-v2.44.3-i686-pc-windows-msvc.zip](https://github.com/static-web-server/static-web-server/releases/download/v2.44.3/static-web-server-v2.44.3-i686-pc-windows-msvc.zip)<br>
-<small>**SHA256SUM:** `e58a9fa26980afea326ce633c240027fc093fbbf42f5ad052bdff0108ec7675e`</small>
-- [static-web-server-v2.44.3-i686-unknown-freebsd.tar.gz](https://github.com/static-web-server/static-web-server/releases/download/v2.44.3/static-web-server-v2.44.3-i686-unknown-freebsd.tar.gz)<br>
-<small>**SHA256SUM:** `a6f5a10e8c95cd621a8eadbcc020f58edd47aa90f928c0a74649ba0a6d0a24be`</small>
-- [static-web-server-v2.44.3-i686-unknown-linux-gnu.tar.gz](https://github.com/static-web-server/static-web-server/releases/download/v2.44.3/static-web-server-v2.44.3-i686-unknown-linux-gnu.tar.gz)<br>
-<small>**SHA256SUM:** `537d9cb967d6336b32c0ad852160103949235f8200c2724721c54b354355df64`</small>
-- [static-web-server-v2.44.3-i686-unknown-linux-musl.tar.gz](https://github.com/static-web-server/static-web-server/releases/download/v2.44.3/static-web-server-v2.44.3-i686-unknown-linux-musl.tar.gz)<br>
-<small>**SHA256SUM:** `1ce78d02bd13faaf2b00aa262526b54ea56dba84ea720aae7e920fbc8005e9f4`</small>
+- [static-web-server-v2.44.4-i686-pc-windows-msvc.zip](https://github.com/static-web-server/static-web-server/releases/download/v2.44.4/static-web-server-v2.44.4-i686-pc-windows-msvc.zip)<br>
+<small>**SHA256SUM:** `3c07a79279f9c739137a66a1e1f5493bad550860d3bb7da3126c5b2c9edfd54b`</small>
+- [static-web-server-v2.44.4-i686-unknown-freebsd.tar.gz](https://github.com/static-web-server/static-web-server/releases/download/v2.44.4/static-web-server-v2.44.4-i686-unknown-freebsd.tar.gz)<br>
+<small>**SHA256SUM:** `7ea7b76acbc6c146fd4fed70a846b68ea6ca8495fe4591714774a71b3feb0905`</small>
+- [static-web-server-v2.44.4-i686-unknown-linux-gnu.tar.gz](https://github.com/static-web-server/static-web-server/releases/download/v2.44.4/static-web-server-v2.44.4-i686-unknown-linux-gnu.tar.gz)<br>
+<small>**SHA256SUM:** `47fce07dde6dca4792573ec3e090694c0400f2396ed0e7595fb85d7a4f3967f1`</small>
+- [static-web-server-v2.44.4-i686-unknown-linux-musl.tar.gz](https://github.com/static-web-server/static-web-server/releases/download/v2.44.4/static-web-server-v2.44.4-i686-unknown-linux-musl.tar.gz)<br>
+<small>**SHA256SUM:** `db88a29b20044c9a2947816b44006c3a6fdf52f4e42bd783375a97ba740bc0ff`</small>
 
 ### ARM
 
-- [static-web-server-v2.44.3-arm-unknown-linux-gnueabihf.tar.gz](https://github.com/static-web-server/static-web-server/releases/download/v2.44.3/static-web-server-v2.44.3-arm-unknown-linux-gnueabihf.tar.gz)<br>
-<small>**SHA256SUM:** `eec67ffa5ec52befc479783cc053ffa28af4e6f0e3369ab3b6813e4c880fa463`</small>
-- [static-web-server-v2.44.3-arm-unknown-linux-musleabihf.tar.gz](https://github.com/static-web-server/static-web-server/releases/download/v2.44.3/static-web-server-v2.44.3-arm-unknown-linux-musleabihf.tar.gz)<br>
-<small>**SHA256SUM:** `92e9eced37bf12646c3d7589c0993e01912d5dfb4183355c8f7b0cd5acda2d13`</small>
-- [static-web-server-v2.44.3-armv7-unknown-linux-musleabihf.tar.gz](https://github.com/static-web-server/static-web-server/releases/download/v2.44.3/static-web-server-v2.44.3-armv7-unknown-linux-musleabihf.tar.gz)<br>
-<small>**SHA256SUM:** `932b45157e0b9d17a9e7be674f8d1229cfdff0884107fa59e7aaac8b7a8212df`</small>
-- [static-web-server-v2.44.3-armv7-unknown-linux-gnueabihf.tar.gz](https://github.com/static-web-server/static-web-server/releases/download/v2.44.3/static-web-server-v2.44.3-armv7-unknown-linux-gnueabihf.tar.gz)<br>
-<small>**SHA256SUM:** `ad08783f6c0f5d703da9aa65ad5411a0cb17c1384ef409f118f2df021fbf67f4`</small>
+- [static-web-server-v2.44.4-arm-unknown-linux-gnueabihf.tar.gz](https://github.com/static-web-server/static-web-server/releases/download/v2.44.4/static-web-server-v2.44.4-arm-unknown-linux-gnueabihf.tar.gz)<br>
+<small>**SHA256SUM:** `d990d225b688c75d6daa0f82e93412dade3dc4f3513ec16a5cc76a05075e7572`</small>
+- [static-web-server-v2.44.4-arm-unknown-linux-musleabihf.tar.gz](https://github.com/static-web-server/static-web-server/releases/download/v2.44.4/static-web-server-v2.44.4-arm-unknown-linux-musleabihf.tar.gz)<br>
+<small>**SHA256SUM:** `8562215a6941ecfa8a34ccee1a04cade6741dba649a852904f7e23765670e67d`</small>
+- [static-web-server-v2.44.4-armv7-unknown-linux-musleabihf.tar.gz](https://github.com/static-web-server/static-web-server/releases/download/v2.44.4/static-web-server-v2.44.4-armv7-unknown-linux-musleabihf.tar.gz)<br>
+<small>**SHA256SUM:** `ac4124619eed9e4edd19ef6bbfa1d873b4455d6819303c994c06b986ea43a3b0`</small>
+- [static-web-server-v2.44.4-armv7-unknown-linux-gnueabihf.tar.gz](https://github.com/static-web-server/static-web-server/releases/download/v2.44.4/static-web-server-v2.44.4-armv7-unknown-linux-gnueabihf.tar.gz)<br>
+<small>**SHA256SUM:** `581e627c4a8d96bc79c37acc63f5d5d3fae0bc86be18399e8408fadd2311e7c8`</small>
 
 ### PowerPC
 
-- [static-web-server-v2.44.3-powerpc64le-unknown-linux-gnu.tar.gz](https://github.com/static-web-server/static-web-server/releases/download/v2.44.3/static-web-server-v2.44.3-powerpc64le-unknown-linux-gnu.tar.gz)<br>
-<small>**SHA256SUM:** `8850e583785f24231c5bf58513ab519a695287051764502bb5014e642da6e763`</small>
+- [static-web-server-v2.44.4-powerpc64le-unknown-linux-gnu.tar.gz](https://github.com/static-web-server/static-web-server/releases/download/v2.44.4/static-web-server-v2.44.4-powerpc64le-unknown-linux-gnu.tar.gz)<br>
+<small>**SHA256SUM:** `d0b13f50dd511a038def77501959bacac56d1952669a4a89cf7cc4831a29493c`</small>
 
 ### S390X
 
-- [static-web-server-v2.44.3-s390x-unknown-linux-gnu.tar.gz](https://github.com/static-web-server/static-web-server/releases/download/v2.44.3/static-web-server-v2.44.3-s390x-unknown-linux-gnu.tar.gz)<br>
-<small>**SHA256SUM:** `58f13e4237d7c1b19280dc3b8efd6f0d797ac688198fa4405914beab9b36b6d1`</small>
+- [static-web-server-v2.44.4-s390x-unknown-linux-gnu.tar.gz](https://github.com/static-web-server/static-web-server/releases/download/v2.44.4/static-web-server-v2.44.4-s390x-unknown-linux-gnu.tar.gz)<br>
+<small>**SHA256SUM:** `93ce035c66fc8a2ccfd40d7fbbcf039bed1b436fe09bc4d3893f966d92196e5f`</small>
 
 ## Source files
 
-- [static-web-server-2.44.3.tar.gz](https://github.com/static-web-server/static-web-server/archive/refs/tags/v2.44.3.tar.gz)<br>
-<small>**SHA256SUM:** `15b5dafb56e8d5ae01c6bd679d47e037637dad3cd70f0470c0d42282f782c79d`</small>
-- [static-web-server-2.44.3.zip](https://github.com/static-web-server/static-web-server/archive/refs/tags/v2.44.3.zip)<br>
-<small>**SHA256SUM:** `acf77c906df32e78ede383049fd6c0435004655c4945c56c16446b341c02d0d7`</small>
+- [static-web-server-2.44.4.tar.gz](https://github.com/static-web-server/static-web-server/archive/refs/tags/v2.44.4.tar.gz)<br>
+<small>**SHA256SUM:** `69b3532a808a6c06b0c0c83a17f0b810cc6a74c1da8d1ab3c3012399ccc424c6`</small>
+- [static-web-server-2.44.4.zip](https://github.com/static-web-server/static-web-server/archive/refs/tags/v2.44.4.zip)<br>
+<small>**SHA256SUM:** `2826fada6770c6ff1c2ad7059f83776fb3577eaabcff2bc9b6d8ee66b8f7cc99`</small>
