@@ -120,7 +120,7 @@ log-remote-address = false
 log-x-real-ip = false
 log-forwarded-for = false
 
-#### Proxy IPs to accept the X-Real-IP and X-Forwarded-For headers from. Empty means none
+#### Proxy IPs or CIDR networks to accept the X-Real-IP and X-Forwarded-For headers from. Empty means none
 trusted-proxies = []
 
 #### Log the W3C trace context of the `traceparent` header (JSON log format only)

@@ -199,6 +199,12 @@ Earlier versions served `app.js` for `/app.js/`. v3 answers `404 Not Found`.
 
 **Action:** Usually none. Fix links that add a trailing slash to a file.
 
+### 20. The fallback page must be inside the root
+
+v2 read `--page-fallback` from any path. v3 fails to start when the page resolves outside the root directory, after following `..` and symlinks. See [Fallback Page](./features/error-pages.md#fallback-page-for-use-with-client-routers).
+
+**Action:** Move the fallback page into the root directory.
+
 ## Quick migration checklist
 
 1. **Port & root:** Add `--port 80` and `--root ./public` if you were relying on the defaults.
@@ -220,3 +226,4 @@ Earlier versions served `app.js` for `/app.js/`. v3 answers `404 Not Found`.
 17. **Rewrites:** Move rewrites with `redirect` to `[[advanced.redirects]]` with `kind`.
 18. **URL rules:** Fix the redirect, rewrite and header rules SWS reports at startup.
 19. **Trailing slash on files:** No action needed. `/file/` answers `404`.
+20. **Fallback page:** Keep the `--page-fallback` file inside the root directory.

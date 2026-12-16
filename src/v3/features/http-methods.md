@@ -6,6 +6,8 @@ outline: deep
 
 **`SWS`** only supports [`GET`](https://developer.mozilla.org/en-US/docs/Web/HTTP/Methods/GET), [`HEAD`](https://developer.mozilla.org/en-US/docs/Web/HTTP/Methods/HEAD) and [`OPTIONS`](https://developer.mozilla.org/en-US/docs/Web/HTTP/Methods/OPTIONS) HTTP methods.
 
+A `HEAD` request gets the status and headers of `GET` without the body. It ignores `Range`, so it gets the `200` headers of the whole file.
+
 ## OPTIONS Method
 
 ### Identifying allowed request methods

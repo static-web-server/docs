@@ -42,12 +42,14 @@ Options:
           Maximum number of blocking threads [env: SERVER_MAX_BLOCKING_THREADS=] [default: 512]
   -d, --root <ROOT>
           Root directory path of static files [env: SERVER_ROOT=] [default: .]
+      --use-relative-root [<USE_RELATIVE_ROOT>]
+          Resolve the web root directory at request time rather than at startup, allowing symlinked root directories to be swapped at runtime [env: SERVER_USE_RELATIVE_ROOT=] [default: false] [possible values: true, false]
       --page50x <PAGE50X>
           HTML file path for 50x errors. If the path is not specified or simply doesn't exist then the server will use a generic HTML error message. If a relative path is used then it will be resolved under the root directory [env: SERVER_ERROR_PAGE_50X=] [default: ./50x.html]
       --page404 <PAGE404>
           HTML file path for 404 errors. If the path is not specified or simply doesn't exist then the server will use a generic HTML error message. If a relative path is used then it will be resolved under the root directory [env: SERVER_ERROR_PAGE_404=] [default: ./404.html]
       --page-fallback <PAGE_FALLBACK>
-          A HTML file path (not relative to the root) used for GET requests when the requested path doesn't exist. The fallback page is served with a 200 status code, useful when using client routers. Requests for missing assets keep their 404: those whose `Sec-Fetch-Dest` is not a document or frame or, without that header, a non-HTML extension (like `/favicon.ico`) not asking for `text/html`. If the path doesn't exist then the feature is not activated [env: SERVER_FALLBACK_PAGE=] [default: ""]
+          A HTML file path (not relative to the root, but it must be inside the root directory) used for GET requests when the requested path doesn't exist. The fallback page is served with a 200 status code, useful when using client routers. Requests for missing assets keep their 404: those whose `Sec-Fetch-Dest` is not a document or frame or, without that header, a non-HTML extension (like `/favicon.ico`) not asking for `text/html`. If the path doesn't exist then the feature is not activated. A path outside the root directory fails startup [env: SERVER_FALLBACK_PAGE=] [default: ""]
   -g, --log-level <LOG_LEVEL>
           Specify a logging level in lower case. Values: error, warn, info, debug or trace [env: SERVER_LOG_LEVEL=] [default: error]
       --log-format <LOG_FORMAT>
@@ -115,13 +117,13 @@ Options:
       --access-log-format <ACCESS_LOG_FORMAT>
           Custom access log format string using %{token} syntax. When set, replaces the default request logging with a configurable format that includes response data. Tokens: method, uri, status, bytes, duration, remote_addr, x_real_ip, forwarded_for, host, user_agent, referer, timestamp, version. x_real_ip and forwarded_for are logged only for requests from --trusted-proxies. Example: '%{remote_addr} "%{method} %{uri}" %{status} %{bytes}' [env: SERVER_ACCESS_LOG_FORMAT=] [default: ""]
       --log-remote-address [<LOG_REMOTE_ADDRESS>]
-          Log the remote address of each request, if available [env: SERVER_LOG_REMOTE_ADDRESS=] [default: false] [possible values: true, false]
+          Log the remote address of each request, if available. Without --access-log-format, the `response` line logs it as `network.peer.address`, and as `client.address` unless a proxy header gives the client [env: SERVER_LOG_REMOTE_ADDRESS=] [default: false] [possible values: true, false]
       --log-x-real-ip [<LOG_X_REAL_IP>]
-          Log the X-Real-IP header of requests from --trusted-proxies [env: SERVER_LOG_X_REAL_IP=] [default: false] [possible values: true, false]
+          Log the X-Real-IP header of requests from --trusted-proxies. The proxy must overwrite the header. If the request has more than one X-Real-IP line, nothing is logged. Without --access-log-format, the `response` line logs it as `client.address`, unless --log-forwarded-for gives one [env: SERVER_LOG_X_REAL_IP=] [default: false] [possible values: true, false]
       --log-forwarded-for [<LOG_FORWARDED_FOR>]
-          Log the first X-Forwarded-For address of requests from --trusted-proxies [env: SERVER_LOG_FORWARDED_FOR=] [default: false] [possible values: true, false]
+          Log the client address from X-Forwarded-For of requests from --trusted-proxies. It is the rightmost address not in --trusted-proxies, so every proxy in the chain must be listed and must append to or overwrite the header itself. Otherwise the address of an unlisted proxy is logged. Entries must be bare IP addresses. If one that is reached is empty or can't be parsed (e.g. `ip:port`), nothing is logged. Without --access-log-format, the `response` line logs it as `client.address` [env: SERVER_LOG_FORWARDED_FOR=] [default: false] [possible values: true, false]
       --trusted-proxies <TRUSTED_PROXIES>
-          List of proxy IPs to use the X-Real-IP and X-Forwarded-For headers from. The default trusts no one, so the headers are not logged unless set. IPv4 entries also match their IPv4-mapped IPv6 form (`::ffff:a.b.c.d`) [env: SERVER_TRUSTED_PROXIES=]
+          List of proxy IP addresses and CIDR networks to trust for X-Real-IP and X-Forwarded-For. Examples: `192.0.2.1`, `192.0.2.0/24`, `2001:db8::/64`. CIDR networks must have zero host bits. The default trusts no proxies. IPv4 entries also match their IPv4-mapped IPv6 form (`::ffff:a.b.c.d`) [env: SERVER_TRUSTED_PROXIES=]
       --log-trace-context [<LOG_TRACE_CONTEXT>]
           Add the `trace_id`, `span_id` and `trace_flags` fields of a valid W3C `traceparent` request header to the log lines of the request. The header is taken from any client, so the fields are only reliable behind a proxy that sets or replaces it. Requires `--log-format json` [env: SERVER_LOG_TRACE_CONTEXT=] [default: false] [possible values: true, false]
       --redirect-trailing-slash [<REDIRECT_TRAILING_SLASH>]
@@ -130,8 +132,6 @@ Options:
           Include hidden files/directories (dotfiles), allowing them to be served and listed in auto HTML index pages (directory listing). Disabled by default; hidden files return `404 Not Found` [env: SERVER_INCLUDE_HIDDEN=] [default: false] [possible values: true, false]
       --follow-symlinks [<FOLLOW_SYMLINKS>]
           Follow symbolic links when serving files or directories. Disabled by default; requests whose path contains any symlink component return `403 Forbidden` [env: SERVER_FOLLOW_SYMLINKS=] [default: false] [possible values: true, false]
-      --use-relative-root [<USE_RELATIVE_ROOT>]
-          Resolve the web root directory at request time rather than at startup, allowing symlinked root directories to be swapped at runtime [env: SERVER_USE_RELATIVE_ROOT=] [default: false] [possible values: true, false]
       --accept-markdown [<ACCEPT_MARKDOWN>]
           Enable markdown content negotiation. When a client sends Accept: text/markdown, serve .md or .html.md files if available [env: SERVER_ACCEPT_MARKDOWN=] [default: false] [possible values: true, false]
       --image-negotiation [<IMAGE_NEGOTIATION>]

@@ -7,6 +7,7 @@ This feature is disabled by default and can be activated via the boolean `--http
 > [!INFO] Tips
 >
 > - `--http2` requires TLS. Always pass `--tls --tls-cert <path> --tls-key <path>` together with `--http2`.
+> - Each connection uses the protocol negotiated through ALPN: `h2` gets HTTP/2, while `http/1.1` or no ALPN gets HTTP/1.1.
 > - When HTTP/2 is enabled, [Security Headers](./security-headers.md) are also enabled automatically (via TLS).
 > - See the [TLS](./tls.md) page for supported key formats and cipher suite defaults.
 > - The server provides [Termination Signal](https://www.gnu.org/software/libc/manual/html_node/Termination-Signals.html) handling with [Graceful Shutdown](https://cloud.google.com/blog/products/containers-kubernetes/kubernetes-best-practices-terminating-with-grace) ability by default.

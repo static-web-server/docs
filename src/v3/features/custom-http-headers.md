@@ -31,7 +31,7 @@ A particular set of HTTP headers can only be applied when a `source` matches aga
 
 The source is a [Glob pattern](<https://en.wikipedia.org/wiki/Glob_(programming)>) that should match against the URI that is requesting a resource file. Unlike in [URL redirects](url-redirects.md), `*` also matches `/` here.
 
-An entry applies when its source matches the request path or the path of the file that answers the request. So `/dir/` gets the headers of `/dir/index.html` as well as those of `/dir/`, `/page` those of `/page.html`, and a [negotiated markdown](markdown-content-negotiation.md) variant those of its `.md` file. The `308` that adds a [trailing slash](trailing-slash-redirect.md) serves no file.
+An entry applies when its source matches the request path or the path of the file that answers the request. So `/dir/` gets the headers of `/dir/index.html` as well as those of `/dir/`, `/page` those of `/page.html`, a [negotiated markdown](markdown-content-negotiation.md) variant those of its `.md` file, and a client route answered by the [fallback page](error-pages.md#fallback-page-for-use-with-client-routers) those of the page's path under the root, such as `/index.html` or `**/*.html`. The `308` that adds a [trailing slash](trailing-slash-redirect.md) serves no file.
 
 Both paths are matched as SWS serves them, decoded and without empty or `.` segments, so `//a/./b` and `/a%2Fb` get the headers of `source = "/a/b"`. See [path matching](url-redirects.md#path-matching) for how to write spaces, non-ASCII and glob characters in a source.
 

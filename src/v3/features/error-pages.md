@@ -34,7 +34,7 @@ If the path is not specified or simply doesn't exist then this feature will not 
 
 > [!INFO] The fallback page path is not relative to the root
 >
-> The fallback page is an independent path, so provide a valid relative or absolute path.
+> The fallback page is an independent path, so provide a valid relative or absolute path. It must resolve inside the root directory, after following `..` and symlinks, or SWS fails at startup.
 
 It can be set with the `SERVER_FALLBACK_PAGE` environment variable or with the CLI argument `--page-fallback`.
 

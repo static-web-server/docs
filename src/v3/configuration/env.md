@@ -65,7 +65,7 @@ HTML file path for 404 errors. If the path is not specified or simply doesn't ex
 
 ## SERVER_FALLBACK_PAGE
 
-A HTML file path (not relative to the root) used for `GET` requests when the requested path doesn't exist. The fallback page is served with a `200` status code, useful when using client routers. Requests for missing assets keep their `404`, see [Fallback Page](../features/error-pages.md#fallback-page-for-use-with-client-routers). If the path doesn't exist then the feature is not activated.
+A HTML file path (not relative to the root, but it must be inside the root directory) used for `GET` requests when the requested path doesn't exist. The fallback page is served with a `200` status code, useful when using client routers. Requests for missing assets keep their `404`, see [Fallback Page](../features/error-pages.md#fallback-page-for-use-with-client-routers). If the path doesn't exist then the feature is not activated. A path outside the root directory fails startup.
 
 ## SERVER_LOG_LEVEL
 
@@ -213,7 +213,7 @@ Log the client address from `X-Forwarded-For` of requests from `SERVER_TRUSTED_P
 
 ## SERVER_TRUSTED_PROXIES
 
-List of proxy IPs to use the `X-Real-IP` and `X-Forwarded-For` headers from. IPv4 entries also match their IPv4-mapped IPv6 form (`::ffff:a.b.c.d`). See [Trusted proxies](../features/logging.md#trusted-proxies). Default empty (trusts no one, so the headers are not logged).
+List of proxy IP addresses and CIDR networks (e.g. `192.0.2.1`, `192.0.2.0/24`, `2001:db8::/64`) to use the `X-Real-IP` and `X-Forwarded-For` headers from. CIDR networks must have zero host bits. IPv4 entries also match their IPv4-mapped IPv6 form (`::ffff:a.b.c.d`). See [Trusted proxies](../features/logging.md#trusted-proxies). Default empty (trusts no one, so the headers are not logged).
 
 ## SERVER_LOG_TRACE_CONTEXT
 
