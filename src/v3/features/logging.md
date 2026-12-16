@@ -238,7 +238,7 @@ curl "http://[::1]:8080" --header "X-Real-IP: 203.0.113.195"
 
 ## Trusted proxies
 
-Any client can send `X-Real-IP` or `X-Forwarded-For`, so SWS logs these headers only for requests coming from the proxy IPs listed in the `--trusted-proxies` option or the equivalent [SERVER_TRUSTED_PROXIES](../configuration/env#server-trusted-proxies) env, a comma-separated list of IPs.
+Any client can send `X-Real-IP` or `X-Forwarded-For`, so SWS logs these headers only for requests coming from the proxy IPs listed in the `--trusted-proxies` option or the equivalent [SERVER_TRUSTED_PROXIES](../configuration/env#server-trusted-proxies) env, a comma-separated list of IP addresses and CIDR networks, such as `--trusted-proxies "10.42.0.0/16,fd00::/64"`. A network with non-zero host bits, like `10.42.0.1/16`, fails at startup.
 
 The list is empty by default, which trusts no one: the headers are never logged until it is set, and SWS logs a warning at startup when they are set to be logged without trusted proxies. IPv4 entries also match their IPv4-mapped IPv6 form (`::ffff:a.b.c.d`), as seen on the default dual-stack `::` listener. Over a [Unix domain socket](./unix-domain-socket.md) peers have no IP address, so the headers are never logged.
 
