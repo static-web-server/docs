@@ -139,6 +139,14 @@ List of files that will be used as an index for requests ending with the slash c
 
 Compression level to apply for `Gzip`, `Deflate`, `Brotli` or `Zstd` compression. Supported values are `fastest` (fast compression but larger resulting files), `best` (smallest file size but potentially slow) and `default` (algorithm-specific balanced compression level). Default `default`.
 
+## SERVER_COMPRESSION_MAX_SIZE
+
+Maximum response size in bytes that is compressed on the fly. Responses with a larger `Content-Length` are sent uncompressed. Use `0` for no limit. See [Size limit](../features/compression.md#size-limit). Default `0`.
+
+## SERVER_COMPRESSION_MAX_CONCURRENT
+
+Maximum number of responses compressed on the fly at the same time. Once reached, other responses are sent uncompressed until one finishes. Use `0` for no limit. See [Concurrency limit](../features/compression.md#concurrency-limit). Default `0`.
+
 ## SERVER_COMPRESSION_STATIC
 
 Look up the pre-compressed file variant (`.gz`, `.br` or `.zst`) on disk of a requested file and serve it directly if available. The compression type is determined by the `Accept-Encoding` header. Default `true` (enabled).

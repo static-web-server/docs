@@ -52,6 +52,10 @@ etag = true
 #### Auto Compression
 compression = true
 compression-level = "default"
+# Largest response in bytes compressed on the fly (0 means no limit)
+compression-max-size = 0
+# Responses compressed on the fly at the same time (0 means no limit)
+compression-max-concurrent = 0
 
 #### Check for existing pre-compressed files
 compression-static = true
