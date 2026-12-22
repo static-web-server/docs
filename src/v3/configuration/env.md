@@ -145,7 +145,7 @@ Maximum response size in bytes that is compressed on the fly. Responses with a l
 
 ## SERVER_COMPRESSION_MAX_CONCURRENT
 
-Maximum number of responses compressed on the fly at the same time. Once reached, other responses are sent uncompressed until one finishes. Use `0` for no limit. See [Concurrency limit](../features/compression.md#concurrency-limit). Default `0`.
+Maximum number of responses compressed on the fly at the same time. Once reached, new responses are sent uncompressed until one finishes. Use `0` for no limit. See [Concurrency limit](../features/compression.md#concurrency-limit). Default `0`.
 
 ## SERVER_COMPRESSION_STATIC
 
