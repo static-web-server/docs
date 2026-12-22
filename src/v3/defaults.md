@@ -82,11 +82,12 @@ These headers are added to responses with **no configuration** needed:
 
 ## Compression
 
-| Setting             | Default   | Rationale                                                                                                                                                |
-| ------------------- | --------- | -------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Dynamic compression | enabled   | Compresses text-based responses on-the-fly (Gzip, Deflate, Brotli, Zstd) based on the client's `Accept-Encoding` header. Only for responses ≥ 200 bytes. |
-| Compression level   | `default` | Algorithm-specific balanced setting a with good speed-to-size ratio.                                                                                     |
-| Static compression  | enabled   | If a pre-compressed `.gz`, `.br`, or `.zst` variant exists on disk next to the requested file, it's served directly, zero CPU compression cost.          |
+| Setting             | Default        | Rationale                                                                                                                                                                  |
+| ------------------- | -------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Dynamic compression | enabled        | Compresses text-based responses on-the-fly (Gzip, Deflate, Brotli, Zstd) based on the client's `Accept-Encoding` header. Only for responses ≥ 200 bytes.                   |
+| Compression level   | `default`      | Algorithm-specific balanced setting with a good speed-to-size ratio.                                                                                                       |
+| Compression limits  | `0` (no limit) | Opt-in. `--compression-max-size` and `--compression-max-concurrent` bound the memory and CPU of on-the-fly compression; the right values depend on file sizes and traffic. |
+| Static compression  | enabled        | If a pre-compressed `.gz`, `.br`, or `.zst` variant exists on disk next to the requested file, it's served directly, zero CPU compression cost.                            |
 
 The types considered compressible include all `text/*` MIME types, plus `application/javascript`, `application/json`, `application/xml`, `application/wasm`, `font/*` (except WOFF2 which is already compressed), and icon formats.
 

@@ -86,6 +86,10 @@ Options:
           Gzip, Deflate, Brotli or Zstd compression on demand determined by the Accept-Encoding header and applied to text-based web file types only [env: SERVER_COMPRESSION=] [default: true] [possible values: true, false]
       --compression-level <COMPRESSION_LEVEL>
           Compression level to apply for Gzip, Deflate, Brotli or Zstd compression [env: SERVER_COMPRESSION_LEVEL=] [default: default] [possible values: fastest, best, default]
+      --compression-max-size <COMPRESSION_MAX_SIZE>
+          Maximum response body size in bytes eligible for dynamic compression. Responses with a known `Content-Length` above this limit are sent uncompressed. Use `0` for no limit [env: SERVER_COMPRESSION_MAX_SIZE=] [default: 0]
+      --compression-max-concurrent <COMPRESSION_MAX_CONCURRENT>
+          Maximum number of concurrent dynamic compression encoders. Once reached, additional responses are sent uncompressed until an active encoder finishes. Use `0` for no limit [env: SERVER_COMPRESSION_MAX_CONCURRENT=] [default: 0]
       --compression-static [<COMPRESSION_STATIC>]
           Look up the pre-compressed file variant (`.gz`, `.br` or `.zst`) on disk of a requested file and serves it directly if available. The compression type is determined by the `Accept-Encoding` header [env: SERVER_COMPRESSION_STATIC=] [default: true] [possible values: true, false]
   -z, --directory-listing [<DIRECTORY_LISTING>]

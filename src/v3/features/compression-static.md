@@ -17,6 +17,8 @@ This feature can be controlled by the boolean `--compression-static` option or t
 When the `compression-static` option is enabled and a pre-compressed file is found on the file system then it's served directly.
 Otherwise, if the pre-compressed file is not found then SWS just continues the normal workflow (trying to serve the original file requested instead). If [compression](compression.md) is also enabled, the requested file can be compressed on the fly right after.
 
+Pre-compressed files are not affected by the [size and concurrency limits](compression.md#size-limit) of on-the-fly compression, so they are a good fit for large files.
+
 > [!INFO] Compressed file type
 >
 > The pre-compressed file type is determined by the [`Accept-Encoding`](https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Accept-Encoding) header value. A `.gz` file is served only to clients accepting `gzip`, `.br` for `br` and `.zst` for `zstd`. Encodings with `q=0` are not acceptable.
