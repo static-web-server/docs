@@ -76,8 +76,8 @@ Approximate memory of one encoder, by file size:
 | ------------- | --------- | --------- | ---------- | -------------- |
 | Gzip, Deflate | any       | `0.3 MiB` | `0.3 MiB`  | `0.3 MiB`      |
 | Brotli        | `fastest` | `0.3 MiB` | `0.3 MiB`  | `0.3 MiB`      |
-| Brotli        | `default` | `1.8 MiB` | `12 MiB`   | `31 MiB`       |
-| Brotli        | `best`    | `6 MiB`   | `42 MiB`   | `77 MiB`       |
+| Brotli        | `default` | `1.8 MiB` | `12 MiB`   | `23 MiB`       |
+| Brotli        | `best`    | `6 MiB`   | `42 MiB`   | `81 MiB`       |
 | Zstandard     | `fastest` | `0.5 MiB` | `1.3 MiB`  | `1.3 MiB`      |
 | Zstandard     | `default` | `1.2 MiB` | `2.5 MiB`  | `3.5 MiB`      |
 | Zstandard     | `best`    | `1.9 MiB` | `18.5 MiB` | `138 MiB`      |
