@@ -27,6 +27,12 @@ However, when the _"redirect trailing slash"_ feature is disabled and a director
 
 Note also that in both cases, SWS will append a trailing slash to the entry if is a directory.
 
+## Entries matched by URL rules
+
+An entry whose URL matches the source of a [URL redirect](./url-redirects.md) or [URL rewrite](./url-rewrites.md) rule for the request host is left out of the HTML and JSON listing and of its directory and file counts. A directory whose URL matches a rule is left out with its whole content.
+
+For example, with a redirect for `/admin/**`, the listing of `/` doesn't show `admin/`. Listings don't change when no redirect or rewrite rule is configured.
+
 ## Sorting
 
 Sorting by `Name`, `Last modified` and `Size` is enabled as clickable columns when the directory listing is activated via the `--directory-listing=true` option.
