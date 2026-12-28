@@ -205,6 +205,12 @@ v2 read `--page-fallback` from any path. v3 fails to start when the page resolve
 
 **Action:** Move the fallback page into the root directory.
 
+### 21. Directory listings skip entries matched by URL rules
+
+v2 listed every entry of a directory. v3 leaves out entries whose URL matches a redirect or rewrite source for the request host. See [Directory Listing](./features/directory-listing.md#entries-matched-by-url-rules).
+
+**Action:** Usually none. Narrow a rule source if the listing should keep showing its entries.
+
 ## Quick migration checklist
 
 1. **Port & root:** Add `--port 80` and `--root ./public` if you were relying on the defaults.
@@ -227,3 +233,4 @@ v2 read `--page-fallback` from any path. v3 fails to start when the page resolve
 18. **URL rules:** Fix the redirect, rewrite and header rules SWS reports at startup.
 19. **Trailing slash on files:** No action needed. `/file/` answers `404`.
 20. **Fallback page:** Keep the `--page-fallback` file inside the root directory.
+21. **Directory listing:** No action needed. Entries matched by redirect or rewrite rules are not listed.
