@@ -5,7 +5,7 @@ outline: deep
 
 # Download and Install
 
-Latest **v3.0.0-beta.6** release `2026-12-16` ([changelog](https://github.com/static-web-server/static-web-server/releases/tag/v3.0.0-beta.6), [sha256sum](https://github.com/static-web-server/static-web-server/releases/download/v3.0.0-beta.6/static-web-server-v3.0.0-beta.6-SHA256SUM))
+Latest **v3.0.0-beta.7** release `2026-12-28` ([changelog](https://github.com/static-web-server/static-web-server/releases/tag/v3.0.0-beta.7), [sha256sum](https://github.com/static-web-server/static-web-server/releases/download/v3.0.0-beta.7/static-web-server-v3.0.0-beta.7-SHA256SUM))
 
 <style scoped>
 .featured-downloads {
@@ -53,15 +53,15 @@ html.dark .featured-downloads a:hover {
 
 <div class="featured-downloads">
     <a class="sws-btn sws-btn-ghost"
-        href="https://github.com/static-web-server/static-web-server/releases/download/v3.0.0-beta.6/static-web-server-v3.0.0-beta.6-x86_64-unknown-linux-gnu.tar.gz"><img src="/assets/linux.svg" alt="Linux" width="24" height="24"> Linux
+        href="https://github.com/static-web-server/static-web-server/releases/download/v3.0.0-beta.7/static-web-server-v3.0.0-beta.7-x86_64-unknown-linux-gnu.tar.gz"><img src="/assets/linux.svg" alt="Linux" width="24" height="24"> Linux
         x64</a> <a class="sws-btn sws-btn-ghost"
-        href="https://github.com/static-web-server/static-web-server/releases/download/v3.0.0-beta.6/static-web-server-v3.0.0-beta.6-x86_64-apple-darwin.tar.gz"><img src="/assets/macos.svg" alt="macOS" width="24" height="24"> macOS
+        href="https://github.com/static-web-server/static-web-server/releases/download/v3.0.0-beta.7/static-web-server-v3.0.0-beta.7-x86_64-apple-darwin.tar.gz"><img src="/assets/macos.svg" alt="macOS" width="24" height="24"> macOS
         x64</a>
     <a class="sws-btn sws-btn-ghost"
-        href="https://github.com/static-web-server/static-web-server/releases/download/v3.0.0-beta.6/static-web-server-v3.0.0-beta.6-x86_64-pc-windows-msvc.zip"><img src="/assets/windows.svg" alt="Windows" width="24" height="24"> Windows
+        href="https://github.com/static-web-server/static-web-server/releases/download/v3.0.0-beta.7/static-web-server-v3.0.0-beta.7-x86_64-pc-windows-msvc.zip"><img src="/assets/windows.svg" alt="Windows" width="24" height="24"> Windows
         x64</a>
     <a class="sws-btn sws-btn-ghost"
-        href="https://github.com/static-web-server/static-web-server/releases/download/v3.0.0-beta.6/static-web-server-v3.0.0-beta.6-x86_64-unknown-freebsd.tar.gz"><img src="/assets/freebsd.svg" alt="FreeBSD" width="24" height="24"> FreeBSD
+        href="https://github.com/static-web-server/static-web-server/releases/download/v3.0.0-beta.7/static-web-server-v3.0.0-beta.7-x86_64-unknown-freebsd.tar.gz"><img src="/assets/freebsd.svg" alt="FreeBSD" width="24" height="24"> FreeBSD
         x64</a>
 </div>
 
@@ -96,7 +96,7 @@ wget --https-only --secure-protocol=TLSv1_2 -qO- https://get.static-web-server.n
 Alternatively, you can install a specific version of SWS to a custom location by setting environment variables.
 
 ```sh
-export SWS_INSTALL_VERSION="3.0.0-beta.6" # full list at https://github.com/static-web-server/static-web-server/tags
+export SWS_INSTALL_VERSION="3.0.0-beta.7" # full list at https://github.com/static-web-server/static-web-server/tags
 export SWS_INSTALL_DIR="~/.local/bin"
 curl --proto '=https' --tlsv1.2 -sSfL https://get.static-web-server.net | sh
 ```
@@ -183,85 +183,85 @@ Pre-compiled binaries are grouped by CPU architectures or features, depending on
 
 ### x86_64
 
-- [static-web-server-v3.0.0-beta.6-x86_64-apple-darwin.tar.gz](https://github.com/static-web-server/static-web-server/releases/download/v3.0.0-beta.6/static-web-server-v3.0.0-beta.6-x86_64-apple-darwin.tar.gz)<br>
-<small>**SHA256SUM:** `d7b69efb3d151f438204a140c615c7b0ae29d4f1e5a0ca4261a025e3340f70ba`</small>
-- [static-web-server-v3.0.0-beta.6-x86_64-pc-windows-gnu.zip](https://github.com/static-web-server/static-web-server/releases/download/v3.0.0-beta.6/static-web-server-v3.0.0-beta.6-x86_64-pc-windows-gnu.zip)<br>
-<small>**SHA256SUM:** `378d4234bf433713837b6ec4c24d7db318e457b7310afd6fc8bf2b9a473a5744`</small>
-- [static-web-server-v3.0.0-beta.6-x86_64-pc-windows-msvc.zip](https://github.com/static-web-server/static-web-server/releases/download/v3.0.0-beta.6/static-web-server-v3.0.0-beta.6-x86_64-pc-windows-msvc.zip)<br>
-<small>**SHA256SUM:** `99062f01eed0832c002c381744f7972aa89821524c9abfa6b4cb358bf7cf1fa2`</small>
-- [static-web-server-v3.0.0-beta.6-x86_64-unknown-freebsd.tar.gz](https://github.com/static-web-server/static-web-server/releases/download/v3.0.0-beta.6/static-web-server-v3.0.0-beta.6-x86_64-unknown-freebsd.tar.gz)<br>
-<small>**SHA256SUM:** `9b34eb3cd84d034b02a89f81f582f16dcf65b48d136622d3acd3ebfb72bc8619`</small>
-- [static-web-server-v3.0.0-beta.6-x86_64-unknown-linux-gnu.tar.gz](https://github.com/static-web-server/static-web-server/releases/download/v3.0.0-beta.6/static-web-server-v3.0.0-beta.6-x86_64-unknown-linux-gnu.tar.gz)<br>
-<small>**SHA256SUM:** `264c031be884e5746a0bfff4c97194d31a17c8e23abf5d7ef2259839f7512734`</small>
-- [static-web-server-v3.0.0-beta.6-x86_64-unknown-linux-musl.tar.gz](https://github.com/static-web-server/static-web-server/releases/download/v3.0.0-beta.6/static-web-server-v3.0.0-beta.6-x86_64-unknown-linux-musl.tar.gz)<br>
-<small>**SHA256SUM:** `fc09e464d843fab6e6cfa88658f13a8194d58edc2bcb8e2a9d41a387ca617035`</small>
-- [static-web-server-v3.0.0-beta.6-x86_64-unknown-netbsd.tar.gz](https://github.com/static-web-server/static-web-server/releases/download/v3.0.0-beta.6/static-web-server-v3.0.0-beta.6-x86_64-unknown-netbsd.tar.gz)<br>
-<small>**SHA256SUM:** `6380a9244a77ed7ee1440f3e2d367307f8bce7d2c32770e618ac5e4d20a9c915`</small>
-- [static-web-server-v3.0.0-beta.6-x86_64-unknown-illumos.tar.gz](https://github.com/static-web-server/static-web-server/releases/download/v3.0.0-beta.6/static-web-server-v3.0.0-beta.6-x86_64-unknown-illumos.tar.gz)<br>
-<small>**SHA256SUM:** `9b62a7abd25ff7ff55ebfbd49eba4f454049fb1e24fa24237488b9001db1042f`</small>
+- [static-web-server-v3.0.0-beta.7-x86_64-apple-darwin.tar.gz](https://github.com/static-web-server/static-web-server/releases/download/v3.0.0-beta.7/static-web-server-v3.0.0-beta.7-x86_64-apple-darwin.tar.gz)<br>
+<small>**SHA256SUM:** `ef1bda7d3fe4f6c8f079e7368cf0627161d128e3b67b53cb4d055ccc9b2c2855`</small>
+- [static-web-server-v3.0.0-beta.7-x86_64-pc-windows-gnu.zip](https://github.com/static-web-server/static-web-server/releases/download/v3.0.0-beta.7/static-web-server-v3.0.0-beta.7-x86_64-pc-windows-gnu.zip)<br>
+<small>**SHA256SUM:** `88fa9363db6591dc653ca1ce3dd90f9c483da9fe7dc74548e76087f84cb45c89`</small>
+- [static-web-server-v3.0.0-beta.7-x86_64-pc-windows-msvc.zip](https://github.com/static-web-server/static-web-server/releases/download/v3.0.0-beta.7/static-web-server-v3.0.0-beta.7-x86_64-pc-windows-msvc.zip)<br>
+<small>**SHA256SUM:** `0b30f7178127a178ea0c3bb94e3fe52046973cefb11f7df05ae74bbd7c368fdb`</small>
+- [static-web-server-v3.0.0-beta.7-x86_64-unknown-freebsd.tar.gz](https://github.com/static-web-server/static-web-server/releases/download/v3.0.0-beta.7/static-web-server-v3.0.0-beta.7-x86_64-unknown-freebsd.tar.gz)<br>
+<small>**SHA256SUM:** `c2bcb8dd7a2ea8e5e063759ac096b5cbce2baf12d20bbc06916e4571763bb875`</small>
+- [static-web-server-v3.0.0-beta.7-x86_64-unknown-linux-gnu.tar.gz](https://github.com/static-web-server/static-web-server/releases/download/v3.0.0-beta.7/static-web-server-v3.0.0-beta.7-x86_64-unknown-linux-gnu.tar.gz)<br>
+<small>**SHA256SUM:** `89131c1e3d6ae14293354b8f6b911d6b15627f3c0a01d5403760d7f3eb218fee`</small>
+- [static-web-server-v3.0.0-beta.7-x86_64-unknown-linux-musl.tar.gz](https://github.com/static-web-server/static-web-server/releases/download/v3.0.0-beta.7/static-web-server-v3.0.0-beta.7-x86_64-unknown-linux-musl.tar.gz)<br>
+<small>**SHA256SUM:** `1cba73e35ff78300dcaa944fb8020716378705cd3cf8b1e6f9c28b86b049a17a`</small>
+- [static-web-server-v3.0.0-beta.7-x86_64-unknown-netbsd.tar.gz](https://github.com/static-web-server/static-web-server/releases/download/v3.0.0-beta.7/static-web-server-v3.0.0-beta.7-x86_64-unknown-netbsd.tar.gz)<br>
+<small>**SHA256SUM:** `b7ecda85a7696efe2f4917566b86cb912bbcde3f6b441ba11470d03d6dc747a6`</small>
+- [static-web-server-v3.0.0-beta.7-x86_64-unknown-illumos.tar.gz](https://github.com/static-web-server/static-web-server/releases/download/v3.0.0-beta.7/static-web-server-v3.0.0-beta.7-x86_64-unknown-illumos.tar.gz)<br>
+<small>**SHA256SUM:** `5f37b2ca150cbb9bc5174b6b675c69e2d0dc06e9db967fdfc7383bab44d152f6`</small>
 
 #### FIPS {#fips-x86_64}
 
-- [static-web-server-v3.0.0-beta.6-x86_64-unknown-linux-gnu-fips.tar.gz](https://github.com/static-web-server/static-web-server/releases/download/v3.0.0-beta.6/static-web-server-v3.0.0-beta.6-x86_64-unknown-linux-gnu-fips.tar.gz)<br>
-<small>**SHA256SUM:** `5e38786fb40b6ddf52f0b3f5f7324db66bb7553eeb90281e6925a1dc3519b8ab`</small>
-- [static-web-server-v3.0.0-beta.6-x86_64-unknown-linux-musl-fips.tar.gz](https://github.com/static-web-server/static-web-server/releases/download/v3.0.0-beta.6/static-web-server-v3.0.0-beta.6-x86_64-unknown-linux-musl-fips.tar.gz)<br>
-<small>**SHA256SUM:** `8b216851ebab6410fc4706f68fed6b891e04b54ea9768baee7f198d589b9a142`</small>
+- [static-web-server-v3.0.0-beta.7-x86_64-unknown-linux-gnu-fips.tar.gz](https://github.com/static-web-server/static-web-server/releases/download/v3.0.0-beta.7/static-web-server-v3.0.0-beta.7-x86_64-unknown-linux-gnu-fips.tar.gz)<br>
+<small>**SHA256SUM:** `3fcbe2964dc34cae101b1bd5f5483e3ecccf9ef800a6e2d1a5cb94bf060ceefe`</small>
+- [static-web-server-v3.0.0-beta.7-x86_64-unknown-linux-musl-fips.tar.gz](https://github.com/static-web-server/static-web-server/releases/download/v3.0.0-beta.7/static-web-server-v3.0.0-beta.7-x86_64-unknown-linux-musl-fips.tar.gz)<br>
+<small>**SHA256SUM:** `ec659fe4c7631ee5d3cda56f41ab6f2f7a23907550090485707ebca8e709b5ab`</small>
 
 ### ARM64
 
-- [static-web-server-v3.0.0-beta.6-aarch64-unknown-linux-gnu.tar.gz](https://github.com/static-web-server/static-web-server/releases/download/v3.0.0-beta.6/static-web-server-v3.0.0-beta.6-aarch64-unknown-linux-gnu.tar.gz)<br>
-<small>**SHA256SUM:** `f4142c5bb0055ca9e772b46ff1e54179a4234ffdeaf0913e275b8270dc5495f0`</small>
-- [static-web-server-v3.0.0-beta.6-aarch64-unknown-linux-musl.tar.gz](https://github.com/static-web-server/static-web-server/releases/download/v3.0.0-beta.6/static-web-server-v3.0.0-beta.6-aarch64-unknown-linux-musl.tar.gz)<br>
-<small>**SHA256SUM:** `54ab105dae7f6d1334547f36223d3636e8414601e206adb3f6cb314181fffa0a`</small>
-- [static-web-server-v3.0.0-beta.6-aarch64-apple-darwin.tar.gz](https://github.com/static-web-server/static-web-server/releases/download/v3.0.0-beta.6/static-web-server-v3.0.0-beta.6-aarch64-apple-darwin.tar.gz)<br>
-<small>**SHA256SUM:** `44677a7fd5156301800e3a8df9e4fb6cfbaad7cdbc0172f78696703532ee9ed2`</small>
-- [static-web-server-v3.0.0-beta.6-aarch64-linux-android.tar.gz](https://github.com/static-web-server/static-web-server/releases/download/v3.0.0-beta.6/static-web-server-v3.0.0-beta.6-aarch64-linux-android.tar.gz)<br>
-<small>**SHA256SUM:** `032492ab1e11c1ea72c1ae7277d21ddfa652049a9aa17fa18277dfdb2375d2e7`</small>
-- [static-web-server-v3.0.0-beta.6-aarch64-pc-windows-msvc.zip](https://github.com/static-web-server/static-web-server/releases/download/v3.0.0-beta.6/static-web-server-v3.0.0-beta.6-aarch64-pc-windows-msvc.zip)<br>
-<small>**SHA256SUM:** `5c09ae73cc0a8df9cce661f8546fcb15136afb4b903af077e47053e9258bc03b`</small>
+- [static-web-server-v3.0.0-beta.7-aarch64-unknown-linux-gnu.tar.gz](https://github.com/static-web-server/static-web-server/releases/download/v3.0.0-beta.7/static-web-server-v3.0.0-beta.7-aarch64-unknown-linux-gnu.tar.gz)<br>
+<small>**SHA256SUM:** `f6568c33fc5741e145d2f1cf54b8a82c654d1f924a7d9a3fed49c82d074922d3`</small>
+- [static-web-server-v3.0.0-beta.7-aarch64-unknown-linux-musl.tar.gz](https://github.com/static-web-server/static-web-server/releases/download/v3.0.0-beta.7/static-web-server-v3.0.0-beta.7-aarch64-unknown-linux-musl.tar.gz)<br>
+<small>**SHA256SUM:** `e7352964a13a3ad15c8327e1d122e1a86cee0fcb3279ea7f76db47b6d3f5b6c8`</small>
+- [static-web-server-v3.0.0-beta.7-aarch64-apple-darwin.tar.gz](https://github.com/static-web-server/static-web-server/releases/download/v3.0.0-beta.7/static-web-server-v3.0.0-beta.7-aarch64-apple-darwin.tar.gz)<br>
+<small>**SHA256SUM:** `1a6fada8a9feebcb3468e14ccddbe0c895014a56c3ae8a52f9d1f4c2d8dba3c5`</small>
+- [static-web-server-v3.0.0-beta.7-aarch64-linux-android.tar.gz](https://github.com/static-web-server/static-web-server/releases/download/v3.0.0-beta.7/static-web-server-v3.0.0-beta.7-aarch64-linux-android.tar.gz)<br>
+<small>**SHA256SUM:** `1b3fb64437c41a30e1d3ba13acdb351ea704a45ed46c13a63c8645b1e60eed00`</small>
+- [static-web-server-v3.0.0-beta.7-aarch64-pc-windows-msvc.zip](https://github.com/static-web-server/static-web-server/releases/download/v3.0.0-beta.7/static-web-server-v3.0.0-beta.7-aarch64-pc-windows-msvc.zip)<br>
+<small>**SHA256SUM:** `ad5f5c7c6b4c6e108ce70aebb8fd142e050eaf5145e32bed83dbb9a56a154275`</small>
 
 #### FIPS {#fips-aarch64}
 
-- [static-web-server-v3.0.0-beta.6-aarch64-unknown-linux-gnu-fips.tar.gz](https://github.com/static-web-server/static-web-server/releases/download/v3.0.0-beta.6/static-web-server-v3.0.0-beta.6-aarch64-unknown-linux-gnu-fips.tar.gz)<br>
-<small>**SHA256SUM:** `58148253516a29cdd51c0429f0f6f1b9e63b0a11037bd3c737cbd78d76d476bb`</small>
-- [static-web-server-v3.0.0-beta.6-aarch64-unknown-linux-musl-fips.tar.gz](https://github.com/static-web-server/static-web-server/releases/download/v3.0.0-beta.6/static-web-server-v3.0.0-beta.6-aarch64-unknown-linux-musl-fips.tar.gz)<br>
-<small>**SHA256SUM:** `5a639fa8d6379bed8cdf8f0453e0488f7d082a556d94188ce269a30d4ac74295`</small>
+- [static-web-server-v3.0.0-beta.7-aarch64-unknown-linux-gnu-fips.tar.gz](https://github.com/static-web-server/static-web-server/releases/download/v3.0.0-beta.7/static-web-server-v3.0.0-beta.7-aarch64-unknown-linux-gnu-fips.tar.gz)<br>
+<small>**SHA256SUM:** `6bcdd8c1375728128d712a95339d5a742ac67728a20e332accd5ba13b0015192`</small>
+- [static-web-server-v3.0.0-beta.7-aarch64-unknown-linux-musl-fips.tar.gz](https://github.com/static-web-server/static-web-server/releases/download/v3.0.0-beta.7/static-web-server-v3.0.0-beta.7-aarch64-unknown-linux-musl-fips.tar.gz)<br>
+<small>**SHA256SUM:** `63916b25bfd7fc5bdebb8d18b4764e0300827d50571e7e74a2d8ba0b4e9c9951`</small>
 
 ### x86
 
-- [static-web-server-v3.0.0-beta.6-i686-pc-windows-msvc.zip](https://github.com/static-web-server/static-web-server/releases/download/v3.0.0-beta.6/static-web-server-v3.0.0-beta.6-i686-pc-windows-msvc.zip)<br>
-<small>**SHA256SUM:** `4a61ff98fd195fab637b94cb9890cb61ec9d0089c6304e3ffe8ed784455e6863`</small>
-- [static-web-server-v3.0.0-beta.6-i686-unknown-freebsd.tar.gz](https://github.com/static-web-server/static-web-server/releases/download/v3.0.0-beta.6/static-web-server-v3.0.0-beta.6-i686-unknown-freebsd.tar.gz)<br>
-<small>**SHA256SUM:** `6b18f5ed77e4bd6fd1efccb097adcb5ae802f077580fb112a61708c45badcc9d`</small>
-- [static-web-server-v3.0.0-beta.6-i686-unknown-linux-gnu.tar.gz](https://github.com/static-web-server/static-web-server/releases/download/v3.0.0-beta.6/static-web-server-v3.0.0-beta.6-i686-unknown-linux-gnu.tar.gz)<br>
-<small>**SHA256SUM:** `82c1e8a385cc3a6e8088f769e8bb21052edc3f3c0ccceee69e6942b2de08bc6e`</small>
-- [static-web-server-v3.0.0-beta.6-i686-unknown-linux-musl.tar.gz](https://github.com/static-web-server/static-web-server/releases/download/v3.0.0-beta.6/static-web-server-v3.0.0-beta.6-i686-unknown-linux-musl.tar.gz)<br>
-<small>**SHA256SUM:** `87a9dd3567ce7c2bb642ef0713272835da20a8156e3284ff191d1f6b26e811d3`</small>
+- [static-web-server-v3.0.0-beta.7-i686-pc-windows-msvc.zip](https://github.com/static-web-server/static-web-server/releases/download/v3.0.0-beta.7/static-web-server-v3.0.0-beta.7-i686-pc-windows-msvc.zip)<br>
+<small>**SHA256SUM:** `b6ad7c2ac17891489af8f3764175cb47785aab613e8b4e64041b89bebe39f54f`</small>
+- [static-web-server-v3.0.0-beta.7-i686-unknown-freebsd.tar.gz](https://github.com/static-web-server/static-web-server/releases/download/v3.0.0-beta.7/static-web-server-v3.0.0-beta.7-i686-unknown-freebsd.tar.gz)<br>
+<small>**SHA256SUM:** `1e9f9b385bdea73d2144fbed218c75a50eeb97dace3bbd655938c81c1d8e0f4b`</small>
+- [static-web-server-v3.0.0-beta.7-i686-unknown-linux-gnu.tar.gz](https://github.com/static-web-server/static-web-server/releases/download/v3.0.0-beta.7/static-web-server-v3.0.0-beta.7-i686-unknown-linux-gnu.tar.gz)<br>
+<small>**SHA256SUM:** `69d6dd6f308cb523ec7c59370a9b952256eb5851a18a13bf4b7efbddc78a3bf0`</small>
+- [static-web-server-v3.0.0-beta.7-i686-unknown-linux-musl.tar.gz](https://github.com/static-web-server/static-web-server/releases/download/v3.0.0-beta.7/static-web-server-v3.0.0-beta.7-i686-unknown-linux-musl.tar.gz)<br>
+<small>**SHA256SUM:** `493241d7f43ce4f28057349b933300aaeea52c97d92752af22f9418218840b85`</small>
 
 ### ARM
 
-- [static-web-server-v3.0.0-beta.6-arm-unknown-linux-gnueabihf.tar.gz](https://github.com/static-web-server/static-web-server/releases/download/v3.0.0-beta.6/static-web-server-v3.0.0-beta.6-arm-unknown-linux-gnueabihf.tar.gz)<br>
-<small>**SHA256SUM:** `4232a3d00923987b160521327004716c9f37b236985800c01078ff49c3902506`</small>
-- [static-web-server-v3.0.0-beta.6-arm-unknown-linux-musleabihf.tar.gz](https://github.com/static-web-server/static-web-server/releases/download/v3.0.0-beta.6/static-web-server-v3.0.0-beta.6-arm-unknown-linux-musleabihf.tar.gz)<br>
-<small>**SHA256SUM:** `90d0cac11d81912f14a8850a86cad5aaba9114db23236f5ef24e0c422ea2cc22`</small>
-- [static-web-server-v3.0.0-beta.6-armv7-unknown-linux-musleabihf.tar.gz](https://github.com/static-web-server/static-web-server/releases/download/v3.0.0-beta.6/static-web-server-v3.0.0-beta.6-armv7-unknown-linux-musleabihf.tar.gz)<br>
-<small>**SHA256SUM:** `6ce453e5a023194edcd7b07c3cd45f4d395536bea549e6b321293585e4d716ec`</small>
-- [static-web-server-v3.0.0-beta.6-armv7-unknown-linux-gnueabihf.tar.gz](https://github.com/static-web-server/static-web-server/releases/download/v3.0.0-beta.6/static-web-server-v3.0.0-beta.6-armv7-unknown-linux-gnueabihf.tar.gz)<br>
-<small>**SHA256SUM:** `f0940e65537df2bc44a6a741fb4d09491f740dcb3d495838baa004c68c2ef23a`</small>
+- [static-web-server-v3.0.0-beta.7-arm-unknown-linux-gnueabihf.tar.gz](https://github.com/static-web-server/static-web-server/releases/download/v3.0.0-beta.7/static-web-server-v3.0.0-beta.7-arm-unknown-linux-gnueabihf.tar.gz)<br>
+<small>**SHA256SUM:** `384583aa58585d1ecf15423a780c9a80a5e8f7c8486c00155daa4b033549d65f`</small>
+- [static-web-server-v3.0.0-beta.7-arm-unknown-linux-musleabihf.tar.gz](https://github.com/static-web-server/static-web-server/releases/download/v3.0.0-beta.7/static-web-server-v3.0.0-beta.7-arm-unknown-linux-musleabihf.tar.gz)<br>
+<small>**SHA256SUM:** `22b36b502183ae12f617858bcf106aa93d71fb915ba3d4598633bf3867f8a113`</small>
+- [static-web-server-v3.0.0-beta.7-armv7-unknown-linux-musleabihf.tar.gz](https://github.com/static-web-server/static-web-server/releases/download/v3.0.0-beta.7/static-web-server-v3.0.0-beta.7-armv7-unknown-linux-musleabihf.tar.gz)<br>
+<small>**SHA256SUM:** `dee43826747b201565d8845043d63aba59053c52ba71fb4d51f9d7db503bf2d3`</small>
+- [static-web-server-v3.0.0-beta.7-armv7-unknown-linux-gnueabihf.tar.gz](https://github.com/static-web-server/static-web-server/releases/download/v3.0.0-beta.7/static-web-server-v3.0.0-beta.7-armv7-unknown-linux-gnueabihf.tar.gz)<br>
+<small>**SHA256SUM:** `24ae59c0a021a04c11f50b53d52a3b34d87a58e389509420beed21d41cd9e69b`</small>
 
 ### PowerPC
 
-- [static-web-server-v3.0.0-beta.6-powerpc64le-unknown-linux-gnu.tar.gz](https://github.com/static-web-server/static-web-server/releases/download/v3.0.0-beta.6/static-web-server-v3.0.0-beta.6-powerpc64le-unknown-linux-gnu.tar.gz)<br>
-<small>**SHA256SUM:** `8ff78164684f6f8ae04f2a998a01c5a2a1e713d74c027b6f631cf12f72732030`</small>
+- [static-web-server-v3.0.0-beta.7-powerpc64le-unknown-linux-gnu.tar.gz](https://github.com/static-web-server/static-web-server/releases/download/v3.0.0-beta.7/static-web-server-v3.0.0-beta.7-powerpc64le-unknown-linux-gnu.tar.gz)<br>
+<small>**SHA256SUM:** `4a1894078f04f5cd3cb97c1d5fab8ab18d1addd600186684fee6bd1637759d79`</small>
 
 ### S390X
 
-- [static-web-server-v3.0.0-beta.6-s390x-unknown-linux-gnu.tar.gz](https://github.com/static-web-server/static-web-server/releases/download/v3.0.0-beta.6/static-web-server-v3.0.0-beta.6-s390x-unknown-linux-gnu.tar.gz)<br>
-<small>**SHA256SUM:** `58601c7ddfc3794d4016fb25f1431c5fafb7ae4d274bbef57aea519dfe9af220`</small>
+- [static-web-server-v3.0.0-beta.7-s390x-unknown-linux-gnu.tar.gz](https://github.com/static-web-server/static-web-server/releases/download/v3.0.0-beta.7/static-web-server-v3.0.0-beta.7-s390x-unknown-linux-gnu.tar.gz)<br>
+<small>**SHA256SUM:** `88ac3532221b25b37ac05567eec7b51c96941670184b5af5978dea7bd8f511d3`</small>
 
 ## Source files
 
-- [static-web-server-3.0.0-beta.6.tar.gz](https://github.com/static-web-server/static-web-server/archive/refs/tags/v3.0.0-beta.6.tar.gz)<br>
-<small>**SHA256SUM:** `c8138aecb12ef3a5b3255784c6db8d95b3ca939edfd4c8337e71dd1f87dc6803`</small>
-- [static-web-server-3.0.0-beta.6.zip](https://github.com/static-web-server/static-web-server/archive/refs/tags/v3.0.0-beta.6.zip)<br>
-<small>**SHA256SUM:** `0ff5219aaf53c695ebdb760a2736fb6cc4545e84cf200c18cf74bc69dbf53689`</small>
+- [static-web-server-3.0.0-beta.7.tar.gz](https://github.com/static-web-server/static-web-server/archive/refs/tags/v3.0.0-beta.7.tar.gz)<br>
+<small>**SHA256SUM:** `fe9dcc961c3a8926f22514aa0bd2aba6f3993d5f6512f7abde9e04fab1f5cff6`</small>
+- [static-web-server-3.0.0-beta.7.zip](https://github.com/static-web-server/static-web-server/archive/refs/tags/v3.0.0-beta.7.zip)<br>
+<small>**SHA256SUM:** `5bd5e656ea2059daa470c76e22f546063011629f4787ef64fad5f1426dac05fa`</small>
