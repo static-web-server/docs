@@ -1,21 +1,20 @@
 /* Home page footer */
 
 .sws-footer {
-  padding-block: 48px;
-  background: var(--sws-bg);
+  padding-block: 56px;
 }
 
-.sws-footer-row {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
+.sws-footer-inner {
+  display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  gap: 24px 48px;
+  justify-content: space-between;
+  gap: 24px 40px;
 }
 
 .sws-brand {
   display: inline-flex;
   align-items: center;
-  justify-self: start;
   gap: 10px;
   min-height: 44px;
   font-weight: 600;
@@ -37,24 +36,31 @@ html.dark .sws-logo-light {
 .sws-footer-nav {
   display: flex;
   flex-wrap: wrap;
-  gap: 0 28px;
+  gap: 2px;
+  margin-inline-end: -14px;
 }
 
+/* The same pills as in the header */
 .sws-footer-nav a {
-  display: inline-flex;
+  display: flex;
   align-items: center;
   min-height: 44px;
+  padding-inline: 14px;
   color: var(--sws-text-muted);
   font-size: 0.9375rem;
-  transition: color var(--sws-fast);
+  border-radius: var(--sws-radius);
+  transition:
+    color var(--sws-fast),
+    background-color var(--sws-fast);
 }
 
 .sws-footer-nav a:hover {
   color: var(--sws-text-strong);
+  background: var(--sws-surface);
 }
 
 .sws-footer-meta {
-  grid-column: 1 / -1;
+  flex-basis: 100%;
   margin: 0;
   padding-block-start: 24px;
   border-top: 1px solid var(--sws-border-soft);
@@ -76,19 +82,15 @@ html.dark .sws-logo-light {
 }
 
 @media (max-width: 959px) {
-  .sws-footer-row {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 12px;
-  }
-
-  .sws-footer-meta {
-    margin-block-start: 12px;
+  .sws-footer-nav {
+    margin-inline: -14px;
   }
 }
 
-@media (max-width: 479px) {
+@media (max-width: 599px) {
   .sws-footer-nav {
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    width: calc(100% + 28px);
   }
 }

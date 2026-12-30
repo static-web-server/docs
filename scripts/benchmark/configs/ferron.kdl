@@ -1,0 +1,5 @@
+// Defaults, no access log. Compression is on by default and its gzip level is
+// fixed to 4 in the source. One thread per available CPU.
+:8080 {
+  root "/public"
+}

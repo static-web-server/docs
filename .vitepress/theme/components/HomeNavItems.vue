@@ -8,7 +8,7 @@ const props = defineProps<{
 }>()
 
 const ITEMS = [
-  { id: 'why', text: 'Why SWS' },
+  { id: 'why', text: 'Benefits' },
   { id: 'features', text: 'Features' },
   { id: 'config', text: 'Configure' },
   { id: 'benchmarks', text: 'Benchmarks' },

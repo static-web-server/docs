@@ -2,7 +2,7 @@
 
 .Layout .VPNav .VPNavBar,
 .Layout .VPNav .VPNavBar.has-sidebar {
-  background-color: color-mix(in srgb, var(--sws-bg) 88%, transparent);
+  background-color: color-mix(in srgb, var(--sws-bg) 82%, transparent);
   -webkit-backdrop-filter: saturate(1.6) blur(12px);
   backdrop-filter: saturate(1.6) blur(12px);
 }
@@ -43,57 +43,79 @@
 
 .Layout .VPNavBarMenuLink {
   color: var(--sws-text-muted);
-  transition: color var(--sws-fast);
 }
 
-.Layout .VPNavBarMenuLink:hover {
+/* Links are 36px pills, like the search field beside them */
+.Layout .VPNavBarMenuLink,
+.home-nav-items a {
+  height: 36px;
+  padding-inline: 12px;
+  font-size: 0.875rem;
+  font-weight: 500;
+  line-height: 36px;
+  border-radius: var(--sws-radius);
+  transition:
+    color var(--sws-fast),
+    background-color var(--sws-fast);
+}
+
+:is(.Layout .VPNavBarMenuLink, .home-nav-items a):hover {
   color: var(--sws-text-strong);
+  background-color: var(--sws-surface);
 }
 
-.Layout .VPNavBarMenuLink.active {
-  color: var(--sws-accent);
+.Layout .VPNavBarMenuLink.active,
+.home-nav-items a[aria-current] {
+  color: var(--sws-text-strong);
+  background-color: var(--sws-surface-2);
+}
+
+/* No line under the bar until something scrolls below it */
+.Layout .VPNavBar .divider {
+  transition: opacity 0.25s;
+}
+
+.sws-home .VPNavBar.top:not(.screen-open) .divider {
+  opacity: 0;
+}
+
+/* Space separates the groups, not rules */
+.Layout .VPNavBar :is(.appearance, .social-links)::before {
+  background-color: transparent;
+}
+
+.Layout .VPNavBar .VPSocialLink {
+  width: 36px;
+  height: 36px;
+  color: var(--sws-text-muted);
+  border-radius: var(--sws-radius);
+  transition:
+    color var(--sws-fast),
+    background-color var(--sws-fast);
+}
+
+.Layout .VPNavBar .VPSocialLink:hover {
+  color: var(--sws-text-strong);
+  background-color: var(--sws-surface);
 }
 
 /* Section links on the home page */
 .home-nav-items {
   display: flex;
   align-items: center;
-  margin-inline: 24px auto;
+  gap: 2px;
+  margin-inline: 20px auto;
 }
 
 .home-nav-items a {
-  position: relative;
-  padding-inline: 12px;
-  font-size: 0.875rem;
-  font-weight: 500;
-  line-height: var(--vp-nav-height);
   color: var(--sws-text-muted);
   white-space: nowrap;
-  transition: color var(--sws-fast);
-}
-
-.home-nav-items a:hover,
-.home-nav-items a[aria-current] {
-  color: var(--sws-text-strong);
-}
-
-.home-nav-items a::after {
-  content: "";
-  position: absolute;
-  inset: auto 12px 0;
-  height: 2px;
-  background: var(--sws-accent);
-  transform: scaleX(0);
-  transition: transform 0.3s var(--sws-ease);
-}
-
-.home-nav-items a[aria-current]::after {
-  transform: scaleX(1);
 }
 
 @media (max-width: 1099px) {
   .VPNavBar .home-nav-items {
-    margin-inline-start: 12px;
+    gap: 0;
+    margin-inline-start: 8px;
   }
 
   /* The section links need the room */
@@ -110,9 +132,6 @@
     padding-inline: 8px;
   }
 
-  .VPNavBar .home-nav-items a::after {
-    inset-inline: 8px;
-  }
 }
 
 @media (max-width: 959px) {
@@ -146,16 +165,19 @@
     background-color: var(--sws-surface);
     border: 1px solid var(--sws-border-soft);
     border-radius: var(--sws-radius);
-    transition: border-color var(--sws-fast);
+    transition:
+      border-color var(--sws-fast),
+      background-color var(--sws-fast);
   }
 
   .Layout .VPNavBarSearch .VPNavBarSearchButton:hover {
+    background-color: var(--sws-bg);
     border-color: var(--sws-border);
   }
 
   .Layout .VPNavBarSearchButton .keys {
     margin-left: auto;
-    padding: 4px 6px;
+    padding: 4px 7px;
     background: var(--sws-bg);
     border-color: var(--sws-border-soft);
     border-radius: var(--sws-radius-sm);

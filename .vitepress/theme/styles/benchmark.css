@@ -3,42 +3,34 @@
 .sws-bench-tabs {
   display: flex;
   flex-wrap: wrap;
-  column-gap: clamp(20px, 2.6vw, 32px);
-  border-bottom: 1px solid var(--sws-border);
+  gap: 4px;
 }
 
 .sws-bench-tabs button {
-  position: relative;
   display: flex;
   align-items: center;
   gap: 10px;
-  min-height: 52px;
-  padding: 0;
+  min-height: 44px;
+  padding: 0 14px;
   font: 500 1rem/1.5 var(--sws-font-sans);
   color: var(--sws-text-muted);
   background: none;
   border: 0;
+  border-radius: var(--sws-radius);
   cursor: pointer;
-  transition: color var(--sws-fast);
+  transition:
+    color var(--sws-fast),
+    background-color var(--sws-fast);
 }
 
-.sws-bench-tabs button:hover,
+.sws-bench-tabs button:hover {
+  color: var(--sws-text-strong);
+  background: var(--sws-surface);
+}
+
 .sws-bench-tabs button[aria-selected="true"] {
   color: var(--sws-text-strong);
-}
-
-.sws-bench-tabs button::after {
-  content: "";
-  position: absolute;
-  inset: auto 0 -1px;
-  height: 2px;
-  background: var(--sws-accent);
-  transform: scaleX(0);
-  transition: transform 0.3s var(--sws-ease);
-}
-
-.sws-bench-tabs button[aria-selected="true"]::after {
-  transform: none;
+  background: var(--sws-surface-2);
 }
 
 .sws-bench h3 {
@@ -70,7 +62,7 @@
 
 .sws-bench-rows li {
   display: grid;
-  grid-template-columns: 9rem minmax(0, 1fr) 6.5rem;
+  grid-template-columns: 8.5rem minmax(0, 1fr) 6.5rem;
   gap: 24px;
   align-items: center;
   width: 100%;
@@ -78,9 +70,21 @@
   color: var(--sws-text);
 }
 
+.sws-bench-rows.has-cpu li {
+  grid-template-columns: 8.5rem minmax(0, 1fr) 5rem 10.5rem;
+}
+
 .sws-bench-value {
   text-align: right;
   font-variant-numeric: tabular-nums;
+}
+
+/* CPU load next to each result. Memory and image size have none */
+.sws-bench-cpu {
+  color: var(--sws-text-muted);
+  font-size: 0.9375rem;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
 }
 
 .sws-bench-rows .is-sws :is(.sws-bench-name, .sws-bench-value) {
@@ -106,22 +110,23 @@
   inset-block: 0;
   left: 0;
   width: max(2px, calc(var(--value) * 100%));
-  background: var(--sws-text-dim);
-  border-radius: 0 4px 4px 0;
-  opacity: 0.5;
+  background: var(--sws-hatch);
+  border: 1px solid var(--sws-pencil);
+  border-radius: 0 2px 2px 0;
   transition: width 0.7s var(--sws-ease);
 }
 
 .is-sws .sws-bench-bar {
   background: var(--sws-accent);
-  opacity: 1;
+  border-color: var(--sws-accent);
 }
 
+/* From idle to peak memory */
 .sws-bench-range {
   position: absolute;
   top: calc(100% + 3px);
   left: calc(var(--min) * 100%);
-  width: calc((var(--max) - var(--min)) * 100%);
+  width: calc((var(--value) - var(--min)) * 100%);
   height: 1px;
   background: var(--sws-text-dim);
 }
@@ -143,13 +148,42 @@
   position: absolute;
 }
 
+/* What the numbers say, beside what is true for all of them */
+.sws-bench-text {
+  display: grid;
+  gap: 20px 48px;
+  margin-block-start: 32px;
+}
+
+@media (min-width: 960px) {
+  .sws-bench-text {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+  }
+}
+
 .sws-bench-note {
-  min-height: calc(3 * 1.6em);
-  margin: 24px 0 0;
-  max-width: 44rem;
+  min-height: calc(4 * 1.6em);
+  margin: 0;
   color: var(--sws-text-muted);
   line-height: 1.6;
   text-wrap: pretty;
+}
+
+.sws-bench-cache {
+  margin: 0;
+  padding: 16px 20px;
+  color: var(--sws-text-muted);
+  line-height: 1.6;
+  text-wrap: pretty;
+  background: var(--sws-surface);
+  border: 1px solid var(--sws-border-soft);
+  border-radius: var(--sws-radius-lg);
+}
+
+.sws-bench-cache strong {
+  font-weight: 500;
+  color: var(--sws-text-strong);
 }
 
 .sws-bench-more {
@@ -187,9 +221,21 @@
   transform: rotate(45deg);
 }
 
+/* Side by side, so the text is as wide as the table and its lines stay short */
+.sws-bench-method {
+  display: grid;
+  gap: 16px 40px;
+  margin-block: 8px 32px;
+}
+
+@media (min-width: 960px) {
+  .sws-bench-method {
+    grid-template-columns: minmax(0, 0.8fr) repeat(2, minmax(0, 1.1fr));
+  }
+}
+
 .sws-bench-more p {
-  max-width: 44rem;
-  margin: 8px 0 16px;
+  margin: 0;
   color: var(--sws-text-muted);
   line-height: 1.65;
 }
@@ -214,7 +260,13 @@
   border-top: 1px solid var(--sws-border-soft);
 }
 
-.sws-bench-table :is(th, td):is(:first-child, :nth-child(2)) {
+.sws-bench-table small {
+  display: block;
+  font-size: 0.8125rem;
+  color: var(--sws-text-muted);
+}
+
+.sws-bench-table :is(th, td):is(:first-child, :nth-child(-n + 3)) {
   text-align: left;
 }
 
@@ -228,13 +280,11 @@
   .sws-bench-tabs {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    column-gap: 20px;
-    border-bottom: 0;
   }
 
   .sws-bench-tabs button {
     min-height: 48px;
-    border-bottom: 1px solid var(--sws-border);
+    text-align: left;
   }
 
   /* Titles take one or two lines */
@@ -245,10 +295,11 @@
 
   /* Name and value above the bar */
   .sws-bench-rows {
-    --row: 58px;
+    --row: 80px;
   }
 
-  .sws-bench-rows li {
+  .sws-bench-rows li,
+  .sws-bench-rows.has-cpu li {
     grid-template-columns: minmax(0, 1fr) auto;
     gap: 6px 16px;
     align-content: center;
@@ -257,6 +308,12 @@
   .sws-bench-track {
     grid-area: 2 / 1 / auto / span 2;
     height: 10px;
+  }
+
+  .sws-bench-cpu {
+    grid-area: 3 / 1 / auto / span 2;
+    font-size: 0.875rem;
+    text-align: left;
   }
 
   .sws-bench-track::before {

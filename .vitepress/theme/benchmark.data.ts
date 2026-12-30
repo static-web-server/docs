@@ -10,13 +10,17 @@ export interface Measured {
   max?: number
   /** The load generator had no CPU left, so the real value may be higher */
   atLeast?: boolean
+  /** Used share of the server's CPUs, 0 to 100 */
+  cpuPercent?: number
+  /** Microseconds of CPU time per request */
+  cpuTime?: number
 }
 
 export interface Server {
   id: string
   name: string
   version: string
-  small?: Measured
+  small: Measured
   medium?: Measured
   gzip?: Measured
   /** Microseconds of CPU time per request for the small page */
@@ -44,8 +48,17 @@ interface Result {
   memory: { idleAnonBytes: number; peakAnonBytes: number }
 }
 
-const cell = (c?: Cell | null): Measured | undefined =>
-  c ? { value: c.rps.median, min: c.rps.min, max: c.rps.max, atLeast: c.loadGeneratorSaturated } : undefined
+function cell(c: Cell | null | undefined, cpus: number): Measured | undefined {
+  if (!c) return undefined
+  return {
+    value: c.rps.median,
+    min: c.rps.min,
+    max: c.rps.max,
+    atLeast: c.loadGeneratorSaturated,
+    cpuPercent: c.serverCpuPercent,
+    cpuTime: ((c.serverCpuPercent / 100) * cpus * 1e6) / c.rps.median,
+  }
+}
 
 /** The few numbers the home page shows, out of the full benchmark result */
 export default {
@@ -58,16 +71,19 @@ export default {
     const cpus = environment.serverCpus.split(',').length
     // The second run of SWS v3, with its default headers, is only in the result file
     const compared = Object.entries(servers).filter(([id]) => id !== 'sws-v3-defaults')
-    return compared.map(([id, s]) => ({
-      id,
-      name: s.name,
-      version: /\d+\.\d+(\.\d+)?(-[\w.]+)?/.exec(s.version)?.[0] ?? s.version,
-      small: cell(s.scenarios.small),
-      medium: cell(s.scenarios.medium),
-      gzip: cell(s.scenarios.gzip),
-      cpu: { value: ((s.scenarios.small.serverCpuPercent / 100) * cpus * 1e6) / s.scenarios.small.rps.median },
-      memory: { value: s.memory.peakAnonBytes / 2 ** 20, min: s.memory.idleAnonBytes / 2 ** 20 },
-      image: { value: s.compressedBytes / 1e6 },
-    }))
+    return compared.map(([id, s]) => {
+      const small = cell(s.scenarios.small, cpus)!
+      return {
+        id,
+        name: s.name,
+        version: /\d+\.\d+(\.\d+)?(-[\w.]+)?/.exec(s.version)?.[0] ?? s.version,
+        small,
+        medium: cell(s.scenarios.medium, cpus),
+        gzip: cell(s.scenarios.gzip, cpus),
+        cpu: { value: small.cpuTime!, cpuPercent: small.cpuPercent },
+        memory: { value: s.memory.peakAnonBytes / 2 ** 20, min: s.memory.idleAnonBytes / 2 ** 20 },
+        image: { value: s.compressedBytes / 1e6 },
+      }
+    })
   },
 }

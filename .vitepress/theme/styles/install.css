@@ -2,51 +2,53 @@
 
 .sws-install {
   color: var(--sws-text);
-  background: var(--sws-bg);
+  background-color: var(--sws-bg);
 }
 
 html.dark .sws-install {
   border-block: 1px solid var(--sws-border-soft);
 }
 
-.sws-install-line {
-  display: flex;
-  align-items: center;
-  gap: 8px;
+.sws-install .sws-tabs {
   max-width: 1040px;
   margin-inline: auto;
-  padding: 7px;
-  background: var(--sws-surface);
-  border: 1px solid var(--sws-border);
-  border-radius: var(--sws-radius-lg);
-  transition: border-color var(--sws-fast);
 }
 
-.sws-install-line:focus-within,
-.sws-install-line:hover {
-  border-color: var(--sws-text-dim);
-}
-
-.sws-install-line .sws-code {
-  flex: 1;
-  min-width: 0;
-  padding: 10px 12px;
+/* Commands wrap, so nobody copies half of one */
+.sws-install .sws-tabs .sws-code {
   white-space: pre-wrap;
   overflow-wrap: anywhere;
 }
 
-.sws-install-prompt {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: center;
-  gap: 4px 10px;
-  margin: 0 0 16px;
+/* Beta note, and the way from v2 */
+.sws-install-notes {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 40px 64px;
+  max-width: 1040px;
+  margin: 56px auto 0;
   color: var(--sws-text-muted);
 }
 
-.sws-install-line + .sws-install-prompt {
-  margin-block-start: 48px;
+.sws-install-notes h3 {
+  font-size: 1.125rem;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.sws-install-notes :is(p, ul) {
+  margin: 12px 0 0;
+  line-height: 1.65;
+  text-wrap: pretty;
+}
+
+.sws-install-notes ul {
+  padding: 0;
+  list-style: none;
+}
+
+.sws-install-notes li + li {
+  margin-block-start: 8px;
 }
 
 .sws-install .sws-actions {
@@ -106,13 +108,8 @@ html.dark .sws-install {
 }
 
 @media (max-width: 767px) {
-  .sws-install-line {
-    flex-direction: column;
-    align-items: stretch;
-  }
-
-  .sws-install-line .sws-code {
-    text-align: left;
+  .sws-install-notes {
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 

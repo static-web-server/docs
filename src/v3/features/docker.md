@@ -24,8 +24,7 @@ All Docker images are [Multi-Arch](https://www.docker.com/blog/how-to-rapidly-bu
 
 > [!TIP] `Scratch` and `Alpine` images use statically-linked binaries
 >
-> > `Sc
-`Scratch`and`Alpine` based Docker images use a statically-linked binary that is portable, performant and dependency-free thanks to [musl libc](https://www.musl-libc.org/), keeping containers as lean as possible.
+> `Scratch` and `Alpine` based Docker images use a statically-linked binary that is portable, performant and dependency-free thanks to [musl libc](https://www.musl-libc.org/), keeping containers as lean as possible.
 
 > [!TIP] `Debian` images use dynamically-linked binaries
 >
@@ -56,32 +55,36 @@ To give the server a quick try just run the following commands.
 > [!TIP] Tips
 >
 > [The SWS CLI arguments](../configuration/cli.md) can be provided directly to the container or omitted as shown below.
-> A Docker volume like `-v $HOME/my-public-dir:/public` can be specified to overwrite the default root directory.
+> A Docker volume like `-v $HOME/my-public-dir:/public` puts your own files in the root directory.
+
+> [!IMPORTANT] Set the root directory
+>
+> SWS serves its working directory by default. In a container that is `/` (Scratch) or `/home/sws` (Alpine and Debian), not the directory with your site. Set `SERVER_ROOT` as shown below, or pass `--root`.
 
 To run SWS, there are several Docker image variants that you can use.
 
 ### Scratch (just the binary)
 
 ```sh
-docker run --rm -it -p 8080:8080 joseluisq/static-web-server:3.0.0-beta.2 -g info
+docker run --rm -it -p 8080:8080 -e SERVER_ROOT=/public joseluisq/static-web-server:3.0.0-beta.7 -g info
 # or
-docker run --rm -it -p 8080:8080 ghcr.io/static-web-server/static-web-server:3.0.0-beta.2 -g info
+docker run --rm -it -p 8080:8080 -e SERVER_ROOT=/public ghcr.io/static-web-server/static-web-server:3.0.0-beta.7 -g info
 ```
 
 ### Alpine
 
 ```sh
-docker run --rm -it -p 8080:8080 joseluisq/static-web-server:3.0.0-beta.2-alpine -g info
+docker run --rm -it -p 8080:8080 -e SERVER_ROOT=/var/public joseluisq/static-web-server:3.0.0-beta.7-alpine -g info
 # or
-docker run --rm -it -p 8080:8080 ghcr.io/static-web-server/static-web-server:3.0.0-beta.2-alpine -g info
+docker run --rm -it -p 8080:8080 -e SERVER_ROOT=/var/public ghcr.io/static-web-server/static-web-server:3.0.0-beta.7-alpine -g info
 ```
 
 ### Debian
 
 ```sh
-docker run --rm -it -p 8080:8080 joseluisq/static-web-server:3.0.0-beta.2-debian -g info
+docker run --rm -it -p 8080:8080 -e SERVER_ROOT=/var/public joseluisq/static-web-server:3.0.0-beta.7-debian -g info
 # or
-docker run --rm -it -p 8080:8080 ghcr.io/static-web-server/static-web-server:3.0.0-beta.2-debian -g info
+docker run --rm -it -p 8080:8080 -e SERVER_ROOT=/var/public ghcr.io/static-web-server/static-web-server:3.0.0-beta.7-debian -g info
 ```
 
 ## FIPS-validated TLS
@@ -96,7 +99,7 @@ Platforms supported by FIPS images are `linux/amd64` and `linux/arm64` only.
 To verify that the image supports FIPS mode, check the output of the following command:
 
 ```sh{3}
-docker run --rm ghcr.io/static-web-server/static-web-server:3.0.0-beta.2-fips -V | grep -i "fips"
+docker run --rm ghcr.io/static-web-server/static-web-server:3.0.0-beta.7-fips -V | grep -i "fips"
 # FIPS Mode:
 #   Module Version:   AWS-LC-FIPS 3.0.x
 #   Crypto Provider:  aws-lc-rs (via aws-lc-fips-sys)
@@ -106,25 +109,25 @@ docker run --rm ghcr.io/static-web-server/static-web-server:3.0.0-beta.2-fips -V
 
 ```sh
 # Scratch (just the binary)
-docker run --rm -it -p 8080:8080 joseluisq/static-web-server:3.0.0-beta.2-fips -g info
+docker run --rm -it -p 8080:8080 -e SERVER_ROOT=/public joseluisq/static-web-server:3.0.0-beta.7-fips -g info
 # or
-docker run --rm -it -p 8080:8080 ghcr.io/static-web-server/static-web-server:3.0.0-beta.2-fips -g info
+docker run --rm -it -p 8080:8080 -e SERVER_ROOT=/public ghcr.io/static-web-server/static-web-server:3.0.0-beta.7-fips -g info
 ```
 
 ### Alpine {#fips-alpine}
 
 ```sh
-docker run --rm -it -p 8080:8080 joseluisq/static-web-server:3.0.0-beta.2-fips-alpine -g info
+docker run --rm -it -p 8080:8080 -e SERVER_ROOT=/var/public joseluisq/static-web-server:3.0.0-beta.7-fips-alpine -g info
 # or
-docker run --rm -it -p 8080:8080 ghcr.io/static-web-server/static-web-server:3.0.0-beta.2-fips-alpine -g info
+docker run --rm -it -p 8080:8080 -e SERVER_ROOT=/var/public ghcr.io/static-web-server/static-web-server:3.0.0-beta.7-fips-alpine -g info
 ```
 
 ### Debian {#fips-debian}
 
 ```sh
-docker run --rm -it -p 8080:8080 joseluisq/static-web-server:3.0.0-beta.2-fips-debian -g info
+docker run --rm -it -p 8080:8080 -e SERVER_ROOT=/var/public joseluisq/static-web-server:3.0.0-beta.7-fips-debian -g info
 # or
-docker run --rm -it -p 8080:8080 ghcr.io/static-web-server/static-web-server:3.0.0-beta.2-fips-debian -g info
+docker run --rm -it -p 8080:8080 -e SERVER_ROOT=/var/public ghcr.io/static-web-server/static-web-server:3.0.0-beta.7-fips-debian -g info
 ```
 
 ### Development
@@ -133,9 +136,9 @@ Additionally, we publish **development** Docker images based on `master` branch 
 
 ```sh
 # Scratch (just the binary)
-docker run --rm -it -p 8080:8080 ghcr.io/static-web-server/static-web-server:devel -g info
+docker run --rm -it -p 8080:8080 -e SERVER_ROOT=/public ghcr.io/static-web-server/static-web-server:devel -g info
 # Debian
-docker run --rm -it -p 8080:8080 ghcr.io/static-web-server/static-web-server:devel-debian -g info
+docker run --rm -it -p 8080:8080 -e SERVER_ROOT=/var/public ghcr.io/static-web-server/static-web-server:devel-debian -g info
 ```
 
 ## Dockerfile
@@ -145,27 +148,27 @@ SWS Docker images can be extended as needed.
 Extending the **Scratch** Docker image (just the binary)
 
 ```Dockerfile
-FROM joseluisq/static-web-server:3.0.0-beta.2
+FROM joseluisq/static-web-server:3.0.0-beta.7
 # or
-FROM ghcr.io/static-web-server/static-web-server:3.0.0-beta.2
+FROM ghcr.io/static-web-server/static-web-server:3.0.0-beta.7
 # do stuff...
 ```
 
 Or the **Alpine**
 
 ```Dockerfile
-FROM joseluisq/static-web-server:3.0.0-beta.2-alpine
+FROM joseluisq/static-web-server:3.0.0-beta.7-alpine
 # or
-FROM ghcr.io/static-web-server/static-web-server:3.0.0-beta.2-alpine
+FROM ghcr.io/static-web-server/static-web-server:3.0.0-beta.7-alpine
 # do stuff...
 ```
 
 Or the **Debian**
 
 ```Dockerfile
-FROM joseluisq/static-web-server:3.0.0-beta.2-debian
+FROM joseluisq/static-web-server:3.0.0-beta.7-debian
 # or
-FROM ghcr.io/static-web-server/static-web-server:3.0.0-beta.2-debian
+FROM ghcr.io/static-web-server/static-web-server:3.0.0-beta.7-debian
 # do stuff...
 ```
 
@@ -178,7 +181,7 @@ version: '3.3'
 
 services:
   website:
-  image: joseluisq/static-web-server:3.0.0-beta.2-alpine
+    image: joseluisq/static-web-server:3.0.0-beta.7-alpine
     container_name: 'website'
     ports:
       - 8080:8080
@@ -220,7 +223,7 @@ services:
       - '/var/run/docker.sock:/var/run/docker.sock:ro'
 
   website:
-    image: joseluisq/static-web-server:3.0.0-beta.2
+    image: joseluisq/static-web-server:3.0.0-beta.7
     environment:
       # Note: those envs are customizable but also optional
       - SERVER_ROOT=/public
@@ -228,8 +231,6 @@ services:
       - /var/www/website:/public
       # Or use an existing Docker volume
       # - website_data:/public
-    ports:
-      - '8080:8080'
     labels:
       - 'traefik.enable=true'
       - 'traefik.docker.network=traefik_net'
@@ -261,9 +262,8 @@ metadata:
 spec:
   containers:
     - name: sws
-      image: ghcr.io/static-web-server/static-web-server:3.0.0-beta.2
-      command:
-        - static-web-server
+      image: ghcr.io/static-web-server/static-web-server:3.0.0-beta.7
+      args:
         - --root=/public
         - --health
       ports:

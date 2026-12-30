@@ -62,20 +62,113 @@
   transform: rotate(-45deg);
 }
 
-/* Terminal, with the cog from cog.css behind it */
+/* Terminal, with the drawing from engine.css behind it */
 .sws-hero-art {
   position: relative;
   min-width: 0;
 }
 
-.sws-hero-art .sws-window {
-  position: relative;
+/* The terminal and its examples (HeroTerminal.vue) */
+.sws-hero-terminal .sws-window-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-block: 0;
+  padding-right: 11px;
+  white-space: nowrap;
+}
+
+.sws-hero-marks {
+  display: flex;
+}
+
+.sws-hero-marks button {
+  display: flex;
+  align-items: center;
+  /* As wide as the title leaves room for on small phones */
+  width: clamp(24px, calc((100vw - 200px) / 5), 36px);
+  height: 44px;
+  padding: 0 clamp(4px, calc((100vw - 300px) / 10), 9px);
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+
+/* One mark per example; the current one fills up like a gauge */
+.sws-hero-marks span {
+  flex: 1;
+  height: 3px;
+  border-radius: 999px;
+  background: linear-gradient(var(--sws-accent), var(--sws-accent)) no-repeat var(--sws-text-dim);
+  background-size: 0 100%;
+  transition: background-color var(--sws-fast);
+}
+
+.sws-hero-marks button:hover span {
+  background-color: var(--sws-text-strong);
+}
+
+.sws-hero-marks [aria-selected="true"] span {
+  height: 5px;
+  background-size: 100% 100%;
+}
+
+/* All examples share one cell, so the tallest one sets the height */
+.sws-hero-screens {
+  display: grid;
+}
+
+.sws-hero-screens pre {
+  grid-area: 1 / 1;
+  min-width: 0;
+  visibility: hidden;
+}
+
+.sws-hero-screens .is-active {
+  visibility: visible;
+}
+
+.sws-hero-screens pre > span {
+  display: block;
+}
+
+.sws-hero-screens :is(.is-command, .is-note):not(:first-child),
+.sws-hero-screens .is-command + :not(.is-command) {
+  margin-block-start: 0.7em;
+}
+
+/* Lines break between the words of a command, and go on below its first word */
+.sws-hero-screens .is-command {
+  padding-left: 2ch;
+  text-indent: -2ch;
+  white-space: normal;
+}
+
+.sws-hero-screens .is-command > [class] {
+  white-space: pre;
+}
+
+.sws-hero-screens .is-json {
+  word-break: break-all;
+}
+
+.sws-hero-screens .is-note + .is-command {
+  margin-block-start: 0;
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .sws-hero .sws-log {
+  .sws-hero-screens .is-active > span {
     animation: sws-log-in 0.4s var(--sws-ease) both;
-    animation-delay: calc(0.5s + var(--i) * 0.28s);
+    animation-delay: calc(0.1s + var(--i) * 0.14s);
+  }
+
+  /* The end of this animation brings the next example */
+  .is-ready .sws-hero-marks [aria-selected="true"] span {
+    animation: sws-mark 8s linear both;
+  }
+
+  .is-held .sws-hero-marks [aria-selected="true"] span {
+    animation-play-state: paused;
   }
 }
 
@@ -86,12 +179,18 @@
   }
 }
 
+@keyframes sws-mark {
+  from {
+    background-size: 0 100%;
+  }
+}
+
 @media (max-width: 959px) {
   .sws-hero-grid {
     grid-template-columns: minmax(0, 1fr);
   }
 
-  /* Lets the cog and its pause button align with the hero instead */
+  /* Lets the drawing and its pause button align with the hero instead */
   .sws-hero {
     overflow: clip;
   }

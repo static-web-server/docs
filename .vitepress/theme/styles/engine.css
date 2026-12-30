@@ -1,0 +1,167 @@
+/* The gears behind the hero terminal (HeroEngine.vue) */
+
+.sws-engine {
+  position: absolute;
+  top: calc(50% + 10px);
+  /* A little to the left, so the small gears on the right stay in view */
+  left: calc(50% - 60px);
+  /* In pixels, because the terminal hardly changes its height: the wheel has to
+     show above and below it */
+  width: 970px;
+  aspect-ratio: 1000 / 800;
+  translate: -50% -50%;
+  pointer-events: none;
+  opacity: 0.8;
+  /* Grain of the pencil, and a fade before the next section begins */
+  -webkit-mask:
+    var(--sws-grain),
+    linear-gradient(#000 88%, transparent 95%);
+  -webkit-mask-composite: source-in;
+  mask:
+    var(--sws-grain),
+    linear-gradient(#000 88%, transparent 95%);
+  mask-composite: intersect;
+}
+
+.sws-page .sws-engine svg {
+  position: absolute;
+  max-width: none;
+  height: auto;
+  overflow: visible;
+  fill: none;
+  stroke: var(--sws-pencil);
+  stroke-width: 1.4;
+  stroke-linejoin: round;
+}
+
+.sws-page .sws-engine-sheet {
+  inset: 0;
+  width: 100%;
+}
+
+.sws-engine-gear {
+  translate: -50% -50%;
+}
+
+.sws-engine .is-axis {
+  stroke: var(--sws-pencil-soft);
+  stroke-width: 1;
+  stroke-dasharray: 18 4 3 4;
+}
+
+.sws-engine .is-thin {
+  stroke: var(--sws-pencil-soft);
+  stroke-width: 1;
+}
+
+.sws-engine .is-dot {
+  fill: var(--sws-pencil);
+  stroke: none;
+}
+
+.sws-engine text {
+  font: 400 13px var(--sws-font-mono);
+  text-anchor: middle;
+  fill: var(--sws-pencil-text);
+  stroke: none;
+}
+
+/* Motion longer than five seconds must be stoppable (WCAG 2.2.2).
+   One button in the hero stops everything that moves on its own. */
+.sws-art-toggle {
+  position: absolute;
+  top: calc(100% + 12px);
+  right: -12px;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  color: var(--sws-text-dim);
+  background: none;
+  border: 0;
+  border-radius: var(--sws-radius);
+  cursor: pointer;
+  transition: color var(--sws-fast);
+}
+
+.sws-art-toggle:hover {
+  color: var(--sws-text-strong);
+}
+
+.sws-art-toggle svg {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.75;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .sws-art-toggle {
+    display: inline-flex;
+  }
+
+  .sws-engine {
+    animation: sws-fade 1.6s ease-out both;
+  }
+}
+
+@keyframes sws-fade {
+  from {
+    opacity: 0;
+  }
+}
+
+/* The hero is less high here */
+@media (min-width: 960px) and (max-width: 1279px) {
+  .sws-engine {
+    left: calc(50% - 16px);
+    width: 870px;
+  }
+
+  /* It would touch the pause button */
+  .sws-engine .is-note {
+    display: none;
+  }
+}
+
+/* Keeps the small gear away from the text */
+@media (min-width: 960px) and (max-width: 1023px) {
+  .sws-engine {
+    left: calc(50% + 26px);
+  }
+}
+
+/* Single column: the drawing moves up beside the headline */
+@media (max-width: 959px) {
+  .sws-engine {
+    top: 250px;
+    /* Never closer than the end of the text */
+    left: max(calc(100% - 60px), 785px);
+    width: 740px;
+    -webkit-mask: var(--sws-grain);
+    mask: var(--sws-grain);
+  }
+
+  .sws-art-toggle {
+    top: auto;
+    right: 20px;
+    bottom: 12px;
+  }
+}
+
+/* Phones: no room beside the text, but the button still stops the examples */
+@media (max-width: 719px) {
+  .sws-engine {
+    display: none;
+  }
+}
+
+@media print {
+  .sws-engine,
+  .sws-art-toggle {
+    display: none;
+  }
+}

@@ -20,23 +20,10 @@
   scroll-margin-block-start: calc(var(--sws-section-space) * -0.5);
 }
 
-.sws-section.sws-alt {
-  background: color-mix(in srgb, var(--sws-text-dim) 6%, transparent);
-  border-block: 1px solid var(--sws-border-soft);
-}
-
-/* Section that continues on the same ground: one hairline inside the measure.
-   Drawn as a background so the padding, and with it the anchor offset, stays
-   the same as in every other section. */
-.sws-section.sws-ruled {
-  background: linear-gradient(var(--sws-border-soft), var(--sws-border-soft)) top center /
-    min(var(--sws-content-w), 100% - 48px) 1px no-repeat;
-}
-
-@media (min-width: 768px) {
-  .sws-section.sws-ruled {
-    background-size: min(var(--sws-content-w), 100% - 64px) 1px;
-  }
+/* Sections are divided by a hairline that fades out at both ends */
+.sws-section:not(.sws-install) {
+  background: linear-gradient(to right, transparent, var(--sws-border) 15% 85%, transparent) 50% 0 /
+    min(var(--sws-content-w), 100%) 1px no-repeat;
 }
 
 /* Section header: title left, summary right */
@@ -86,30 +73,5 @@
   .sws-head:not(.sws-center) .sws-sub {
     margin: 0;
     padding-block-end: 0.2rem;
-  }
-}
-
-/* Ruled grid: hairlines between cells instead of a box around each one */
-.sws-ruled-grid {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 1px;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-  background: var(--sws-border-soft);
-  border: 1px solid var(--sws-border-soft);
-  border-radius: var(--sws-radius-lg);
-  overflow: hidden;
-}
-
-.sws-ruled-grid > * {
-  min-width: 0;
-  background: var(--sws-bg);
-}
-
-@media (max-width: 1023px) {
-  .sws-ruled-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }

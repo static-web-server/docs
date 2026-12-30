@@ -1,10 +1,25 @@
-<script setup>import Badges from '@theme/components/badges/Badges.vue';</script>
+---
+title: Overview
+pageClass: sws-docs-intro
+---
 
-<Badges />
+<script setup>
+import DocsIntro from '@theme/components/DocsIntro.vue'
 
-<hr>
+const links = [
+  { text: 'Getting Started', href: '/v2/getting-started', icon: 'play' },
+  { text: 'Download', href: '/v2/download-install', icon: 'download' },
+  { text: 'Docker', href: '/v2/features/docker', icon: 'container' },
+]
+</script>
 
-# Overview
+<img src="/assets/sws.svg" alt="" width="136" height="136" />
+
+# Static Web Server
+
+A web server for static files, written in Rust. These are the docs of v2, the stable release.
+
+<DocsIntro :links="links" image="2" />
 
 **Static Web Server v2** (or **`SWS`** abbreviated) is a tiny and fast production-ready web server suitable to serve static web files or assets.
 

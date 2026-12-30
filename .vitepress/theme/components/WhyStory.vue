@@ -17,29 +17,31 @@ interface Step {
   link?: { text: string; href: string }
 }
 
+const number = new Intl.NumberFormat('en-US')
+
 const STEPS: Step[] = [
   {
-    title: 'Safer: there is less to attack',
-    text: 'Each grey dot is a file in the official nginx Docker image, most of them from the Debian system under it. SWS is the two blue ones: the server and a sample page. There is no shell, package manager or plugin that could be misused, needs updates or turns up in a security scan. SWS is written in Rust and has no unsafe code of its own, which rules out bugs like buffer overflows there.',
+    title: 'Lower attack surface',
+    text: `Other web servers images could have hundreds of files. SWS's image has two: the server and a sample page. No shell, no packages to patch, and no unsafe Rust in the SWS code.`,
   },
   {
-    title: 'Secure before you change a setting',
-    text: 'Hidden files such as .env and .git are not served. Symlinks and requests that try to write are refused, paths cannot leave the root folder, and folders are not listed. Every page is sent with headers against framing and content sniffing. All of this is on from the first start.',
+    title: 'Secure by default',
+    text: 'Hidden files, symlinks and folder listings are off. No request can change a file, and every page comes with security headers.',
     link: { text: 'All defaults', href: '/v3/defaults' },
   },
   {
-    title: 'Fast, and light on memory',
-    text: 'In our tests SWS answers more small requests per second than Apache, Ferron and Caddy, while nginx and lighttpd are ahead of it. It uses little memory for that: under 10 MB when idle and under 20 MB in every test we ran. That leaves room for everything else on a small server.',
+    title: 'Fast on little memory',
+    text: 'SWS answers more small requests than Apache and Caddy, and fewer than nginx. Memory stayed under 20 MB in every test.',
     link: { text: 'All results', href: '#benchmarks' },
   },
   {
     title: 'Reliable when you deploy',
-    text: 'When you stop it, SWS finishes the downloads that are still running and then exits. It reads the whole config at the start: a wrong value or a broken rule stops it right there with a message, not later on a live site. With --health on, /livez and /readyz tell Kubernetes or your load balancer how it is doing.',
+    text: 'SWS finishes open downloads before it stops. A mistake in the config shows up at startup, not later on a live site.',
     link: { text: 'Graceful shutdown', href: '/v3/features/graceful-shutdown' },
   },
   {
-    title: 'Easy to run anywhere',
-    text: 'Put one program on the machine, start it in your site folder and it works. Compression, caching and URLs without .html are already set up. It takes the same options on your laptop, in a container and on a server. When you need more, add a flag, an environment variable or a few lines of TOML.',
+    title: 'Easy to run',
+    text: 'One program, the same on a laptop, in a container and on a server. Start it in your site folder and go.',
     link: { text: 'Quick start', href: '/v3/quick-start' },
   },
 ]
@@ -82,7 +84,6 @@ const TARGETS: { text: string; icon: IconName }[] = [
 
 // Without JavaScript the figure rests on the last scene
 const step = ref(4)
-const number = new Intl.NumberFormat('en-US')
 
 const root = ref<HTMLElement | null>(null)
 const canvas = ref<HTMLCanvasElement | null>(null)
@@ -149,24 +150,43 @@ watch(isDark, () => requestAnimationFrame(draw))
 let steps: IntersectionObserver | undefined
 let resize: ResizeObserver | undefined
 
-onMounted(() => {
-  const el = root.value
-  if (!el || !canvas.value) return
-  const items = [...el.querySelectorAll('.sws-why-steps > li')]
-  const middle = (item: Element) => item.getBoundingClientRect().top < window.innerHeight * 0.6
-  step.value = Math.max(0, items.filter(middle).length - 1)
-  progress = step.value === 0 ? 0 : 1
+/**
+ * Height in the window where one step takes over from the other: the middle of
+ * the drawing beside them, or of the space below it when there is one column.
+ * There the leaving and the coming text are equally far away.
+ */
+function readingLine(figure: HTMLElement) {
+  const top = parseFloat(getComputedStyle(figure).top)
+  return matchMedia('(min-width: 960px)').matches
+    ? top + figure.offsetHeight / 2
+    : (top + figure.offsetHeight + window.innerHeight) / 2
+}
 
-  // The step that crosses the reading line sets the scene
+/** The step on the reading line sets the scene */
+function observeSteps() {
+  const el = root.value
+  if (!el) return
+  const items = [...el.querySelectorAll('.sws-why-steps > li')]
+  const line = readingLine(el.querySelector<HTMLElement>('.sws-why-figure')!)
+  step.value = Math.max(0, items.filter((item) => item.getBoundingClientRect().top <= line).length - 1)
+
+  steps?.disconnect()
   steps = new IntersectionObserver(
     (entries) => {
       for (const { target, isIntersecting } of entries) {
         if (isIntersecting) step.value = items.indexOf(target)
       }
     },
-    { rootMargin: '-60% 0px -40% 0px' }
+    { rootMargin: `${-Math.floor(line)}px 0px ${Math.floor(line) - window.innerHeight}px 0px` }
   )
   for (const item of items) steps.observe(item)
+}
+
+onMounted(() => {
+  if (!canvas.value) return
+  observeSteps()
+  progress = step.value === 0 ? 0 : 1
+  window.addEventListener('resize', observeSteps)
 
   resize = new ResizeObserver(draw)
   resize.observe(canvas.value)
@@ -174,6 +194,7 @@ onMounted(() => {
 
 onUnmounted(() => {
   cancelAnimationFrame(frame)
+  window.removeEventListener('resize', observeSteps)
   steps?.disconnect()
   resize?.disconnect()
 })
@@ -253,7 +274,7 @@ onUnmounted(() => {
       <li v-for="({ title, text, link }, i) in STEPS" :key="title" :class="{ 'is-active': step === i }">
         <h3>{{ title }}</h3>
         <p>
-          {{ text }}
+          {{ text }}<br>
           <a v-if="link" class="sws-link" :href="link.href">{{ link.text }}</a>
         </p>
       </li>

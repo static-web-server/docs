@@ -2,19 +2,13 @@
 import { onMounted, onUnmounted, ref } from 'vue'
 import { data as release } from '../release.data'
 import BenchmarkChart from './BenchmarkChart.vue'
+import CodeTabs, { type CodeTab } from './CodeTabs.vue'
 import ConfigBuilder from './ConfigBuilder.vue'
-import CopyButton from './CopyButton.vue'
-import HeroCog from './HeroCog.vue'
+import HeroEngine from './HeroEngine.vue'
+import HeroTerminal from './HeroTerminal.vue'
 import HomeIcon, { type IconName } from './HomeIcon.vue'
 import RequestExplorer from './RequestExplorer.vue'
 import WhyStory from './WhyStory.vue'
-
-// Startup log shown in the hero terminal, one JSON object per line
-const LOG = [
-  { timestamp: '2026-06-12T11:38:03.543447Z', level: 'INFO', message: 'starting Static Web Server', name: 'static-web-server', version: '2.43.0', target: 'static_web_server::server' },
-  { timestamp: '2026-06-12T11:38:03.544833Z', level: 'INFO', message: 'log level', log_level: 'info', target: 'static_web_server::server' },
-  { timestamp: '2026-06-12T11:38:03.545077Z', level: 'INFO', message: 'server bound to tcp socket', addr: '[::]:8787', target: 'static_web_server::server::listener' },
-]
 
 const PLATFORMS = [
   { name: 'Linux', icon: 'linux' },
@@ -33,7 +27,6 @@ const INDEX: { title: string; icon: IconName; items: [name: string, page: string
     items: [
       ['Directory listing', 'directory-listing', 'HTML or JSON'],
       ['Memory cache', 'memory-cache', 'keeps often requested files in RAM'],
-      ['Index files', 'multiple-index-files', 'more than one name to try'],
       ['CORS', 'cors', 'allowed origins and headers'],
       ['Error pages', 'error-pages', 'your own 404 and 50x HTML'],
     ],
@@ -45,7 +38,6 @@ const INDEX: { title: string; icon: IconName; items: [name: string, page: string
       ['Redirects', 'url-redirects', '301 or 302, matched by glob'],
       ['Rewrites', 'url-rewrites', 'same matching, no redirect'],
       ['Virtual hosts', 'virtual-hosting', 'a root folder per host name'],
-      ['Trailing slash', 'trailing-slash-redirect', 'redirect for folders'],
       ['HTTP to HTTPS', 'http-https-redirect', 'redirect to the TLS port'],
     ],
   },
@@ -54,10 +46,9 @@ const INDEX: { title: string; icon: IconName; items: [name: string, page: string
     icon: 'lock',
     items: [
       ['TLS', 'tls', 'certificate and key from files'],
-      ['FIPS builds', 'tls#fips-validated-cryptography', 'for Linux, amd64 and arm64'],
+      ['FIPS builds', 'tls#fips-validated-cryptography', 'for regulated environments'],
       ['Basic auth', 'basic-authentication', 'one user, bcrypt password'],
       ['Custom headers', 'custom-http-headers', 'set per path'],
-      ['Connection limit', 'max-connections', 'caps open connections'],
     ],
   },
   {
@@ -67,15 +58,107 @@ const INDEX: { title: string; icon: IconName; items: [name: string, page: string
       ['Metrics', 'metrics', 'Prometheus format'],
       ['Maintenance mode', 'maintenance-mode', 'one page for every request'],
       ['Graceful shutdown', 'graceful-shutdown', 'finishes open requests first'],
-      ['Unix sockets', 'unix-domain-socket', 'for use behind a proxy'],
       ['Windows service', 'windows-service', 'install and uninstall commands'],
     ],
   },
 ]
 
-const INSTALL = `curl --proto '=https' --tlsv1.2 -sSfL https://get.static-web-server.net | SWS_INSTALL_VERSION=${release.version} sh`
-const DOCKER = `docker run --rm -p 8080:8080 -v "$PWD:/public" -w /public \\
-  ghcr.io/static-web-server/static-web-server:${release.version}`
+const IMAGE = `ghcr.io/static-web-server/static-web-server:${release.version}`
+const WINDOWS = `static-web-server-v${release.version}-x86_64-pc-windows-msvc.zip`
+
+const INSTALL: CodeTab[] = [
+  {
+    name: 'Linux, macOS',
+    language: 'shell',
+    code: `curl --proto '=https' --tlsv1.2 -sSfL https://get.static-web-server.net | SWS_INSTALL_VERSION=${release.version} sh`,
+    note: 'Installs into /usr/local/bin, also on the BSDs. Homebrew still has v2.',
+  },
+  {
+    name: 'Windows',
+    language: 'shell',
+    code: `curl.exe -LO https://github.com/static-web-server/static-web-server/releases/download/v${release.version}/${WINDOWS}\ntar -xf ${WINDOWS}`,
+    note: 'Unpacks a folder with static-web-server.exe in it. Scoop still has v2.',
+  },
+  {
+    name: 'Docker',
+    language: 'shell',
+    code: `docker run --rm -p 8080:8080 -v "$PWD:/public" -w /public \\\n  ${IMAGE}`,
+    note: 'Serves the folder you are in on port 8080.',
+  },
+]
+
+const DEPLOY: CodeTab[] = [
+  {
+    name: 'Dockerfile',
+    language: 'dockerfile',
+    code: `# Build the site
+FROM node:24 AS build
+WORKDIR /app
+COPY . .
+RUN npm ci && npm run build
+
+# The final image has only SWS and your files
+FROM ${IMAGE}
+ENV SERVER_ROOT=/public
+COPY --from=build /app/dist /public
+USER 65534`,
+    note: 'Change the first part to what your site generator needs.',
+  },
+  {
+    name: 'Compose',
+    language: 'yaml',
+    code: `services:
+  website:
+    image: ${IMAGE}
+    environment:
+      SERVER_ROOT: /public
+    volumes:
+      - ./public:/public:ro
+    ports:
+      - "80:8080"
+    user: "65534"
+    read_only: true`,
+    note: 'Serves ./public without root rights and without write access.',
+  },
+  {
+    name: 'Kubernetes',
+    language: 'yaml',
+    code: `containers:
+  - name: website
+    image: registry.example.com/website:1.0
+    args: ["--health"]
+    ports:
+      - containerPort: 8080
+    livenessProbe:
+      httpGet: { path: /livez, port: 8080 }
+    readinessProbe:
+      httpGet: { path: /readyz, port: 8080 }`,
+    note: 'Goes into your Deployment, with the image from the Dockerfile.',
+  },
+]
+
+const LIMITS: { title: string; icon: IconName; text: string }[] = [
+  {
+    title: 'Proxying',
+    icon: 'route',
+    text: 'SWS does not pass requests on to an app. Use nginx, Caddy or Traefik for that, and SWS behind it for the files.',
+  },
+  {
+    title: 'Dynamic pages',
+    icon: 'code',
+    text: 'There is no PHP or CGI. Build the pages before you deploy, or run the app on a server of its own.',
+  },
+  {
+    title: 'Getting certificates',
+    icon: 'lock',
+    text: 'SWS reads the certificate files when it starts. Let certbot renew them and restart SWS, or leave TLS to a proxy.',
+  },
+  {
+    title: 'Uploads',
+    icon: 'upload',
+    text: 'SWS only answers GET, HEAD and OPTIONS. For WebDAV or file uploads you need something else.',
+  },
+]
 
 const artPaused = ref(false)
 
@@ -112,12 +195,12 @@ onUnmounted(() => observer?.disconnect())
             <h1>Static content delivery with speed &amp; reliability</h1>
 
             <p class="sws-lead">
-              Deliver static websites confidently with a modern and Open Source web server designed for
+              Deliver static websites confidently with a modern and open-source web server designed for
               secure, efficient, and reliable deployments across platforms.
             </p>
 
             <div class="sws-actions">
-              <a class="sws-btn sws-btn-primary" href="#install">Get started</a>
+              <a class="sws-btn sws-btn-primary" href="#install">Get started<HomeIcon name="arrow" class="sws-btn-arrow" /></a>
               <a class="sws-btn sws-btn-ghost" href="https://github.com/static-web-server/static-web-server"
                 target="_blank" rel="noopener">
                 <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="currentColor">
@@ -135,17 +218,8 @@ onUnmounted(() => observer?.disconnect())
           </div>
 
           <div class="sws-hero-art">
-            <HeroCog :paused="artPaused" />
-            <figure class="sws-window sws-ink">
-              <figcaption class="sws-window-bar">~/site — static-web-server</figcaption>
-              <pre
-                class="sws-code sws-terminal"
-                tabindex="0"
-                role="region"
-                aria-label="Terminal startup log"><span class="sws-t-prompt">$</span> <span class="sws-t-cmd">static-web-server</span> <span class="sws-t-flag">--port=</span><span class="sws-t-num">8080</span> <span class="sws-t-flag">--root=</span><span class="sws-t-str">./public</span> <span class="sws-t-flag">--log=</span><span class="sws-t-str">info</span>
-<span v-for="(entry, i) in LOG" :key="i" class="sws-log" :style="{ '--i': i }">{<template v-for="(value, key, n) in entry" :key="key">{{ n ? ',' : '' }}"{{ key }}":<span :class="{ 'sws-t-ok': key === 'level', 'sws-t-strong': key === 'message' }">"{{ value }}"</span></template>}
-</span></pre>
-            </figure>
+            <HeroEngine :paused="artPaused" />
+            <HeroTerminal :paused="artPaused" />
             <button
               class="sws-art-toggle"
               type="button"
@@ -162,18 +236,18 @@ onUnmounted(() => observer?.disconnect())
       </section>
 
       <!-- WHY -->
-      <section id="why" class="sws-section sws-ruled">
+      <section id="why" class="sws-section">
         <div class="sws-container">
           <header class="sws-head" data-reveal>
-            <h2>Why SWS?</h2>
-            <p class="sws-sub">SWS only serves files. It does not run scripts or act as a proxy for your app, and that keeps it small, safe and easy to look after.</p>
+            <h2>Small by design</h2>
+            <p class="sws-sub">SWS serves files and nothing else, which keeps it safe and easy to look after.</p>
           </header>
           <WhyStory />
         </div>
       </section>
 
       <!-- DEFAULTS -->
-      <section id="defaults" class="sws-section sws-ruled">
+      <section id="defaults" class="sws-section">
         <div class="sws-container">
           <header class="sws-head" data-reveal>
             <h2>Safe defaults, no config file</h2>
@@ -224,7 +298,7 @@ onUnmounted(() => observer?.disconnect())
       </section>
 
       <!-- FEATURES -->
-      <section id="features" class="sws-section sws-alt">
+      <section id="features" class="sws-section">
         <div class="sws-container">
           <header class="sws-head" data-reveal>
             <h2>Ten requests and what comes back</h2>
@@ -248,13 +322,13 @@ onUnmounted(() => observer?.disconnect())
       </section>
 
       <!-- BENCHMARKS -->
-      <section id="benchmarks" class="sws-section sws-alt">
+      <section id="benchmarks" class="sws-section">
         <div class="sws-container">
           <header class="sws-head" data-reveal>
             <h2>How fast is it?</h2>
             <p class="sws-sub">
               SWS is in the middle of the field: behind lighttpd and nginx, ahead of Ferron and Caddy when files are
-              sent as they are. It needs only a few MB of memory for that.
+              sent as they are. In these tests it used 7 to 16 MB of memory.
             </p>
           </header>
           <BenchmarkChart />
@@ -279,18 +353,31 @@ onUnmounted(() => observer?.disconnect())
               </ul>
             </section>
           </div>
+          <p class="sws-index-all">
+            <a class="sws-link" href="/v3/#features">See all features<HomeIcon name="arrow" /></a>
+          </p>
+
+          <div class="sws-limits" data-reveal>
+            <h3>When to use something else</h3>
+            <dl>
+              <div v-for="{ title, icon, text } in LIMITS" :key="title">
+                <dt><HomeIcon :name="icon" />{{ title }}</dt>
+                <dd>{{ text }}</dd>
+              </div>
+            </dl>
+          </div>
         </div>
       </section>
 
       <!-- PLATFORMS -->
-      <section class="sws-section sws-ruled">
+      <section class="sws-section">
         <div class="sws-container">
           <header class="sws-head" data-reveal>
             <h2>Where it runs</h2>
             <p class="sws-sub">Every release has ready-made binaries and Docker images.</p>
           </header>
 
-          <ul class="sws-ruled-grid sws-platforms" aria-label="Supported platforms" data-reveal>
+          <ul class="sws-platforms" aria-label="Supported platforms" data-reveal>
             <li v-for="{ name, icon } in PLATFORMS" :key="icon">
               <span class="sws-platform-icon" :style="{ '--icon': `url(/assets/${icon}.svg)` }" aria-hidden="true"></span>
               {{ name }}
@@ -300,8 +387,23 @@ onUnmounted(() => observer?.disconnect())
           <p class="sws-note">
             Binaries for <code>x86</code>, <code>x86_64</code>, <code>ARM</code> and <code>ARM64</code>, plus
             <a class="sws-link" href="/v3/platforms-architectures">a few others</a>.
-            Docker images based on <code>scratch</code>, <code>Alpine</code> and <code>Debian</code>.
           </p>
+
+          <div class="sws-deploy" data-reveal>
+            <div>
+              <h3>In a container</h3>
+              <p>
+                The plain image is built on <code>scratch</code> and holds only the server. The <code>-alpine</code> and
+                <code>-debian</code> images add a shell and run as the user <code>sws</code>.
+              </p>
+              <p>
+                Always say which folder to serve, for example with <code>SERVER_ROOT</code>. Without it, SWS serves the
+                working directory of the container.
+              </p>
+              <p><a class="sws-link" href="/v3/features/docker">Docker docs</a>, with examples for Traefik and FIPS images</p>
+            </div>
+            <CodeTabs id="deploy" label="Container examples" :tabs="DEPLOY" />
+          </div>
         </div>
       </section>
 
@@ -309,28 +411,40 @@ onUnmounted(() => observer?.disconnect())
       <section id="install" class="sws-section sws-install sws-ink">
         <div class="sws-container">
           <header class="sws-head sws-center" data-reveal>
-            <h2>Install v3</h2>
+            <h2>Install</h2>
             <p class="sws-sub">
-              v3 is still a beta. If you need the stable release, use
-              <a class="sws-link" href="/v2/download-install">v2</a>.
+              The current release is <code>{{ release.version }}</code><br>
+              <a class="sws-link" :href="`https://github.com/static-web-server/static-web-server/releases/tag/v${release.version}`"
+                target="_blank" rel="noopener">Changelog</a>
             </p>
           </header>
 
-          <p class="sws-install-prompt sws-center"><HomeIcon name="terminal" /><span>On Linux or BSD, into <code>/usr/local/bin</code></span></p>
-          <div class="sws-install-line" data-reveal role="group" aria-label="Install script">
-            <pre class="sws-code" tabindex="0">{{ INSTALL }}</pre>
-            <CopyButton :text="INSTALL" label="Copy install command" />
-          </div>
+          <CodeTabs id="install" label="Install SWS" :tabs="INSTALL" data-reveal />
 
-          <p class="sws-install-prompt sws-center"><HomeIcon name="container" />With Docker, from the folder you want to serve</p>
-          <div class="sws-install-line" data-reveal role="group" aria-label="Docker">
-            <pre class="sws-code" tabindex="0">{{ DOCKER }}</pre>
-            <CopyButton :text="DOCKER" label="Copy Docker command" />
+          <div class="sws-install-notes" data-reveal>
+            <section>
+              <h3>v3 is still a beta</h3>
+              <p>
+                Use <a class="sws-link" href="/v2/download-install">v2</a> in production. It is the stable release and gets
+                security fixes. In v3 an option can still change before the final release, so read the <a class="sws-link" :href="`https://github.com/static-web-server/static-web-server/releases/tag/v${release.version}`"
+                target="_blank" rel="noopener">changelog</a> before
+                each update.
+              </p>
+            </section>
+            <section>
+              <h3>Coming from v2</h3>
+              <ul>
+                <li>The port is <code>8080</code> and the root is the current folder, not <code>80</code> and <code>./public</code>.</li>
+                <li><code>--http2</code> no longer turns on TLS. Use <code>--tls</code> for that.</li>
+                <li>Delete <code>--disable-symlinks</code> and <code>--ignore-hidden-files</code>. v3 blocks both by default.</li>
+              </ul>
+              <p><a class="sws-link" href="/v3/migration-guide">All breaking changes</a></p>
+            </section>
           </div>
 
           <div class="sws-actions sws-center">
-            <a class="sws-btn sws-btn-primary" href="/v3/">Read the docs</a>
-            <a class="sws-btn sws-btn-ghost" href="/v3/download-install">All downloads</a>
+            <a class="sws-btn sws-btn-primary" href="/v3/"><HomeIcon name="book" />Read the docs</a>
+            <a class="sws-btn sws-btn-ghost" href="/v3/download-install"><HomeIcon name="download" />All downloads</a>
           </div>
         </div>
       </section>
@@ -338,30 +452,32 @@ onUnmounted(() => observer?.disconnect())
 
     <!-- FOOTER -->
     <footer class="sws-footer">
-      <div class="sws-container sws-footer-row">
-        <a class="sws-brand" href="#top" aria-label="Static Web Server — home">
-          <img class="sws-logo sws-logo-dark" src="/assets/sws_white.svg" alt="" width="24" height="24" />
-          <img class="sws-logo sws-logo-light" src="/assets/sws.svg" alt="" width="24" height="24" />
-          <span>Static Web Server</span>
-        </a>
+      <div class="sws-container">
+        <div class="sws-footer-inner">
+          <a class="sws-brand" href="#top" aria-label="Static Web Server — home">
+            <img class="sws-logo sws-logo-dark" src="/assets/sws_white.svg" alt="" width="24" height="24" />
+            <img class="sws-logo sws-logo-light" src="/assets/sws.svg" alt="" width="24" height="24" />
+            <span>Static Web Server</span>
+          </a>
 
-        <nav class="sws-footer-nav" aria-label="Footer">
-          <a href="/v3/">Docs</a>
-          <a href="https://github.com/static-web-server/static-web-server" target="_blank" rel="noopener">GitHub</a>
-          <a href="/v3/download-install/">Releases</a>
-          <a href="https://hub.docker.com/r/joseluisq/static-web-server" target="_blank" rel="noopener">Docker Hub</a>
-          <a href="https://crates.io/crates/static-web-server" target="_blank" rel="noopener">Crates.io</a>
-          <a href="https://discord.gg/VWvtZeWAA7" target="_blank" rel="noopener">Discord</a>
-        </nav>
+          <nav class="sws-footer-nav" aria-label="Footer">
+            <a href="/v3/">Docs</a>
+            <a href="https://github.com/static-web-server/static-web-server" target="_blank" rel="noopener">GitHub</a>
+            <a href="/v3/download-install/">Releases</a>
+            <a href="https://hub.docker.com/r/joseluisq/static-web-server" target="_blank" rel="noopener">Docker Hub</a>
+            <a href="https://crates.io/crates/static-web-server" target="_blank" rel="noopener">Crates.io</a>
+            <a href="https://discord.gg/VWvtZeWAA7" target="_blank" rel="noopener">Discord</a>
+          </nav>
 
-        <p class="sws-footer-meta">
-          Copyright &copy; 2019-2026 <a href="https://static-web-server.net" target="_blank"
-            rel="noopener">Static Web Server</a> | Dual-licensed
-          <a href="https://github.com/static-web-server/static-web-server/blob/master/LICENSE-MIT" target="_blank"
-            rel="noopener">MIT</a> /
-          <a href="https://github.com/static-web-server/static-web-server/blob/master/LICENSE-APACHE" target="_blank"
-            rel="noopener">Apache-2.0</a>.
-        </p>
+          <p class="sws-footer-meta">
+            Copyright &copy; 2019-2026 <a href="https://static-web-server.net" target="_blank"
+              rel="noopener">Static Web Server</a> | Dual-licensed
+            <a href="https://github.com/static-web-server/static-web-server/blob/master/LICENSE-MIT" target="_blank"
+              rel="noopener">MIT</a> /
+            <a href="https://github.com/static-web-server/static-web-server/blob/master/LICENSE-APACHE" target="_blank"
+              rel="noopener">Apache-2.0</a>.
+          </p>
+        </div>
       </div>
     </footer>
 

@@ -12,37 +12,37 @@
   --sws-font-sans: "Geist", system-ui, -apple-system, "Segoe UI", "Roboto", sans-serif;
   --sws-font-mono: "Geist Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 
-  /* Geometry: controls 8px, panels 12px, inline chips 5px */
-  --sws-radius-sm: 5px;
-  --sws-radius: 8px;
-  --sws-radius-lg: 12px;
+  /* Geometry: controls 6px, panels 8px, inline chips 4px */
+  --sws-radius-sm: 4px;
+  --sws-radius: 6px;
+  --sws-radius-lg: 8px;
   --sws-content-w: 1200px;
 
   /* Motion */
   --sws-ease: cubic-bezier(0.22, 0.8, 0.3, 1);
   --sws-fast: 0.16s;
 
-  /* Accent */
-  --sws-accent: #1d56a8;
-  --sws-accent-hover: #164483;
-  --sws-accent-soft: rgba(29, 86, 168, 0.08);
-  --sws-accent-border: rgba(29, 86, 168, 0.28);
-  --sws-btn-primary-bg: #1d56a8;
-  --sws-btn-primary-hover: #164483;
+  /* Accent: black on light, white on dark. Color is left to status and code */
+  --sws-accent: #0a0a0a;
+  --sws-accent-hover: #404040;
+  --sws-accent-soft: rgba(10, 10, 10, 0.06);
+  --sws-accent-border: rgba(10, 10, 10, 0.3);
+  --sws-btn-primary-bg: #0a0a0a;
+  --sws-btn-primary-hover: #333333;
   --sws-on-brand: #ffffff;
 
   /* Surfaces and borders */
   --sws-bg: #ffffff;
-  --sws-surface: #f6f7f9;
-  --sws-surface-2: #edf0f4;
-  --sws-border: #d5dbe3;
-  --sws-border-soft: #e5e9ee;
+  --sws-surface: #f7f7f7;
+  --sws-surface-2: #eeeeee;
+  --sws-border: #dadada;
+  --sws-border-soft: #e8e8e8;
 
   /* Text */
-  --sws-text-strong: #0d1420;
-  --sws-text: #263142;
-  --sws-text-muted: #4b586b;
-  --sws-text-dim: #5c697b;
+  --sws-text-strong: #0a0a0a;
+  --sws-text: #262626;
+  --sws-text-muted: #525252;
+  --sws-text-dim: #636363;
 
   /* Status */
   --sws-ok: #13733a;
@@ -52,29 +52,30 @@
   --sws-warn-soft: rgba(190, 112, 10, 0.09);
   --sws-warn-border: rgba(170, 98, 8, 0.3);
 
-  --sws-shadow: 0 1px 2px rgba(13, 20, 32, 0.06), 0 24px 48px -24px rgba(13, 20, 32, 0.28);
-  --sws-shadow-pop: 0 1px 2px rgba(13, 20, 32, 0.06), 0 12px 32px -8px rgba(13, 20, 32, 0.18);
+  --sws-shadow: 0 1px 2px rgba(0, 0, 0, 0.06), 0 24px 48px -24px rgba(0, 0, 0, 0.28);
+  --sws-shadow-pop: 0 1px 2px rgba(0, 0, 0, 0.06), 0 12px 32px -8px rgba(0, 0, 0, 0.18);
 }
 
 html.dark,
 .sws-ink {
-  --sws-accent: #86b6f8;
-  --sws-accent-hover: #a9ccfb;
-  --sws-accent-soft: rgba(134, 182, 248, 0.12);
-  --sws-accent-border: rgba(134, 182, 248, 0.32);
-  --sws-btn-primary-bg: #2c65b8;
-  --sws-btn-primary-hover: #3672c9;
+  --sws-accent: #fafafa;
+  --sws-accent-hover: #d4d4d4;
+  --sws-accent-soft: rgba(255, 255, 255, 0.09);
+  --sws-accent-border: rgba(255, 255, 255, 0.36);
+  --sws-btn-primary-bg: #fafafa;
+  --sws-btn-primary-hover: #d9d9d9;
+  --sws-on-brand: #0a0a0a;
 
-  --sws-bg: #0b0e13;
-  --sws-surface: #11151c;
-  --sws-surface-2: #1a202a;
-  --sws-border: #2b3442;
-  --sws-border-soft: #1e2530;
+  --sws-bg: #0a0a0a;
+  --sws-surface: #121212;
+  --sws-surface-2: #1e1e1e;
+  --sws-border: #303030;
+  --sws-border-soft: #222222;
 
-  --sws-text-strong: #f2f5f9;
-  --sws-text: #d7dee8;
-  --sws-text-muted: #9ca9bb;
-  --sws-text-dim: #8b99ac;
+  --sws-text-strong: #fafafa;
+  --sws-text: #dedede;
+  --sws-text-muted: #a6a6a6;
+  --sws-text-dim: #929292;
 
   --sws-ok: #6fd39a;
   --sws-ok-soft: rgba(111, 211, 154, 0.09);
@@ -87,19 +88,19 @@ html.dark,
   --sws-shadow-pop: 0 12px 32px -8px rgba(0, 0, 0, 0.7);
 
   /* Syntax, only ever used on ink */
-  --sws-syn-comment: #8b99ac;
-  --sws-syn-key: #9cc3f9;
+  --sws-syn-comment: #929292;
+  --sws-syn-key: #c3cad4;
   --sws-syn-str: #8fd8ae;
   --sws-syn-num: #f2b98a;
   --sws-syn-bool: #f4a3bb;
 }
 
 .sws-ink {
-  --sws-bg: #0e1420;
-  --sws-surface: #141c2a;
-  --sws-surface-2: #1c2636;
-  --sws-border: #2f3b4e;
-  --sws-border-soft: #212b3b;
+  --sws-bg: #0f0f0f;
+  --sws-surface: #161616;
+  --sws-surface-2: #222222;
+  --sws-border: #363636;
+  --sws-border-soft: #262626;
   color-scheme: dark;
 }
 
@@ -128,6 +129,9 @@ html.dark {
   --vp-c-text-2: var(--sws-text-muted);
   --vp-c-text-3: var(--sws-text-dim);
 
+  --vp-button-brand-text: var(--sws-on-brand);
+  --vp-button-brand-hover-text: var(--sws-on-brand);
+  --vp-button-brand-active-text: var(--sws-on-brand);
   --vp-button-brand-bg: var(--sws-btn-primary-bg);
   --vp-button-brand-hover-bg: var(--sws-btn-primary-hover);
   --vp-button-brand-active-bg: var(--sws-btn-primary-hover);

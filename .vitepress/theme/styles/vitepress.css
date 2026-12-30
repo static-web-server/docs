@@ -49,7 +49,7 @@
 .Layout .VPSidebarItem:is(.level-1, .level-2) > .item > .link {
   margin-inline: -12px;
   padding-inline: 12px;
-  border-radius: 6px;
+  border-radius: var(--sws-radius);
   transition: background-color var(--sws-fast);
 }
 
@@ -75,6 +75,57 @@
 .Layout .VPSidebarItem.is-active > .item > .link .text {
   font-weight: 500;
   color: var(--sws-accent);
+}
+
+/* Groups of features, closed except for the one of this page */
+.Layout .VPSidebarItem.level-1.collapsible > .item {
+  align-items: center;
+  margin-inline-start: -12px;
+  padding-inline-start: 12px;
+  border-radius: var(--sws-radius);
+  transition: background-color var(--sws-fast);
+}
+
+.Layout .VPSidebarItem.level-1.collapsible > .item:hover {
+  background-color: var(--sws-surface);
+}
+
+.Layout .VPSidebarItem.level-1.collapsible > .item > .text {
+  font-size: 0.875rem;
+  font-weight: 400;
+  color: var(--sws-text-muted);
+}
+
+/* The row is a button already. The arrow in it is a second one for the same
+   job, so this one is drawn instead and keyboards stop once per group. */
+.Layout .VPSidebarItem.level-1.collapsible > .item > .caret {
+  display: none;
+}
+
+.Layout .VPSidebarItem.level-1.collapsible > .item::after {
+  content: "";
+  flex: none;
+  width: 6px;
+  height: 6px;
+  margin-inline: 8px 14px;
+  border: solid var(--sws-text-dim);
+  border-width: 1.5px 1.5px 0 0;
+  transform: rotate(135deg);
+  transition: transform var(--sws-fast);
+}
+
+.Layout .VPSidebarItem.level-1.collapsible.collapsed > .item::after {
+  transform: rotate(45deg);
+}
+
+.Layout .VPSidebarItem.level-1.collapsible > .item:focus-visible {
+  outline: 2px solid var(--sws-accent);
+  outline-offset: -2px;
+}
+
+.Layout .VPSidebarItem.level-1.collapsible.has-active > .item > .text {
+  font-weight: 500;
+  color: var(--sws-text-strong);
 }
 
 /* -------------------------------------------------------------- Outline */
@@ -419,28 +470,97 @@
   line-height: 24px;
 }
 
-/* ---------------------------------------------------- Overview page head */
+/* ------------------------------------------------------- Introduction */
 
-/* The overview opens with a centred logo, badges and a rule in the Markdown;
-   here they become a compact masthead aligned with the text. */
-.vp-doc p[align="center"]:first-child {
-  margin: 0 0 20px;
-  text-align: left;
+/* Logo, title, summary, buttons and badges on one axis */
+.sws-docs-intro .vp-doc > div > p:has(> img[src$="/sws.svg"]) {
+  margin: 8px 0 0;
 }
 
-.vp-doc p[align="center"]:first-child img {
-  width: 64px;
-  height: 64px;
-  margin: 0;
+.sws-docs-intro .vp-doc img[src$="/sws.svg"] {
+  width: clamp(104px, 22vw, 136px);
+  height: auto;
+  margin-inline: auto;
   border-radius: 0;
 }
 
-.vp-doc p[align="center"]:first-child + br {
+.sws-docs-intro .vp-doc h1 {
+  margin: 28px 0 0;
+  font-size: clamp(2.25rem, 5.4vw, 3.25rem);
+  line-height: 1.08;
+  text-align: center;
+}
+
+.sws-docs-intro .vp-doc h1 .header-anchor {
   display: none;
 }
 
-.vp-doc .badges + hr {
-  margin: 28px 0 36px;
+.sws-docs-intro .vp-doc h1 + p {
+  max-width: 30rem;
+  margin: 16px auto 0;
+  font-size: 1.125rem;
+  line-height: 1.6;
+  color: var(--sws-text-muted);
+  text-align: center;
+  text-wrap: balance;
+}
+
+.sws-intro {
+  margin: 28px 0 48px;
+  padding-block-end: 40px;
+  border-bottom: 1px solid var(--sws-border-soft);
+}
+
+.sws-intro .sws-actions {
+  justify-content: center;
+}
+
+.vp-doc .sws-intro .sws-btn {
+  text-decoration: none;
+}
+
+.vp-doc .sws-intro .sws-btn-primary {
+  color: var(--sws-on-brand);
+}
+
+.vp-doc .sws-intro .sws-btn-ghost {
+  color: var(--sws-text-strong);
+}
+
+.sws-badges {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin-block-start: 32px;
+}
+
+.vp-doc .sws-badges a {
+  display: block;
+  min-height: 24px;
+}
+
+.vp-doc .sws-badges img {
+  display: block;
+  height: 20px;
+  margin: 2px 0;
+  border-radius: 3px;
+}
+
+/* The feature tables line up with each other */
+.sws-docs-intro .vp-doc h3 + table {
+  margin-block-start: 16px;
+}
+
+@media (min-width: 640px) {
+  .sws-docs-intro .vp-doc table {
+    display: table;
+    width: 100%;
+  }
+
+  .sws-docs-intro .vp-doc th:first-child {
+    width: 15.5rem;
+  }
 }
 
 html.dark .vp-doc img[src$="/assets/sws.svg"] {

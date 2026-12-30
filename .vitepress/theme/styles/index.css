@@ -5,17 +5,17 @@
 /* Home page */
 @import "./page.css";
 @import "./layout.css";
-@import "./pattern.css";
 @import "./button.css";
 @import "./code_window.css";
 @import "./hero.css";
-@import "./cog.css";
+@import "./engine.css";
 @import "./why.css";
 @import "./feature.css";
 @import "./explorer.css";
 @import "./benchmark.css";
 @import "./install.css";
 @import "./footer.css";
+@import "./paper.css";
 
 /* Documentation */
 @import "./vitepress.css";

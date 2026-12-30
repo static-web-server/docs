@@ -3,55 +3,43 @@
 .sws-explorer {
   display: grid;
   grid-template-columns: 17.5rem minmax(0, 1fr);
-  gap: 48px;
+  gap: 40px;
 }
 
 .sws-explorer-list {
-  border-top: 1px solid var(--sws-border);
+  display: grid;
+  align-content: start;
+  gap: 4px;
 }
 
 .sws-explorer-list button {
   position: relative;
   display: flex;
   align-items: center;
-  gap: 14px;
+  gap: 12px;
   width: 100%;
-  min-height: 52px;
-  padding: 12px 20px 12px 0;
+  min-height: 48px;
+  padding: 11px 14px;
   font: 500 1rem/1.5 var(--sws-font-sans);
   color: var(--sws-text-muted);
   text-align: left;
   background: none;
   border: 0;
-  border-bottom: 1px solid var(--sws-border);
+  border-radius: var(--sws-radius);
   cursor: pointer;
   transition:
     color var(--sws-fast),
-    padding 0.3s var(--sws-ease);
+    background-color var(--sws-fast);
 }
 
 .sws-explorer-list button:hover {
   color: var(--sws-text-strong);
+  background: var(--sws-surface);
 }
 
 .sws-explorer-list button[aria-selected="true"] {
-  padding-left: 16px;
   color: var(--sws-text-strong);
-}
-
-/* Marker that grows in beside the selected request */
-.sws-explorer-list button::before {
-  content: "";
-  position: absolute;
-  inset: 14px auto 14px 0;
-  width: 3px;
-  background: var(--sws-accent);
-  transform: scaleY(0);
-  transition: transform 0.3s var(--sws-ease);
-}
-
-.sws-explorer-list button[aria-selected="true"]::before {
-  transform: none;
+  background: var(--sws-surface-2);
 }
 
 /* All panels share one cell, so the tallest one sets the height */
@@ -186,18 +174,13 @@
   .sws-explorer-list {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    column-gap: 32px;
+    column-gap: 12px;
   }
 }
 
 @media (max-width: 599px) {
   .sws-explorer-list {
-    display: block;
-  }
-
-  .sws-explorer-list button {
-    min-height: 48px;
-    padding-block: 11px;
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .sws-explorer-panel .sws-code,
@@ -242,9 +225,9 @@
 .sws-options label {
   display: flex;
   align-items: center;
-  gap: 16px;
-  min-height: 56px;
-  padding-block: 10px;
+  gap: 14px;
+  min-height: 64px;
+  padding-block: 12px;
   font-weight: 500;
   line-height: 1.4;
   color: var(--sws-text-strong);
@@ -270,9 +253,11 @@
   width: 36px;
   height: 20px;
   padding: 3px;
-  background: var(--sws-text-dim);
   border-radius: 999px;
-  transition: background-color var(--sws-fast);
+  box-shadow: inset 0 0 0 1.5px var(--sws-text-dim);
+  transition:
+    background-color var(--sws-fast),
+    box-shadow var(--sws-fast);
 }
 
 .sws-switch::before {
@@ -280,16 +265,23 @@
   display: block;
   width: 14px;
   height: 14px;
-  background: var(--sws-on-brand);
+  background: var(--sws-text-dim);
   border-radius: 50%;
-  transition: transform 0.25s var(--sws-ease);
+  scale: 0.72;
+  transition:
+    transform 0.25s var(--sws-ease),
+    scale 0.25s var(--sws-ease),
+    background-color var(--sws-fast);
 }
 
 .sws-options input:checked ~ .sws-switch {
   background: var(--sws-btn-primary-bg);
+  box-shadow: none;
 }
 
 .sws-options input:checked ~ .sws-switch::before {
+  background: var(--sws-on-brand);
+  scale: 1;
   transform: translateX(16px);
 }
 
@@ -319,7 +311,7 @@
   align-items: center;
   justify-content: space-between;
   gap: 12px;
-  padding: 6px 8px 6px 12px;
+  padding: 6px;
 }
 
 .sws-builder [role="tablist"] {
@@ -327,34 +319,25 @@
   min-width: 0;
 }
 
-.sws-builder [role="tab"] {
+:is(.sws-builder, .sws-tabs) [role="tab"] {
   position: relative;
   min-height: 44px;
-  padding: 0 12px;
+  padding: 0 14px;
   font: inherit;
   color: var(--sws-text-muted);
   background: none;
   border: 0;
+  border-radius: var(--sws-radius);
   cursor: pointer;
 }
 
-.sws-builder [role="tab"]:hover,
-.sws-builder [role="tab"][aria-selected="true"] {
+:is(.sws-builder, .sws-tabs) [role="tab"]:hover,
+:is(.sws-builder, .sws-tabs) [role="tab"][aria-selected="true"] {
   color: var(--sws-text-strong);
 }
 
-.sws-builder [role="tab"]::after {
-  content: "";
-  position: absolute;
-  inset: auto 12px 5px;
-  height: 2px;
-  background: var(--sws-accent);
-  transform: scaleX(0);
-  transition: transform 0.3s var(--sws-ease);
-}
-
-.sws-builder [role="tab"][aria-selected="true"]::after {
-  transform: none;
+:is(.sws-builder, .sws-tabs) [role="tab"][aria-selected="true"] {
+  background: var(--sws-surface-2);
 }
 
 .sws-builder .sws-code {
@@ -407,11 +390,7 @@
     display: none;
   }
 
-  .sws-builder [role="tab"] {
+  :is(.sws-builder, .sws-tabs) [role="tab"] {
     padding-inline: 8px;
-  }
-
-  .sws-builder [role="tab"]::after {
-    inset-inline: 8px;
   }
 }

@@ -1,12 +1,13 @@
 /* Terminal and file panels. Always paired with .sws-ink */
 
 .sws-window {
+  position: relative;
   margin: 0;
   background: var(--sws-bg);
   border: 1px solid var(--sws-border-soft);
   border-radius: var(--sws-radius-lg);
   box-shadow: var(--sws-shadow);
-  overflow: hidden;
+  overflow: clip;
 }
 
 html.dark .sws-window {
@@ -46,6 +47,67 @@ html.dark .sws-window {
   line-height: 1.65;
   word-break: break-all;
   color: var(--sws-text-dim);
+}
+
+/* Code with tabs (CodeTabs.vue); the tabs look like those of the config section */
+.sws-tabs .sws-window-bar {
+  display: flex;
+  padding: 6px;
+}
+
+/* All panels share one cell, so the longest one sets the height */
+.sws-tabs-panels {
+  display: grid;
+}
+
+.sws-tabs-panel {
+  grid-area: 1 / 1;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  visibility: hidden;
+}
+
+.sws-tabs-panel.is-active {
+  visibility: visible;
+}
+
+.sws-tabs-panel .sws-code {
+  flex: 1;
+}
+
+.sws-tabs-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 20px;
+  padding: 6px 6px 6px 20px;
+  font-size: 0.9375rem;
+  line-height: 1.5;
+  color: var(--sws-text-muted);
+  background: var(--sws-surface);
+  border-top: 1px solid var(--sws-border-soft);
+}
+
+.sws-tabs-foot p {
+  margin: 0;
+  padding-block: 8px;
+  text-wrap: pretty;
+}
+
+@media (max-width: 479px) {
+  .sws-tabs .sws-window-bar {
+    font-size: 0.75rem;
+  }
+
+  .sws-tabs .sws-window-bar button {
+    padding-inline: 9px;
+  }
+
+  /* Long commands wrap a lot here, and would leave the short ones half empty */
+  .sws-tabs-panel:not(.is-active) {
+    display: none;
+  }
 }
 
 /* Syntax tokens */
