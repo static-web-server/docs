@@ -1,0 +1,65 @@
+/* The home page lies on a sheet of drafting paper: a faint grid, and the
+   gears in the hero (engine.css). Both stay far behind the text; everything
+   in front of them uses the plain shapes of the other files. */
+
+.sws-home {
+  --sws-pencil: #b6b6b6;
+  --sws-pencil-soft: #d4d4d4;
+  --sws-pencil-text: #9c9c9c;
+  --sws-grid: rgba(0, 0, 0, 0.014);
+  --sws-grid-strong: rgba(0, 0, 0, 0.03);
+  /* One tile, so every stroke lands on the same pixels */
+  --sws-hatch: linear-gradient(
+      -45deg,
+      var(--sws-pencil-soft) 11%,
+      transparent 11% 50%,
+      var(--sws-pencil-soft) 50% 61%,
+      transparent 61%
+    )
+    0 0 / 6px 6px;
+  --sws-grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 2.6 -.45'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23g)'/%3E%3C/svg%3E");
+}
+
+html.dark .sws-home,
+.sws-home .sws-install {
+  --sws-pencil: #4c4c4c;
+  --sws-pencil-soft: #363636;
+  --sws-pencil-text: #646464;
+  --sws-grid: rgba(255, 255, 255, 0.012);
+  --sws-grid-strong: rgba(255, 255, 255, 0.026);
+}
+
+/* The nav bar lies on the same sheet, and lets a little of the page through */
+.sws-home {
+  --vp-nav-bg-color: color-mix(in srgb, var(--sws-bg) 94%, transparent);
+  --vp-nav-screen-bg-color: var(--sws-bg);
+  --vp-local-nav-bg-color: var(--sws-bg);
+  background-color: var(--sws-bg);
+}
+
+/* Grid: 20px, with a stronger line every 100px. It meets the content's edges. */
+.sws-page,
+.sws-install {
+  background-image:
+    linear-gradient(to right, var(--sws-grid-strong) 1px, transparent 1px),
+    linear-gradient(var(--sws-grid-strong) 1px, transparent 1px),
+    linear-gradient(to right, var(--sws-grid) 1px, transparent 1px),
+    linear-gradient(var(--sws-grid) 1px, transparent 1px);
+  background-position:
+    calc(50% + 50px) 0,
+    0 -1px,
+    calc(50% + 10px) 0,
+    0 -1px;
+  background-size:
+    100px 100px,
+    100px 100px,
+    20px 20px,
+    20px 20px;
+}
+
+@media print {
+  .sws-page,
+  .sws-install {
+    background-image: none;
+  }
+}

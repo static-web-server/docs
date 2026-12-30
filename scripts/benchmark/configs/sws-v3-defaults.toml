@@ -1,0 +1,3 @@
+# SWS v3: defaults, only the root is set (port 8080 is the v3 default).
+[general]
+root = "/public"

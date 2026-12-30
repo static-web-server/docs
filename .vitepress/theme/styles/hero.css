@@ -1,17 +1,201 @@
 /* Hero */
+
 .sws-hero {
-    padding-block: clamp(2rem, 7vw, 4rem);
+  position: relative;
+  padding-block: clamp(3rem, 7vw, 6.5rem) clamp(4rem, 9vw, 8rem);
 }
 
 .sws-hero-grid {
-    display: grid;
-    grid-template-columns: 1.05fr 1fr;
-    gap: clamp(28px, 5vw, 56px);
-    align-items: center;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr);
+  column-gap: clamp(40px, 5vw, 72px);
+  row-gap: 3rem;
+  align-items: center;
 }
 
 .sws-hero h1 {
-    font-size: clamp(2rem, 4.6vw, 2.875rem);
-    font-weight: 700;
-    letter-spacing: -0.025em;
+  font-size: clamp(2.375rem, 5vw, 3.75rem);
+  font-weight: 600;
+  line-height: 1.04;
+  letter-spacing: -0.04em;
+  text-wrap: balance;
+}
+
+.sws-lead {
+  margin: 24px 0 0;
+  max-width: 32rem;
+  color: var(--sws-text-muted);
+  font-size: clamp(1.0625rem, 1.4vw, 1.1875rem);
+  line-height: 1.6;
+  text-wrap: pretty;
+}
+
+.sws-hero .sws-actions {
+  margin-block-start: 32px;
+}
+
+.sws-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 24px;
+  margin: 28px 0 0;
+  padding: 0;
+  list-style: none;
+  color: var(--sws-text-muted);
+  font-size: 0.9375rem;
+}
+
+.sws-meta li {
+  position: relative;
+  padding-left: 24px;
+}
+
+.sws-meta li::before {
+  content: "";
+  position: absolute;
+  left: 2px;
+  top: calc(50% - 6px);
+  width: 12px;
+  height: 7px;
+  border: solid var(--sws-accent);
+  border-width: 0 0 1.75px 1.75px;
+  transform: rotate(-45deg);
+}
+
+/* Terminal, with the drawing from engine.css behind it */
+.sws-hero-art {
+  position: relative;
+  min-width: 0;
+}
+
+/* The terminal and its examples (HeroTerminal.vue) */
+.sws-hero-terminal .sws-window-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-block: 0;
+  padding-right: 11px;
+  white-space: nowrap;
+}
+
+.sws-hero-marks {
+  display: flex;
+}
+
+.sws-hero-marks button {
+  display: flex;
+  align-items: center;
+  /* As wide as the title leaves room for on small phones */
+  width: clamp(24px, calc((100vw - 200px) / 5), 36px);
+  height: 44px;
+  padding: 0 clamp(4px, calc((100vw - 300px) / 10), 9px);
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+
+/* One mark per example; the current one fills up like a gauge */
+.sws-hero-marks span {
+  flex: 1;
+  height: 3px;
+  border-radius: 999px;
+  background: linear-gradient(var(--sws-accent), var(--sws-accent)) no-repeat var(--sws-text-dim);
+  background-size: 0 100%;
+  transition: background-color var(--sws-fast);
+}
+
+.sws-hero-marks button:hover span {
+  background-color: var(--sws-text-strong);
+}
+
+.sws-hero-marks [aria-selected="true"] span {
+  height: 5px;
+  background-size: 100% 100%;
+}
+
+/* All examples share one cell, so the tallest one sets the height */
+.sws-hero-screens {
+  display: grid;
+}
+
+.sws-hero-screens pre {
+  grid-area: 1 / 1;
+  min-width: 0;
+  visibility: hidden;
+}
+
+.sws-hero-screens .is-active {
+  visibility: visible;
+}
+
+.sws-hero-screens pre > span {
+  display: block;
+}
+
+.sws-hero-screens :is(.is-command, .is-note):not(:first-child),
+.sws-hero-screens .is-command + :not(.is-command) {
+  margin-block-start: 0.7em;
+}
+
+/* Lines break between the words of a command, and go on below its first word */
+.sws-hero-screens .is-command {
+  padding-left: 2ch;
+  text-indent: -2ch;
+  white-space: normal;
+}
+
+.sws-hero-screens .is-command > [class] {
+  white-space: pre;
+}
+
+.sws-hero-screens .is-json {
+  word-break: break-all;
+}
+
+.sws-hero-screens .is-note + .is-command {
+  margin-block-start: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .sws-hero-screens .is-active > span {
+    animation: sws-log-in 0.4s var(--sws-ease) both;
+    animation-delay: calc(0.1s + var(--i) * 0.14s);
+  }
+
+  /* The end of this animation brings the next example */
+  .is-ready .sws-hero-marks [aria-selected="true"] span {
+    animation: sws-mark 8s linear both;
+  }
+
+  .is-held .sws-hero-marks [aria-selected="true"] span {
+    animation-play-state: paused;
+  }
+}
+
+@keyframes sws-log-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+
+@keyframes sws-mark {
+  from {
+    background-size: 0 100%;
+  }
+}
+
+@media (max-width: 959px) {
+  .sws-hero-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  /* Lets the drawing and its pause button align with the hero instead */
+  .sws-hero {
+    overflow: clip;
+  }
+
+  .sws-hero-art {
+    position: static;
+  }
 }

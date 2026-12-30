@@ -1,0 +1,5 @@
+# SWS v2 without the Cache-Control header it sends by default.
+[general]
+port = 8080
+root = "/public"
+cache-control-headers = false

@@ -1,0 +1,1262 @@
+{
+  "servers": {
+    "sws-v3": {
+      "name": "SWS v3 (beta)",
+      "version": "3.0.0-beta.7",
+      "image": "joseluisq/static-web-server:3.0.0-beta.7",
+      "digest": "joseluisq/static-web-server@sha256:855f169e36828a793fc4458ad685fa6b036a1f934c35ce647097a35192a65ef2",
+      "uncompressedBytes": 9213111,
+      "compressedBytes": 4236595,
+      "scenarios": {
+        "small": {
+          "rps": {
+            "median": 33353,
+            "min": 29972,
+            "max": 35424
+          },
+          "runs": 7,
+          "spreadPercent": 16.3,
+          "p50Ms": 3.858,
+          "p99Ms": 7.41,
+          "megabytesPerSecond": 45,
+          "errors": {},
+          "noisy": true,
+          "loadGeneratorSaturated": false,
+          "serverCpuPercent": 80,
+          "serverCpusBusyPercent": 100,
+          "loadCpusBusyPercent": 78,
+          "runsRps": [
+            33407,
+            33353,
+            35424,
+            33910,
+            31079,
+            29972,
+            30000
+          ],
+          "bodyBytes": 1096,
+          "headerBytes": 232,
+          "vsFirstServer": {
+            "median": 1.0,
+            "min": 1.0,
+            "max": 1.0,
+            "rounds": 7,
+            "fasterIn": 0
+          }
+        },
+        "medium": {
+          "rps": {
+            "median": 14818,
+            "min": 12762,
+            "max": 18613
+          },
+          "runs": 7,
+          "spreadPercent": 39.5,
+          "p50Ms": 6.832,
+          "p99Ms": 16.535,
+          "megabytesPerSecond": 1485,
+          "errors": {},
+          "noisy": true,
+          "loadGeneratorSaturated": false,
+          "serverCpuPercent": 65,
+          "serverCpusBusyPercent": 100,
+          "loadCpusBusyPercent": 94,
+          "runsRps": [
+            14818,
+            14642,
+            18613,
+            17862,
+            14457,
+            14823,
+            12762
+          ],
+          "bodyBytes": 100000,
+          "headerBytes": 227,
+          "vsFirstServer": {
+            "median": 1.0,
+            "min": 1.0,
+            "max": 1.0,
+            "rounds": 7,
+            "fasterIn": 0
+          }
+        },
+        "gzip": {
+          "rps": {
+            "median": 534,
+            "min": 523,
+            "max": 543
+          },
+          "runs": 5,
+          "spreadPercent": 3.9,
+          "p50Ms": 241.417,
+          "p99Ms": 367.697,
+          "megabytesPerSecond": 15,
+          "errors": {},
+          "noisy": false,
+          "loadGeneratorSaturated": false,
+          "serverCpuPercent": 98,
+          "serverCpusBusyPercent": 100,
+          "loadCpusBusyPercent": 36,
+          "runsRps": [
+            533,
+            534,
+            543,
+            543,
+            523
+          ],
+          "bodyBytes": 28296,
+          "headerBytes": 254,
+          "vsFirstServer": {
+            "median": 1.0,
+            "min": 1.0,
+            "max": 1.0,
+            "rounds": 5,
+            "fasterIn": 0
+          }
+        }
+      },
+      "memory": {
+        "metric": "cgroup v2 memory.stat 'anon' (no page cache); peak sampled every 0.25 s in the small scenario",
+        "idleAnonBytes": 6823936,
+        "peakAnonBytes": 11042816,
+        "peakAnonRangeBytes": [
+          11038720,
+          13131776
+        ],
+        "idleShmemBytes": 0,
+        "peakShmemBytes": 0
+      }
+    },
+    "sws-v3-defaults": {
+      "name": "SWS v3 (beta), default headers",
+      "version": "3.0.0-beta.7",
+      "image": "joseluisq/static-web-server:3.0.0-beta.7",
+      "digest": "joseluisq/static-web-server@sha256:855f169e36828a793fc4458ad685fa6b036a1f934c35ce647097a35192a65ef2",
+      "uncompressedBytes": 9213111,
+      "compressedBytes": 4236595,
+      "scenarios": {
+        "small": {
+          "rps": {
+            "median": 28320,
+            "min": 27569,
+            "max": 29497
+          },
+          "runs": 5,
+          "spreadPercent": 6.8,
+          "p50Ms": 4.558,
+          "p99Ms": 8.278,
+          "megabytesPerSecond": 43,
+          "errors": {},
+          "noisy": false,
+          "loadGeneratorSaturated": false,
+          "serverCpuPercent": 76,
+          "serverCpusBusyPercent": 100,
+          "loadCpusBusyPercent": 79,
+          "runsRps": [
+            27993,
+            29014,
+            29497,
+            28320,
+            27569
+          ],
+          "bodyBytes": 1096,
+          "headerBytes": 407,
+          "vsFirstServer": {
+            "median": 0.84,
+            "min": 0.83,
+            "max": 0.89,
+            "rounds": 5,
+            "fasterIn": 0
+          }
+        },
+        "medium": {
+          "rps": {
+            "median": 14284,
+            "min": 14026,
+            "max": 14460
+          },
+          "runs": 5,
+          "spreadPercent": 3.0,
+          "p50Ms": 7.343,
+          "p99Ms": 16.276,
+          "megabytesPerSecond": 1435,
+          "errors": {},
+          "noisy": false,
+          "loadGeneratorSaturated": true,
+          "serverCpuPercent": 64,
+          "serverCpusBusyPercent": 100,
+          "loadCpusBusyPercent": 97,
+          "runsRps": [
+            14130,
+            14460,
+            14284,
+            14026,
+            14435
+          ],
+          "bodyBytes": 100000,
+          "headerBytes": 410,
+          "vsFirstServer": {
+            "median": 0.95,
+            "min": 0.77,
+            "max": 1.0,
+            "rounds": 5,
+            "fasterIn": 0
+          }
+        },
+        "gzip": {
+          "rps": {
+            "median": 539,
+            "min": 531,
+            "max": 543
+          },
+          "runs": 5,
+          "spreadPercent": 2.1,
+          "p50Ms": 249.334,
+          "p99Ms": 365.454,
+          "megabytesPerSecond": 16,
+          "errors": {},
+          "noisy": false,
+          "loadGeneratorSaturated": false,
+          "serverCpuPercent": 98,
+          "serverCpusBusyPercent": 100,
+          "loadCpusBusyPercent": 38,
+          "runsRps": [
+            539,
+            537,
+            543,
+            539,
+            531
+          ],
+          "bodyBytes": 28296,
+          "headerBytes": 437,
+          "vsFirstServer": {
+            "median": 1.01,
+            "min": 0.99,
+            "max": 1.02,
+            "rounds": 5,
+            "fasterIn": 3
+          }
+        }
+      },
+      "memory": {
+        "metric": "cgroup v2 memory.stat 'anon' (no page cache); peak sampled every 0.25 s in the small scenario",
+        "idleAnonBytes": 6823936,
+        "peakAnonBytes": 11042816,
+        "peakAnonRangeBytes": [
+          11038720,
+          11046912
+        ],
+        "idleShmemBytes": 0,
+        "peakShmemBytes": 0
+      }
+    },
+    "sws-v2": {
+      "name": "SWS v2",
+      "version": "2.44.4",
+      "image": "joseluisq/static-web-server:2.44.4",
+      "digest": "joseluisq/static-web-server@sha256:9816c7236b4ff2b591f0866870943efd56887803bf6fd4e7d7195790933b58d9",
+      "uncompressedBytes": 8285183,
+      "compressedBytes": 3766660,
+      "scenarios": {
+        "small": {
+          "rps": {
+            "median": 31437,
+            "min": 29310,
+            "max": 34365
+          },
+          "runs": 7,
+          "spreadPercent": 16.1,
+          "p50Ms": 4.031,
+          "p99Ms": 8.287,
+          "megabytesPerSecond": 41,
+          "errors": {},
+          "noisy": true,
+          "loadGeneratorSaturated": false,
+          "serverCpuPercent": 78,
+          "serverCpusBusyPercent": 100,
+          "loadCpusBusyPercent": 78,
+          "runsRps": [
+            33325,
+            31755,
+            31437,
+            34365,
+            29961,
+            29310,
+            29430
+          ],
+          "bodyBytes": 1096,
+          "headerBytes": 201,
+          "vsFirstServer": {
+            "median": 0.98,
+            "min": 0.89,
+            "max": 1.01,
+            "rounds": 7,
+            "fasterIn": 1
+          }
+        },
+        "medium": {
+          "rps": {
+            "median": 11676,
+            "min": 10759,
+            "max": 13439
+          },
+          "runs": 7,
+          "spreadPercent": 22.9,
+          "p50Ms": 10.745,
+          "p99Ms": 20.913,
+          "megabytesPerSecond": 1170,
+          "errors": {},
+          "noisy": true,
+          "loadGeneratorSaturated": false,
+          "serverCpuPercent": 76,
+          "serverCpusBusyPercent": 100,
+          "loadCpusBusyPercent": 85,
+          "runsRps": [
+            12594,
+            13262,
+            11093,
+            13439,
+            11676,
+            10759,
+            11040
+          ],
+          "bodyBytes": 100000,
+          "headerBytes": 194,
+          "vsFirstServer": {
+            "median": 0.81,
+            "min": 0.6,
+            "max": 0.91,
+            "rounds": 7,
+            "fasterIn": 0
+          }
+        },
+        "gzip": {
+          "rps": {
+            "median": 531,
+            "min": 527,
+            "max": 545
+          },
+          "runs": 5,
+          "spreadPercent": 3.5,
+          "p50Ms": 241.122,
+          "p99Ms": 364.382,
+          "megabytesPerSecond": 15,
+          "errors": {},
+          "noisy": false,
+          "loadGeneratorSaturated": false,
+          "serverCpuPercent": 98,
+          "serverCpusBusyPercent": 100,
+          "loadCpusBusyPercent": 21,
+          "runsRps": [
+            545,
+            531,
+            531,
+            534,
+            527
+          ],
+          "bodyBytes": 28296,
+          "headerBytes": 221,
+          "vsFirstServer": {
+            "median": 1.0,
+            "min": 0.98,
+            "max": 1.02,
+            "rounds": 5,
+            "fasterIn": 2
+          }
+        }
+      },
+      "memory": {
+        "metric": "cgroup v2 memory.stat 'anon' (no page cache); peak sampled every 0.25 s in the small scenario",
+        "idleAnonBytes": 6762496,
+        "peakAnonBytes": 12939264,
+        "peakAnonRangeBytes": [
+          9691136,
+          15065088
+        ],
+        "idleShmemBytes": 0,
+        "peakShmemBytes": 0
+      }
+    },
+    "nginx": {
+      "name": "nginx",
+      "version": "1.30.9",
+      "image": "nginx:1.30.9",
+      "digest": "nginx@sha256:3365b0811db5367912f2591c660ec6b4ec3795f3a9e02f675104d1bd25bbb652",
+      "uncompressedBytes": 160917689,
+      "compressedBytes": 63742048,
+      "scenarios": {
+        "small": {
+          "rps": {
+            "median": 37625,
+            "min": 35206,
+            "max": 40647
+          },
+          "runs": 7,
+          "spreadPercent": 14.5,
+          "p50Ms": 3.119,
+          "p99Ms": 7.702,
+          "megabytesPerSecond": 50,
+          "errors": {},
+          "noisy": true,
+          "loadGeneratorSaturated": false,
+          "serverCpuPercent": 69,
+          "serverCpusBusyPercent": 100,
+          "loadCpusBusyPercent": 84,
+          "runsRps": [
+            38892,
+            40647,
+            37625,
+            36100,
+            37465,
+            35206,
+            38836
+          ],
+          "bodyBytes": 1096,
+          "headerBytes": 229,
+          "vsFirstServer": {
+            "median": 1.17,
+            "min": 1.06,
+            "max": 1.29,
+            "rounds": 7,
+            "fasterIn": 7
+          }
+        },
+        "medium": {
+          "rps": {
+            "median": 20054,
+            "min": 18982,
+            "max": 20452
+          },
+          "runs": 5,
+          "spreadPercent": 7.3,
+          "p50Ms": 3.196,
+          "p99Ms": 10.916,
+          "megabytesPerSecond": 2011,
+          "errors": {},
+          "noisy": false,
+          "loadGeneratorSaturated": true,
+          "serverCpuPercent": 43,
+          "serverCpusBusyPercent": 81,
+          "loadCpusBusyPercent": 100,
+          "runsRps": [
+            19818,
+            20389,
+            20054,
+            18982,
+            20452
+          ],
+          "bodyBytes": 100000,
+          "headerBytes": 246,
+          "vsFirstServer": {
+            "median": 1.34,
+            "min": 1.06,
+            "max": 1.41,
+            "rounds": 5,
+            "fasterIn": 5
+          }
+        },
+        "gzip": {
+          "rps": {
+            "median": 660,
+            "min": 657,
+            "max": 683
+          },
+          "runs": 5,
+          "spreadPercent": 3.9,
+          "p50Ms": 179.287,
+          "p99Ms": 376.259,
+          "megabytesPerSecond": 19,
+          "errors": {
+            "errTimeout": 5
+          },
+          "noisy": false,
+          "loadGeneratorSaturated": false,
+          "serverCpuPercent": 100,
+          "serverCpusBusyPercent": 100,
+          "loadCpusBusyPercent": 24,
+          "runsRps": [
+            660,
+            683,
+            662,
+            660,
+            657
+          ],
+          "bodyBytes": 28125,
+          "headerBytes": 254,
+          "vsFirstServer": {
+            "median": 1.24,
+            "min": 1.21,
+            "max": 1.28,
+            "rounds": 5,
+            "fasterIn": 5
+          }
+        }
+      },
+      "memory": {
+        "metric": "cgroup v2 memory.stat 'anon' (no page cache); peak sampled every 0.25 s in the small scenario",
+        "idleAnonBytes": 2768896,
+        "peakAnonBytes": 2867200,
+        "peakAnonRangeBytes": [
+          2854912,
+          2879488
+        ],
+        "idleShmemBytes": 4096,
+        "peakShmemBytes": 4096
+      }
+    },
+    "httpd": {
+      "name": "Apache httpd",
+      "version": "2.4.72",
+      "image": "httpd:2.4.72",
+      "digest": "httpd@sha256:1d8c9f08f254f0c26dd44956602919754ee47cc82290f6ab57ea8b89ee9490fc",
+      "uncompressedBytes": 115220953,
+      "compressedBytes": 45412782,
+      "scenarios": {
+        "small": {
+          "rps": {
+            "median": 19241,
+            "min": 17805,
+            "max": 19573
+          },
+          "runs": 5,
+          "spreadPercent": 9.2,
+          "p50Ms": 6.235,
+          "p99Ms": 27.972,
+          "megabytesPerSecond": 26,
+          "errors": {
+            "errRead": 4633
+          },
+          "noisy": false,
+          "loadGeneratorSaturated": false,
+          "serverCpuPercent": 89,
+          "serverCpusBusyPercent": 100,
+          "loadCpusBusyPercent": 58,
+          "runsRps": [
+            19241,
+            19544,
+            19573,
+            17843,
+            17805
+          ],
+          "bodyBytes": 1096,
+          "headerBytes": 241,
+          "vsFirstServer": {
+            "median": 0.57,
+            "min": 0.53,
+            "max": 0.59,
+            "rounds": 5,
+            "fasterIn": 0
+          }
+        },
+        "medium": {
+          "rps": {
+            "median": 14616,
+            "min": 12280,
+            "max": 15737
+          },
+          "runs": 7,
+          "spreadPercent": 23.6,
+          "p50Ms": 6.983,
+          "p99Ms": 38.265,
+          "megabytesPerSecond": 1465,
+          "errors": {
+            "errRead": 1246
+          },
+          "noisy": true,
+          "loadGeneratorSaturated": false,
+          "serverCpuPercent": 74,
+          "serverCpusBusyPercent": 100,
+          "loadCpusBusyPercent": 88,
+          "runsRps": [
+            15622,
+            15304,
+            15737,
+            13634,
+            13688,
+            12280,
+            14616
+          ],
+          "bodyBytes": 100000,
+          "headerBytes": 251,
+          "vsFirstServer": {
+            "median": 0.95,
+            "min": 0.76,
+            "max": 1.15,
+            "rounds": 7,
+            "fasterIn": 3
+          }
+        },
+        "gzip": {
+          "rps": {
+            "median": 552,
+            "min": 541,
+            "max": 559
+          },
+          "runs": 5,
+          "spreadPercent": 3.1,
+          "p50Ms": 125.773,
+          "p99Ms": 1116.279,
+          "megabytesPerSecond": 16,
+          "errors": {
+            "errRead": 122
+          },
+          "noisy": false,
+          "loadGeneratorSaturated": false,
+          "serverCpuPercent": 96,
+          "serverCpusBusyPercent": 100,
+          "loadCpusBusyPercent": 32,
+          "runsRps": [
+            557,
+            541,
+            559,
+            552,
+            549
+          ],
+          "bodyBytes": 28167,
+          "headerBytes": 278,
+          "vsFirstServer": {
+            "median": 1.03,
+            "min": 1.01,
+            "max": 1.05,
+            "rounds": 5,
+            "fasterIn": 5
+          }
+        }
+      },
+      "memory": {
+        "metric": "cgroup v2 memory.stat 'anon' (no page cache); peak sampled every 0.25 s in the small scenario",
+        "idleAnonBytes": 2826240,
+        "peakAnonBytes": 14782464,
+        "peakAnonRangeBytes": [
+          13361152,
+          15335424
+        ],
+        "idleShmemBytes": 45056,
+        "peakShmemBytes": 45056
+      }
+    },
+    "caddy": {
+      "name": "Caddy",
+      "version": "2.11.9",
+      "image": "caddy:2.11.9",
+      "digest": "caddy@sha256:ba5419d52b77fc3e52d78418342ed27f009d9d36dbae790d12a5dfbbde1b4ab7",
+      "uncompressedBytes": 65089793,
+      "compressedBytes": 24793574,
+      "scenarios": {
+        "small": {
+          "rps": {
+            "median": 11088,
+            "min": 10805,
+            "max": 11447
+          },
+          "runs": 5,
+          "spreadPercent": 5.8,
+          "p50Ms": 13.412,
+          "p99Ms": 48.001,
+          "megabytesPerSecond": 15,
+          "errors": {},
+          "noisy": false,
+          "loadGeneratorSaturated": false,
+          "serverCpuPercent": 82,
+          "serverCpusBusyPercent": 100,
+          "loadCpusBusyPercent": 62,
+          "runsRps": [
+            11447,
+            10805,
+            11385,
+            11005,
+            11088
+          ],
+          "bodyBytes": 1096,
+          "headerBytes": 239,
+          "vsFirstServer": {
+            "median": 0.32,
+            "min": 0.32,
+            "max": 0.36,
+            "rounds": 5,
+            "fasterIn": 0
+          }
+        },
+        "medium": {
+          "rps": {
+            "median": 5362,
+            "min": 5001,
+            "max": 5749
+          },
+          "runs": 7,
+          "spreadPercent": 13.9,
+          "p50Ms": 24.984,
+          "p99Ms": 103.027,
+          "megabytesPerSecond": 538,
+          "errors": {},
+          "noisy": true,
+          "loadGeneratorSaturated": false,
+          "serverCpuPercent": 80,
+          "serverCpusBusyPercent": 100,
+          "loadCpusBusyPercent": 60,
+          "runsRps": [
+            5749,
+            5602,
+            5581,
+            5058,
+            5218,
+            5362,
+            5001
+          ],
+          "bodyBytes": 100000,
+          "headerBytes": 249,
+          "vsFirstServer": {
+            "median": 0.36,
+            "min": 0.28,
+            "max": 0.39,
+            "rounds": 7,
+            "fasterIn": 0
+          }
+        },
+        "gzip": {
+          "rps": {
+            "median": 1018,
+            "min": 1002,
+            "max": 1039
+          },
+          "runs": 5,
+          "spreadPercent": 3.7,
+          "p50Ms": 130.462,
+          "p99Ms": 250.95,
+          "megabytesPerSecond": 29,
+          "errors": {},
+          "noisy": false,
+          "loadGeneratorSaturated": false,
+          "serverCpuPercent": 93,
+          "serverCpusBusyPercent": 100,
+          "loadCpusBusyPercent": 36,
+          "runsRps": [
+            1011,
+            1018,
+            1029,
+            1039,
+            1002
+          ],
+          "bodyBytes": 28579,
+          "headerBytes": 260,
+          "vsFirstServer": {
+            "median": 1.91,
+            "min": 1.89,
+            "max": 1.92,
+            "rounds": 5,
+            "fasterIn": 5
+          }
+        }
+      },
+      "memory": {
+        "metric": "cgroup v2 memory.stat 'anon' (no page cache); peak sampled every 0.25 s in the small scenario",
+        "idleAnonBytes": 11612160,
+        "peakAnonBytes": 24748032,
+        "peakAnonRangeBytes": [
+          23674880,
+          26583040
+        ],
+        "idleShmemBytes": 0,
+        "peakShmemBytes": 0
+      }
+    },
+    "lighttpd": {
+      "name": "lighttpd",
+      "version": "1.4.85",
+      "image": "swsbench/lighttpd:1.4.85",
+      "digest": null,
+      "uncompressedBytes": 12713524,
+      "compressedBytes": 5582521,
+      "scenarios": {
+        "small": {
+          "rps": {
+            "median": 55794,
+            "min": 53774,
+            "max": 69401
+          },
+          "runs": 7,
+          "spreadPercent": 28.0,
+          "p50Ms": 1.912,
+          "p99Ms": 6.868,
+          "megabytesPerSecond": 73,
+          "errors": {},
+          "noisy": true,
+          "loadGeneratorSaturated": false,
+          "serverCpuPercent": 64,
+          "serverCpusBusyPercent": 100,
+          "loadCpusBusyPercent": 93,
+          "runsRps": [
+            63426,
+            55794,
+            69401,
+            54877,
+            54177,
+            62648,
+            53774
+          ],
+          "bodyBytes": 1096,
+          "headerBytes": 207,
+          "vsFirstServer": {
+            "median": 1.79,
+            "min": 1.62,
+            "max": 2.09,
+            "rounds": 7,
+            "fasterIn": 7
+          }
+        },
+        "medium": {
+          "rps": {
+            "median": 18970,
+            "min": 18115,
+            "max": 19499
+          },
+          "runs": 5,
+          "spreadPercent": 7.3,
+          "p50Ms": 3.502,
+          "p99Ms": 11.708,
+          "megabytesPerSecond": 1901,
+          "errors": {},
+          "noisy": false,
+          "loadGeneratorSaturated": true,
+          "serverCpuPercent": 40,
+          "serverCpusBusyPercent": 88,
+          "loadCpusBusyPercent": 100,
+          "runsRps": [
+            19499,
+            19485,
+            18970,
+            18754,
+            18115
+          ],
+          "bodyBytes": 100000,
+          "headerBytes": 215,
+          "vsFirstServer": {
+            "median": 1.25,
+            "min": 1.02,
+            "max": 1.33,
+            "rounds": 5,
+            "fasterIn": 5
+          }
+        },
+        "gzip": {
+          "rps": {
+            "median": 531,
+            "min": 354,
+            "max": 551
+          },
+          "runs": 7,
+          "spreadPercent": 37.2,
+          "p50Ms": 233.852,
+          "p99Ms": 492.516,
+          "megabytesPerSecond": 15,
+          "errors": {},
+          "noisy": true,
+          "loadGeneratorSaturated": false,
+          "serverCpuPercent": 97,
+          "serverCpusBusyPercent": 100,
+          "loadCpusBusyPercent": 34,
+          "runsRps": [
+            551,
+            531,
+            533,
+            531,
+            354,
+            531,
+            525
+          ],
+          "bodyBytes": 28125,
+          "headerBytes": 243,
+          "vsFirstServer": {
+            "median": 0.98,
+            "min": 0.68,
+            "max": 1.03,
+            "rounds": 5,
+            "fasterIn": 1
+          }
+        }
+      },
+      "memory": {
+        "metric": "cgroup v2 memory.stat 'anon' (no page cache); peak sampled every 0.25 s in the small scenario",
+        "idleAnonBytes": 802816,
+        "peakAnonBytes": 1454080,
+        "peakAnonRangeBytes": [
+          1421312,
+          1593344
+        ],
+        "idleShmemBytes": 0,
+        "peakShmemBytes": 0
+      }
+    },
+    "ferron": {
+      "name": "Ferron",
+      "version": "2.8.1",
+      "image": "ferronserver/ferron:2.8.1",
+      "digest": "ferronserver/ferron@sha256:409ea07cba061e2486e19a55756aeef59b5453951fc5972381013145664dec7b",
+      "uncompressedBytes": 30327825,
+      "compressedBytes": 13653403,
+      "scenarios": {
+        "small": {
+          "rps": {
+            "median": 24895,
+            "min": 23307,
+            "max": 26831
+          },
+          "runs": 7,
+          "spreadPercent": 14.2,
+          "p50Ms": 5.065,
+          "p99Ms": 8.504,
+          "megabytesPerSecond": 33,
+          "errors": {},
+          "noisy": true,
+          "loadGeneratorSaturated": false,
+          "serverCpuPercent": 83,
+          "serverCpusBusyPercent": 100,
+          "loadCpusBusyPercent": 72,
+          "runsRps": [
+            25510,
+            24895,
+            26831,
+            25829,
+            24215,
+            24516,
+            23307
+          ],
+          "bodyBytes": 1096,
+          "headerBytes": 215,
+          "vsFirstServer": {
+            "median": 0.76,
+            "min": 0.75,
+            "max": 0.82,
+            "rounds": 7,
+            "fasterIn": 0
+          }
+        },
+        "medium": {
+          "rps": {
+            "median": 13400,
+            "min": 12113,
+            "max": 14804
+          },
+          "runs": 7,
+          "spreadPercent": 20.1,
+          "p50Ms": 8.689,
+          "p99Ms": 16.581,
+          "megabytesPerSecond": 1343,
+          "errors": {},
+          "noisy": true,
+          "loadGeneratorSaturated": false,
+          "serverCpuPercent": 78,
+          "serverCpusBusyPercent": 100,
+          "loadCpusBusyPercent": 86,
+          "runsRps": [
+            14321,
+            12240,
+            14478,
+            14804,
+            12405,
+            13400,
+            12113
+          ],
+          "bodyBytes": 100000,
+          "headerBytes": 223,
+          "vsFirstServer": {
+            "median": 0.86,
+            "min": 0.78,
+            "max": 0.97,
+            "rounds": 7,
+            "fasterIn": 0
+          }
+        },
+        "gzip": {
+          "rps": {
+            "median": 638,
+            "min": 562,
+            "max": 663
+          },
+          "runs": 7,
+          "spreadPercent": 15.8,
+          "p50Ms": 188.689,
+          "p99Ms": 357.883,
+          "megabytesPerSecond": 18,
+          "errors": {},
+          "noisy": true,
+          "loadGeneratorSaturated": false,
+          "serverCpuPercent": 86,
+          "serverCpusBusyPercent": 90,
+          "loadCpusBusyPercent": 31,
+          "runsRps": [
+            634,
+            579,
+            638,
+            644,
+            661,
+            562,
+            663
+          ],
+          "bodyBytes": 27507,
+          "headerBytes": 255,
+          "vsFirstServer": {
+            "median": 1.19,
+            "min": 1.08,
+            "max": 1.27,
+            "rounds": 5,
+            "fasterIn": 5
+          }
+        }
+      },
+      "memory": {
+        "metric": "cgroup v2 memory.stat 'anon' (no page cache); peak sampled every 0.25 s in the small scenario",
+        "idleAnonBytes": 11485184,
+        "peakAnonBytes": 17182720,
+        "peakAnonRangeBytes": [
+          13283328,
+          22212608
+        ],
+        "idleShmemBytes": 0,
+        "peakShmemBytes": 0
+      }
+    },
+    "openlitespeed": {
+      "name": "OpenLiteSpeed",
+      "version": "1.9.6",
+      "image": "litespeedtech/openlitespeed:1.9.6-lsphp85",
+      "digest": "litespeedtech/openlitespeed@sha256:78e07ba86bbaf752a84bfd2135ddbf44734684d59bdb608b64359c8fde72eebc",
+      "uncompressedBytes": 747462681,
+      "compressedBytes": 297160903,
+      "scenarios": {
+        "small": {
+          "rps": {
+            "median": 30054,
+            "min": 29447,
+            "max": 34112
+          },
+          "runs": 7,
+          "spreadPercent": 15.5,
+          "p50Ms": 4.122,
+          "p99Ms": 9.264,
+          "megabytesPerSecond": 40,
+          "errors": {},
+          "noisy": true,
+          "loadGeneratorSaturated": false,
+          "serverCpuPercent": 69,
+          "serverCpusBusyPercent": 100,
+          "loadCpusBusyPercent": 83,
+          "runsRps": [
+            31207,
+            30054,
+            34112,
+            29447,
+            29967,
+            29807,
+            32474
+          ],
+          "bodyBytes": 1096,
+          "headerBytes": 237,
+          "vsFirstServer": {
+            "median": 0.96,
+            "min": 0.87,
+            "max": 1.08,
+            "rounds": 7,
+            "fasterIn": 1
+          }
+        },
+        "medium": {
+          "rps": {
+            "median": 17835,
+            "min": 16890,
+            "max": 19493
+          },
+          "runs": 7,
+          "spreadPercent": 14.6,
+          "p50Ms": 4.254,
+          "p99Ms": 13.931,
+          "megabytesPerSecond": 1788,
+          "errors": {},
+          "noisy": true,
+          "loadGeneratorSaturated": true,
+          "serverCpuPercent": 48,
+          "serverCpusBusyPercent": 92,
+          "loadCpusBusyPercent": 100,
+          "runsRps": [
+            17954,
+            17835,
+            19493,
+            16890,
+            17742,
+            17318,
+            18108
+          ],
+          "bodyBytes": 100000,
+          "headerBytes": 247,
+          "vsFirstServer": {
+            "median": 1.21,
+            "min": 0.95,
+            "max": 1.42,
+            "rounds": 7,
+            "fasterIn": 6
+          }
+        },
+        "gzip": null
+      },
+      "memory": {
+        "metric": "cgroup v2 memory.stat 'anon' (no page cache); peak sampled every 0.25 s in the small scenario",
+        "idleAnonBytes": 4308992,
+        "peakAnonBytes": 6799360,
+        "peakAnonRangeBytes": [
+          6545408,
+          7237632
+        ],
+        "idleShmemBytes": 118784,
+        "peakShmemBytes": 118784
+      }
+    },
+    "darkhttpd": {
+      "name": "darkhttpd",
+      "version": "1.17",
+      "image": "swsbench/darkhttpd:1.17",
+      "digest": null,
+      "uncompressedBytes": 8504884,
+      "compressedBytes": 3763929,
+      "scenarios": {
+        "small": {
+          "rps": {
+            "median": 20437,
+            "min": 18467,
+            "max": 22865
+          },
+          "runs": 7,
+          "spreadPercent": 21.5,
+          "p50Ms": 6.07,
+          "p99Ms": 10.003,
+          "megabytesPerSecond": 27,
+          "errors": {},
+          "noisy": true,
+          "loadGeneratorSaturated": false,
+          "serverCpuPercent": 40,
+          "serverCpusBusyPercent": 74,
+          "loadCpusBusyPercent": 59,
+          "runsRps": [
+            22825,
+            20566,
+            22865,
+            20437,
+            20258,
+            18701,
+            18467
+          ],
+          "bodyBytes": 1096,
+          "headerBytes": 210,
+          "vsFirstServer": {
+            "median": 0.62,
+            "min": 0.6,
+            "max": 0.68,
+            "rounds": 7,
+            "fasterIn": 0
+          }
+        },
+        "medium": {
+          "rps": {
+            "median": 18330,
+            "min": 15675,
+            "max": 20889
+          },
+          "runs": 7,
+          "spreadPercent": 28.4,
+          "p50Ms": 6.083,
+          "p99Ms": 13.946,
+          "megabytesPerSecond": 1837,
+          "errors": {},
+          "noisy": true,
+          "loadGeneratorSaturated": false,
+          "serverCpuPercent": 38,
+          "serverCpusBusyPercent": 73,
+          "loadCpusBusyPercent": 92,
+          "runsRps": [
+            20111,
+            17407,
+            20889,
+            18856,
+            17406,
+            15675,
+            18330
+          ],
+          "bodyBytes": 100000,
+          "headerBytes": 218,
+          "vsFirstServer": {
+            "median": 1.19,
+            "min": 1.06,
+            "max": 1.44,
+            "rounds": 7,
+            "fasterIn": 7
+          }
+        },
+        "gzip": null
+      },
+      "memory": {
+        "metric": "cgroup v2 memory.stat 'anon' (no page cache); peak sampled every 0.25 s in the small scenario",
+        "idleAnonBytes": 77824,
+        "peakAnonBytes": 118784,
+        "peakAnonRangeBytes": [
+          118784,
+          122880
+        ],
+        "idleShmemBytes": 0,
+        "peakShmemBytes": 0
+      }
+    }
+  },
+  "environment": {
+    "machine": "Intel Core i7-6500U (2 cores, 4 threads), 7.6 GB RAM, Arch Linux, desktop in use",
+    "arch": "x86_64",
+    "dockerVersion": "29.6.2",
+    "kernel": "7.1.5-arch1-2",
+    "dockerCpus": 4,
+    "dockerMemoryBytes": 8175988736,
+    "backgroundBusyPercent": 24,
+    "loadavgBeforeRounds": [
+      1.6,
+      6.37,
+      5.07,
+      11.0,
+      8.52
+    ],
+    "packageTempC": [
+      65,
+      82
+    ],
+    "throttleEvents": 0,
+    "serverCpus": "0,2",
+    "loadCpus": "1,3",
+    "serverMemory": "512m",
+    "loadGenerator": {
+      "tool": "wrk 4.2.0",
+      "threads": 2,
+      "connections": 128,
+      "warmupSeconds": 1,
+      "windowSeconds": 5
+    },
+    "files": {
+      "small.html": {
+        "bytes": 1096,
+        "sha256": "115cfb757c9d6630ff5f1fd29fa39d31538bee10fb6b863b08a2d95f4636a9b1"
+      },
+      "app.js": {
+        "bytes": 100000,
+        "sha256": "d23b5ca3e26dfa4ad1143c7656023a504bfacbd64c05c8928bd14c378dd9fa83"
+      }
+    }
+  },
+  "notes": [
+    "Same settings on every server: access log off, no low keep-alive request cap, sendfile where the server has it (SWS has not), no cache of file contents in memory, 200 to 280 bytes of response headers.",
+    "SWS runs without its default security and Cache-Control headers, as no other server here sends them. sws-v3-defaults is the same server with them.",
+    "lighttpd keeps the file open between requests and only checks if it changed. It has no option to turn this off. All others open the file for every request.",
+    "2 workers, threads or processes per server on 2 logical CPUs. Apache has 2 processes with 64 threads each. darkhttpd is single-threaded and can use only 1 of the 2 CPUs.",
+    "gzip level 4 on every server: default of SWS, fixed in Ferron, set in nginx, Apache, Caddy and lighttpd. Compressed sizes are 27.5 to 28.6 KB.",
+    "OpenLiteSpeed is not in the gzip scenario: it stores the compressed copy instead of compressing each request. darkhttpd has no compression.",
+    "lighttpd and darkhttpd have no official image: Alpine 3.25.1 packages. nginx and httpd images are the default Debian ones, Alpine variants are smaller.",
+    "Apache closes some keep-alive connections under this load (errRead). wrk reconnects. No server returned a non-2xx status.",
+    "noisy: min-max spread above 10 percent of the median. loadGeneratorSaturated: wrk's CPUs were at least 95 percent busy, so the result is a lower bound.",
+    "vsFirstServer: this server's requests per second divided by those of SWS v3 in the same round. Load of other programs hits both, so it is steadier than the absolute numbers.",
+    "Ferron falls back to epoll because Docker's default seccomp profile blocks io_uring."
+  ]
+}

@@ -1,66 +1,206 @@
 <script setup lang="ts">
-import { useData } from 'vitepress'
+import { onMounted, onUnmounted, ref } from 'vue'
+import { data as release } from '../release.data'
+import BenchmarkChart from './BenchmarkChart.vue'
+import CodeTabs, { type CodeTab } from './CodeTabs.vue'
+import ConfigBuilder from './ConfigBuilder.vue'
+import HeroEngine from './HeroEngine.vue'
+import HeroTerminal from './HeroTerminal.vue'
+import HomeIcon, { type IconName } from './HomeIcon.vue'
+import RequestExplorer from './RequestExplorer.vue'
+import WhyStory from './WhyStory.vue'
 
-const { isDark } = useData()
+const PLATFORMS = [
+  { name: 'Linux', icon: 'linux' },
+  { name: 'macOS', icon: 'macos' },
+  { name: 'Windows', icon: 'windows' },
+  { name: 'FreeBSD', icon: 'freebsd' },
+  { name: 'NetBSD', icon: 'netbsd' },
+  { name: 'Android', icon: 'android' },
+  { name: 'Docker', icon: 'docker' },
+]
 
-function handleCopy(event: MouseEvent) {
-  const btn = event.currentTarget as HTMLButtonElement
-  const pre = btn.parentElement?.querySelector('.install-cmd') as HTMLElement | null
-  if (!pre) return
-  const raw = pre.textContent ?? ''
-  const text = raw.replace(/^[ \t]+/gm, '').replace(/^\n+|\n+$/g, '')
+const INDEX: { title: string; icon: IconName; items: [name: string, page: string, text: string][] }[] = [
+  {
+    title: 'Serving',
+    icon: 'folder',
+    items: [
+      ['Directory listing', 'directory-listing', 'HTML or JSON'],
+      ['Memory cache', 'memory-cache', 'keeps often requested files in RAM'],
+      ['CORS', 'cors', 'allowed origins and headers'],
+      ['Error pages', 'error-pages', 'your own 404 and 50x HTML'],
+    ],
+  },
+  {
+    title: 'Routing',
+    icon: 'route',
+    items: [
+      ['Redirects', 'url-redirects', '301 or 302, matched by glob'],
+      ['Rewrites', 'url-rewrites', 'same matching, no redirect'],
+      ['Virtual hosts', 'virtual-hosting', 'a root folder per host name'],
+      ['HTTP to HTTPS', 'http-https-redirect', 'redirect to the TLS port'],
+    ],
+  },
+  {
+    title: 'Security',
+    icon: 'lock',
+    items: [
+      ['TLS', 'tls', 'certificate and key from files'],
+      ['FIPS builds', 'tls#fips-validated-cryptography', 'for regulated environments'],
+      ['Basic auth', 'basic-authentication', 'one user, bcrypt password'],
+      ['Custom headers', 'custom-http-headers', 'set per path'],
+    ],
+  },
+  {
+    title: 'Operations',
+    icon: 'sliders',
+    items: [
+      ['Metrics', 'metrics', 'Prometheus format'],
+      ['Maintenance mode', 'maintenance-mode', 'one page for every request'],
+      ['Graceful shutdown', 'graceful-shutdown', 'finishes open requests first'],
+      ['Windows service', 'windows-service', 'install and uninstall commands'],
+    ],
+  },
+]
 
-  const showSuccess = () => {
-    btn.classList.add('ok')
-    const span = btn.querySelector('span')
-    if (span) span.textContent = 'Copied'
-    setTimeout(() => {
-      btn.classList.remove('ok')
-      if (span) span.textContent = 'Copy'
-    }, 1400)
+const IMAGE = `ghcr.io/static-web-server/static-web-server:${release.version}`
+const WINDOWS = `static-web-server-v${release.version}-x86_64-pc-windows-msvc.zip`
+
+const INSTALL: CodeTab[] = [
+  {
+    name: 'Linux, macOS',
+    language: 'shell',
+    code: `curl --proto '=https' --tlsv1.2 -sSfL https://get.static-web-server.net | SWS_INSTALL_VERSION=${release.version} sh`,
+    note: 'Installs into /usr/local/bin, also on the BSDs. Homebrew still has v2.',
+  },
+  {
+    name: 'Windows',
+    language: 'shell',
+    code: `curl.exe -LO https://github.com/static-web-server/static-web-server/releases/download/v${release.version}/${WINDOWS}\ntar -xf ${WINDOWS}`,
+    note: 'Unpacks a folder with static-web-server.exe in it. Scoop still has v2.',
+  },
+  {
+    name: 'Docker',
+    language: 'shell',
+    code: `docker run --rm -p 8080:8080 -v "$PWD:/public" -w /public \\\n  ${IMAGE}`,
+    note: 'Serves the folder you are in on port 8080.',
+  },
+]
+
+const DEPLOY: CodeTab[] = [
+  {
+    name: 'Dockerfile',
+    language: 'dockerfile',
+    code: `# Build the site
+FROM node:24 AS build
+WORKDIR /app
+COPY . .
+RUN npm ci && npm run build
+
+# The final image has only SWS and your files
+FROM ${IMAGE}
+ENV SERVER_ROOT=/public
+COPY --from=build /app/dist /public
+USER 65534`,
+    note: 'Change the first part to what your site generator needs.',
+  },
+  {
+    name: 'Compose',
+    language: 'yaml',
+    code: `services:
+  website:
+    image: ${IMAGE}
+    environment:
+      SERVER_ROOT: /public
+    volumes:
+      - ./public:/public:ro
+    ports:
+      - "80:8080"
+    user: "65534"
+    read_only: true`,
+    note: 'Serves ./public without root rights and without write access.',
+  },
+  {
+    name: 'Kubernetes',
+    language: 'yaml',
+    code: `containers:
+  - name: website
+    image: registry.example.com/website:1.0
+    args: ["--health"]
+    ports:
+      - containerPort: 8080
+    livenessProbe:
+      httpGet: { path: /livez, port: 8080 }
+    readinessProbe:
+      httpGet: { path: /readyz, port: 8080 }`,
+    note: 'Goes into your Deployment, with the image from the Dockerfile.',
+  },
+]
+
+const LIMITS: { title: string; icon: IconName; text: string }[] = [
+  {
+    title: 'Proxying',
+    icon: 'route',
+    text: 'SWS does not pass requests on to an app. Use nginx, Caddy or Traefik for that, and SWS behind it for the files.',
+  },
+  {
+    title: 'Dynamic pages',
+    icon: 'code',
+    text: 'There is no PHP or CGI. Build the pages before you deploy, or run the app on a server of its own.',
+  },
+  {
+    title: 'Getting certificates',
+    icon: 'lock',
+    text: 'SWS reads the certificate files when it starts. Let certbot renew them and restart SWS, or leave TLS to a proxy.',
+  },
+  {
+    title: 'Uploads',
+    icon: 'upload',
+    text: 'SWS only answers GET, HEAD and OPTIONS. For WebDAV or file uploads you need something else.',
+  },
+]
+
+const artPaused = ref(false)
+
+const root = ref<HTMLElement | null>(null)
+let observer: IntersectionObserver | undefined
+
+// Fade sections in as they arrive. Only what is still below the fold is hidden.
+onMounted(() => {
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return
+  observer = new IntersectionObserver((entries) => {
+    for (const { target, isIntersecting } of entries) {
+      if (!isIntersecting) continue
+      target.setAttribute('data-reveal', 'in')
+      observer?.unobserve(target)
+    }
+  }, { rootMargin: '0px 0px -6% 0px' })
+  for (const el of root.value?.querySelectorAll('[data-reveal]') ?? []) {
+    if (el.getBoundingClientRect().top < window.innerHeight) continue
+    el.setAttribute('data-reveal', 'wait')
+    observer.observe(el)
   }
+})
 
-  if (navigator.clipboard?.writeText) {
-    navigator.clipboard.writeText(text).then(showSuccess).catch(() => fallbackCopy(text, showSuccess))
-  } else {
-    fallbackCopy(text, showSuccess)
-  }
-}
-
-function fallbackCopy(text: string, onSuccess: () => void) {
-  const ta = document.createElement('textarea')
-  ta.value = text
-  ta.setAttribute('readonly', '')
-  ta.style.position = 'fixed'
-  ta.style.left = '-9999px'
-  document.body.appendChild(ta)
-  ta.select()
-  try {
-    document.execCommand('copy')
-    onSuccess()
-  } catch (err) {
-    console.error('Fallback copy failed:', err)
-  }
-  document.body.removeChild(ta)
-}
+onUnmounted(() => observer?.disconnect())
 </script>
 
 <template>
-  <div class="sws-page" :data-theme="isDark ? 'dark' : 'light'">
+  <div ref="root" class="sws-page">
     <main>
       <!-- HERO -->
       <section id="top" class="sws-hero">
         <div class="sws-container sws-hero-grid">
           <div class="sws-hero-text">
-            <h1>Static content delivery with speed &amp; <span class="sws-accent">reliability</span></h1>
+            <h1>Static content delivery with speed &amp; reliability</h1>
 
             <p class="sws-lead">
-              Deliver static websites confidently with a modern and Open Source web server designed for
+              Deliver static websites confidently with a modern and open-source web server designed for
               secure, efficient, and reliable deployments across platforms.
             </p>
 
             <div class="sws-actions">
-              <a class="sws-btn sws-btn-primary" href="#install">Get started</a>
+              <a class="sws-btn sws-btn-primary" href="#install">Get started<HomeIcon name="arrow" class="sws-btn-arrow" /></a>
               <a class="sws-btn sws-btn-ghost" href="https://github.com/static-web-server/static-web-server"
                 target="_blank" rel="noopener">
                 <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="currentColor">
@@ -72,83 +212,87 @@ function fallbackCopy(text: string, onSuccess: () => void) {
             </div>
 
             <ul class="sws-meta">
-              <li>~4MB binary</li>
               <li>No dependencies</li>
               <li>MIT / Apache-2.0</li>
             </ul>
           </div>
 
           <div class="sws-hero-art">
-            <figure class="sws-window">
-              <figcaption class="sws-window-bar">
-                <span class="sws-window-name">~/site — static-web-server</span>
-                <span class="sws-window-controls" aria-hidden="true">
-                  <span class="sws-win-btn">—</span>
-                  <span class="sws-win-btn">▢</span>
-                  <span class="sws-win-btn sws-win-close">✕</span>
-                </span>
-              </figcaption>
-              <pre
-                class="sws-code"><span class="sws-t-prompt">$</span> <span class="sws-t-cmd">static-web-server</span> <span class="sws-t-flag">--port=</span><span class="sws-t-num">8080</span> <span class="sws-t-flag">--root=</span><span class="sws-t-str">./public</span> <span class="sws-t-flag">--log=</span><span class="sws-t-str">info</span>
-<span class="sws-t-dim">{"timestamp":"2026-06-12T11:38:03.543447Z","level":"INFO","message":"starting Static Web Server","name":"static-web-server","version":"2.43.0","target":"static_web_server::server"}</span>
-<span class="sws-t-dim">{"timestamp":"2026-06-12T11:38:03.544833Z","level":"INFO","message":"log level","log_level":"info","target":"static_web_server::server"}</span>
-<span class="sws-t-dim">{"timestamp":"2026-06-12T11:38:03.545077Z","level":"INFO","message":"server bound to tcp socket","addr":"[::]:8787","target":"static_web_server::server::listener"}</span></pre>
-            </figure>
+            <HeroEngine :paused="artPaused" />
+            <HeroTerminal :paused="artPaused" />
+            <button
+              class="sws-art-toggle"
+              type="button"
+              :aria-label="artPaused ? 'Play animations' : 'Pause animations'"
+              @click="artPaused = !artPaused"
+            >
+              <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true">
+                <path v-if="artPaused" d="M8 5.5v13l10.5-6.5z" />
+                <path v-else d="M9 6v12M15 6v12" />
+              </svg>
+            </button>
           </div>
         </div>
       </section>
 
       <!-- WHY -->
-      <section id="why" class="sws-section sws-alt">
+      <section id="why" class="sws-section">
         <div class="sws-container">
-          <header class="sws-head">
-            <p class="sws-kicker">Why Static Web Server</p>
-            <h2>Designed to deliver static content easily</h2>
-            <p class="sws-sub">A handful of reasons teams pick SWS to ship sites and web assets in production.</p>
+          <header class="sws-head" data-reveal>
+            <h2>Small by design</h2>
+            <p class="sws-sub">SWS serves files and nothing else, which keeps it safe and easy to look after.</p>
+          </header>
+          <WhyStory />
+        </div>
+      </section>
+
+      <!-- DEFAULTS -->
+      <section id="defaults" class="sws-section">
+        <div class="sws-container">
+          <header class="sws-head" data-reveal>
+            <h2>Safe defaults, no config file</h2>
+            <p class="sws-sub">Run it in a folder with no flags and all of this is already on. You can change most of it or turn it off.</p>
           </header>
 
-          <div class="sws-grid sws-grid-4">
-            <article class="sws-card">
-              <span class="sws-card-icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24" width="20" height="20">
-                  <path d="M13 2 4 14h6l-1 8 9-12h-6l1-8z" fill="currentColor" />
-                </svg>
-              </span>
-              <h3>High performance</h3>
-              <p>Built with Rust for efficient Async I/O and excellent performance.</p>
-            </article>
-
-            <article class="sws-card">
-              <span class="sws-card-icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24" width="20" height="20">
-                  <path d="M12 2 4 5v7c0 5 3.4 9.3 8 10 4.6-.7 8-5 8-10V5l-8-3z" fill="currentColor" />
-                </svg>
-              </span>
-              <h3>Safe by default</h3>
-              <p>Memory-safe, opinionated server defaults, TLS, security headers, Basic Auth and more.</p>
-            </article>
-
-            <article class="sws-card">
-              <span class="sws-card-icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24" width="20" height="20">
-                  <path
-                    d="M12 2 3 6.5v11L12 22l9-4.5v-11L12 2Zm0 2.2 6.8 3.3L12 10.8 5.2 7.5 12 4.2Zm-7 5.1 6 2.9v8.2l-6-3v-8.1Zm14 0v8.1l-6 3v-8.2l6-2.9Z"
-                    fill="currentColor" />
-                </svg>
-              </span>
-              <h3>Lightweight &amp; portable</h3>
-              <p>Single ~4MB static binary, no runtime dependencies. Drops into any distro or Docker container.</p>
-            </article>
-
-            <article class="sws-card">
-              <span class="sws-card-icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24" width="20" height="20">
-                  <path d="M3 5h18v3H3zM3 10h12v3H3zM3 15h18v3H3z" fill="currentColor" />
-                </svg>
-              </span>
-              <h3>Easy to set up</h3>
-              <p>CLI flags, environment variables or a TOML file. Sensible defaults with no boilerplate.</p>
-            </article>
+          <div class="sws-defaults" data-reveal>
+            <h3>Security</h3>
+            <dl>
+              <div>
+                <dt><HomeIcon name="hidden" /><a href="/v3/features/include-hidden">Private files</a></dt>
+                <dd>Dotfiles such as <code>.env</code> and <code>.git</code> return 404. Symlinks return 403, so nobody gets out of the root folder through one.</dd>
+              </div>
+              <div>
+                <dt><HomeIcon name="shield" /><a href="/v3/features/security-headers">Security headers</a></dt>
+                <dd><code>nosniff</code>, <code>X-Frame-Options</code>, <code>Referrer-Policy</code> and <code>frame-ancestors</code> with every file. HSTS too when TLS is on.</dd>
+              </div>
+              <div>
+                <dt><HomeIcon name="folder" /><a href="/v3/features/directory-listing">Folder listing</a></dt>
+                <dd>Off. A folder without an index file returns 404, so its content stays private.</dd>
+              </div>
+              <div>
+                <dt><HomeIcon name="clock" /><a href="/v3/features/idle-timeout">Limits</a></dt>
+                <dd>Idle connections are closed after 30 seconds, and request headers over 16 KB get a 431.</dd>
+              </div>
+            </dl>
+            <h3>Delivery</h3>
+            <dl>
+              <div>
+                <dt><HomeIcon name="compress" /><a href="/v3/features/compression">Compression</a></dt>
+                <dd>Text is sent as zstd, Brotli, gzip or deflate, whichever the client prefers. If <code>app.js.br</code> is already on disk, that file is used.</dd>
+              </div>
+              <div>
+                <dt><HomeIcon name="download" /><a href="/v3/features/cache-control-headers">Caching</a></dt>
+                <dd>Scripts, styles, fonts and images can be cached for a year, so give them hashed names. HTML is checked on each visit and gets a 304 if nothing changed.</dd>
+              </div>
+              <div>
+                <dt><HomeIcon name="link" /><a href="/v3/features/trailing-slash-redirect">Page URLs</a></dt>
+                <dd><code>/guide/setup</code> finds <code>guide/setup.html</code>. A folder URL without its slash is redirected.</dd>
+              </div>
+              <div>
+                <dt><HomeIcon name="log" /><a href="/v3/features/logging">Logs</a></dt>
+                <dd>One JSON object per line, errors only. Client IP addresses are left out unless you ask for them.</dd>
+              </div>
+            </dl>
           </div>
         </div>
       </section>
@@ -156,242 +300,151 @@ function fallbackCopy(text: string, onSuccess: () => void) {
       <!-- FEATURES -->
       <section id="features" class="sws-section">
         <div class="sws-container">
-          <header class="sws-head">
-            <p class="sws-kicker">Features</p>
-            <h2>Batteries included, zero clutter</h2>
-            <p class="sws-sub">A curated set of features for modern static hosting to opt in when you need them.</p>
+          <header class="sws-head" data-reveal>
+            <h2>Ten requests and what comes back</h2>
+            <p class="sws-sub">Pick a request to see how SWS answers it.</p>
           </header>
-
-          <div class="sws-grid sws-grid-4">
-            <div class="sws-feature">
-              <h3>HTTP/2 &amp; TLS</h3>
-              <p>Modern protocols with HTTPS redirects out of the box.</p>
-            </div>
-            <div class="sws-feature">
-              <h3>Smart compression</h3>
-              <p>On-demand <code>gzip</code>, <code>brotli</code> and <code>zstd</code> support.</p>
-            </div>
-            <div class="sws-feature">
-              <h3>Pre-compressed files</h3>
-              <p>Serve <code>.gz</code>, <code>.br</code> and <code>.zst</code> straight from disk.</p>
-            </div>
-            <div class="sws-feature">
-              <h3>Cache-Control &amp; ETag</h3>
-              <p>Tune browser caching for assets and HTML.</p>
-            </div>
-
-            <div class="sws-feature">
-              <h3>CORS &amp; preflight</h3>
-              <p>Configure origins, methods &amp; headers with full preflight.</p>
-            </div>
-            <div class="sws-feature">
-              <h3>Basic Auth</h3>
-              <p>Protect a directory in a single line of configuration.</p>
-            </div>
-            <div class="sws-feature">
-              <h3>Security headers</h3>
-              <p>Sensible defaults you can opt into for production.</p>
-            </div>
-            <div class="sws-feature">
-              <h3>SPA fallback</h3>
-              <p>Serve <code>index.html</code> on 404 for React, Vue, Svelte.</p>
-            </div>
-
-            <div class="sws-feature">
-              <h3>Rewrites &amp; Redirects</h3>
-              <p>Glob patterns with replacements for clean URLs.</p>
-            </div>
-            <div class="sws-feature">
-              <h3>Health &amp; Metrics</h3>
-              <p>Health endpoint and Prometheus metrics built in.</p>
-            </div>
-            <div class="sws-feature">
-              <h3>Virtual hosts</h3>
-              <p>Serve multiple sites from one process via host routing.</p>
-            </div>
-            <div class="sws-feature">
-              <h3>Directory listing</h3>
-              <p>Optional listing with sorting and JSON output.</p>
-            </div>
-
-            <div class="sws-feature">
-              <h3>Custom HTTP Headers</h3>
-              <p>Set custom headers for client responses on demand.</p>
-            </div>
-            <div class="sws-feature">
-              <h3>Markdown Content</h3>
-              <p>Serve Markdown or HTML based on the client's <code>Accept</code> header.</p>
-            </div>
-            <div class="sws-feature">
-              <h3>First-class Docker support</h3>
-              <p>Docker images for a variety of platforms and architectures.</p>
-            </div>
-            <div class="sws-feature">
-              <h3>Maintenance Mode</h3>
-              <p>Display a custom page for users while performing updates.</p>
-            </div>
-
-            <div class="sws-feature">
-              <h3>Windows Service</h3>
-              <p>Run natively as a managed Windows Service.</p>
-            </div>
-            <div class="sws-feature sws-feature-new"><span class="sws-tag">New</span>
-              <h3>In-memory caching</h3>
-              <p>Cache frequently accessed files in memory for faster response times.</p>
-            </div>
-            <div class="sws-feature sws-feature-new"><span class="sws-tag">New</span>
-              <h3>FIPS-validated crypto</h3>
-              <p>Optional FIPS 140 builds for regulated workloads.</p>
-            </div>
-            <div class="sws-feature sws-feature-new"><span class="sws-tag">New</span>
-              <h3>Unix Domain Sockets</h3>
-              <p>Listen on a UDS for fast, secure local proxying.</p>
-            </div>
-          </div>
-          <br />
-          <p>
-            <a class="sws-link-arrow" href="/v3/features/http1/">
-              See more features →
-            </a>
-          </p>
+          <RequestExplorer />
         </div>
       </section>
 
       <!-- CONFIG -->
-      <section id="config" class="sws-section sws-alt">
-        <div class="sws-container sws-two-col">
-          <div>
-            <p class="sws-kicker">Configuration</p>
-            <h2>One file. Production-ready.</h2>
+      <section id="config" class="sws-section">
+        <div class="sws-container">
+          <ConfigBuilder>
+            <h2>Use a file, flags or environment variables</h2>
             <p class="sws-sub">
-              Describe the whole server configuration in one readable TOML or skip it and pass directly a few
-              flags or environment variables.
+              Switch on what you need and copy the result. If you mix the three, the file wins.
+              <a class="sws-link" href="/v3/configuration/file">All options</a>
             </p>
-            <ul class="sws-check-list">
-              <li>CLI args, environment variables, or TOML. Pick what fits.</li>
-              <li>One option each per feature set.</li>
-              <li>Zero-config quickstart, point it at a folder and go.</li>
-            </ul>
-            <a class="sws-link-arrow" href="/v3/configuration/file/">
-              See all options →
-            </a>
+          </ConfigBuilder>
+        </div>
+      </section>
+
+      <!-- BENCHMARKS -->
+      <section id="benchmarks" class="sws-section">
+        <div class="sws-container">
+          <header class="sws-head" data-reveal>
+            <h2>How fast is it?</h2>
+            <p class="sws-sub">
+              SWS is in the middle of the field: behind lighttpd and nginx, ahead of Ferron and Caddy when files are
+              sent as they are. In these tests it used 7 to 16 MB of memory.
+            </p>
+          </header>
+          <BenchmarkChart />
+        </div>
+      </section>
+
+      <!-- MORE FEATURES -->
+      <section id="more" class="sws-section">
+        <div class="sws-container">
+          <header class="sws-head" data-reveal>
+            <h2>What else it does</h2>
+            <p class="sws-sub">Each one has a docs page with the option name and an example.</p>
+          </header>
+          <div class="sws-index" data-reveal>
+            <section v-for="{ title, icon, items } in INDEX" :key="title">
+              <h3><HomeIcon :name="icon" />{{ title }}</h3>
+              <ul>
+                <li v-for="[name, page, text] in items" :key="page">
+                  <a :href="`/v3/features/${page}`">{{ name }}</a>
+                  <span>{{ text }}</span>
+                </li>
+              </ul>
+            </section>
           </div>
+          <p class="sws-index-all">
+            <a class="sws-link" href="/v3/#features">See all features<HomeIcon name="arrow" /></a>
+          </p>
 
-          <figure class="sws-window">
-            <figcaption class="sws-window-bar">
-              <span class="sws-window-name">sws.toml</span>
-              <span class="sws-window-controls" aria-hidden="true">
-                <span class="sws-win-btn">—</span>
-                <span class="sws-win-btn">▢</span>
-                <span class="sws-win-btn sws-win-close">✕</span>
-              </span>
-            </figcaption>
-            <pre class="sws-code"><code><span class="sws-t-num">[general]</span>
-<span class="sws-t-comment"># Bind &amp; serve</span>
-<span class="sws-t-key">host</span> = <span class="sws-t-str">"0.0.0.0"</span>
-<span class="sws-t-key">port</span> = <span class="sws-t-num">80</span>
-<span class="sws-t-key">root</span> = <span class="sws-t-str">"./public"</span>
-
-<span class="sws-t-comment"># Performance</span>
-<span class="sws-t-key">compression</span>           = <span class="sws-t-bool">true</span>
-<span class="sws-t-key">cache-control-headers</span> = <span class="sws-t-bool">true</span>
-<span class="sws-t-key">http2</span>                 = <span class="sws-t-bool">true</span>
-
-<span class="sws-t-comment"># Security</span>
-<span class="sws-t-key">security-headers</span> = <span class="sws-t-bool">true</span>
-<span class="sws-t-key">basic-auth</span>       = <span class="sws-t-str">"user:hashed-pass"</span>
-
-<span class="sws-t-comment"># SPA support</span>
-<span class="sws-t-key">page-fallback</span> = <span class="sws-t-str">"./public/index.html"</span></code></pre>
-          </figure>
+          <div class="sws-limits" data-reveal>
+            <h3>When to use something else</h3>
+            <dl>
+              <div v-for="{ title, icon, text } in LIMITS" :key="title">
+                <dt><HomeIcon :name="icon" />{{ title }}</dt>
+                <dd>{{ text }}</dd>
+              </div>
+            </dl>
+          </div>
         </div>
       </section>
 
       <!-- PLATFORMS -->
       <section class="sws-section">
         <div class="sws-container">
-          <header class="sws-head">
-            <p class="sws-kicker">Runs anywhere</p>
-            <h2>Pre-built for every platform you ship to</h2>
-            <p class="sws-sub">Native binaries and Docker images for desktops, servers, mobile and the web.</p>
+          <header class="sws-head" data-reveal>
+            <h2>Where it runs</h2>
+            <p class="sws-sub">Every release has ready-made binaries and Docker images.</p>
           </header>
 
-          <ul class="sws-pills" aria-label="Supported platforms">
-            <li>Linux</li>
-            <li>macOS</li>
-            <li>Windows</li>
-            <li>FreeBSD</li>
-            <li>NetBSD</li>
-            <li>Android</li>
-            <li>Docker</li>
-            <li>WebAssembly</li>
+          <ul class="sws-platforms" aria-label="Supported platforms" data-reveal>
+            <li v-for="{ name, icon } in PLATFORMS" :key="icon">
+              <span class="sws-platform-icon" :style="{ '--icon': `url(/assets/${icon}.svg)` }" aria-hidden="true"></span>
+              {{ name }}
+            </li>
           </ul>
 
           <p class="sws-note">
-            Pre-compiled binaries for <code>x86</code>, <code>x86_64</code>, <code>ARM</code> and
-            <code>ARM64</code>.
-            Docker images on <code>scratch</code>, <code>Alpine</code> and <code>Debian</code>.
+            Binaries for <code>x86</code>, <code>x86_64</code>, <code>ARM</code> and <code>ARM64</code>, plus
+            <a class="sws-link" href="/v3/platforms-architectures">a few others</a>.
           </p>
+
+          <div class="sws-deploy" data-reveal>
+            <div>
+              <h3>In a container</h3>
+              <p>
+                The plain image is built on <code>scratch</code> and holds only the server. The <code>-alpine</code> and
+                <code>-debian</code> images add a shell and run as the user <code>sws</code>.
+              </p>
+              <p>
+                Always say which folder to serve, for example with <code>SERVER_ROOT</code>. Without it, SWS serves the
+                working directory of the container.
+              </p>
+              <p><a class="sws-link" href="/v3/features/docker">Docker docs</a>, with examples for Traefik and FIPS images</p>
+            </div>
+            <CodeTabs id="deploy" label="Container examples" :tabs="DEPLOY" />
+          </div>
         </div>
       </section>
 
       <!-- INSTALL -->
-      <section id="install" class="sws-section sws-alt">
+      <section id="install" class="sws-section sws-install sws-ink">
         <div class="sws-container">
-          <header class="sws-head sws-center">
-            <p class="sws-kicker">Get started</p>
-            <h2>Up and running in under a minute</h2>
-            <p class="sws-sub">Install with one command in <b>Linux/BSD</b>, then point it at any folder of static
-              files.</p>
+          <header class="sws-head sws-center" data-reveal>
+            <h2>Install</h2>
+            <p class="sws-sub">
+              The current release is <code>{{ release.version }}</code><br>
+              <a class="sws-link" :href="`https://github.com/static-web-server/static-web-server/releases/tag/v${release.version}`"
+                target="_blank" rel="noopener">Changelog</a>
+            </p>
           </header>
 
-          <div class="sws-install-line sws-install-no-space" role="group" aria-label="Quick install">
-            <pre
-              class="install-cmd sws-code"><span class="sws-t-cmd">curl</span> <span class="sws-t-dim">--proto</span> <span class="sws-t-str">'=https'</span> <span class="sws-t-dim">--tlsv1.2 -sSfL https://get.static-web-server.net</span> <span class="sws-t-num">|</span> <span class="sws-t-cmd">sh</span></pre>
-            <button class="sws-copy-btn" type="button" aria-label="Copy install command" @click="handleCopy">
-              <svg class="sws-i-copy" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true">
-                <rect x="8" y="8" width="12" height="12" rx="2" fill="none" stroke="currentColor" stroke-width="1.8" />
-                <rect x="4" y="4" width="12" height="12" rx="2" fill="none" stroke="currentColor" stroke-width="1.8" />
-              </svg>
-              <svg class="sws-i-check" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true">
-                <path d="M5 12l5 5 9-11" fill="none" stroke="currentColor" stroke-width="2.2"
-                  stroke-linecap="round" stroke-linejoin="round" />
-              </svg>
-              <span>Copy</span>
-            </button>
-          </div>
+          <CodeTabs id="install" label="Install SWS" :tabs="INSTALL" data-reveal />
 
-          <div class="sws-head sws-center">
-            <p class="sws-sub">Or visit <a class="sws-link-arrow"
-                href="/v3/download-install/">
-                the installation page
-              </a> for other platforms and installation methods.
-            </p>
-          </div>
-
-          <div class="sws-head sws-center">
-            <p class="sws-sub">If you use Docker, then try</p>
-          </div>
-
-          <div class="sws-install-line" role="group" aria-label="Quick install Docker">
-            <pre
-              class="install-cmd sws-code"><span class="sws-t-cmd">docker</span> <span class="sws-t-dim">run -p</span> <span class="sws-t-num">8080</span>:<span class="sws-t-num">80</span> <span class="sws-t-dim">-v</span> <span class="sws-t-key">$PWD</span><span class="sws-t-dim">:/public ghcr.io/static-web-server/static-web-server:2</span></pre>
-            <button class="sws-copy-btn" type="button" aria-label="Copy Docker command" @click="handleCopy">
-              <svg class="sws-i-copy" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true">
-                <rect x="8" y="8" width="12" height="12" rx="2" fill="none" stroke="currentColor" stroke-width="1.8" />
-                <rect x="4" y="4" width="12" height="12" rx="2" fill="none" stroke="currentColor" stroke-width="1.8" />
-              </svg>
-              <svg class="sws-i-check" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true">
-                <path d="M5 12l5 5 9-11" fill="none" stroke="currentColor" stroke-width="2.2"
-                  stroke-linecap="round" stroke-linejoin="round" />
-              </svg>
-              <span>Copy</span>
-            </button>
+          <div class="sws-install-notes" data-reveal>
+            <section>
+              <h3>v3 is still a beta</h3>
+              <p>
+                Use <a class="sws-link" href="/v2/download-install">v2</a> in production. It is the stable release and gets
+                security fixes. In v3 an option can still change before the final release, so read the <a class="sws-link" :href="`https://github.com/static-web-server/static-web-server/releases/tag/v${release.version}`"
+                target="_blank" rel="noopener">changelog</a> before
+                each update.
+              </p>
+            </section>
+            <section>
+              <h3>Coming from v2</h3>
+              <ul>
+                <li>The port is <code>8080</code> and the root is the current folder, not <code>80</code> and <code>./public</code>.</li>
+                <li><code>--http2</code> no longer turns on TLS. Use <code>--tls</code> for that.</li>
+                <li>Delete <code>--disable-symlinks</code> and <code>--ignore-hidden-files</code>. v3 blocks both by default.</li>
+              </ul>
+              <p><a class="sws-link" href="/v3/migration-guide">All breaking changes</a></p>
+            </section>
           </div>
 
           <div class="sws-actions sws-center">
-            <a class="sws-btn sws-btn-primary" href="/v3/">Read the docs</a>
-            <a class="sws-btn sws-btn-ghost" href="/v3/download-install/">Download binaries</a>
+            <a class="sws-btn sws-btn-primary" href="/v3/"><HomeIcon name="book" />Read the docs</a>
+            <a class="sws-btn sws-btn-ghost" href="/v3/download-install"><HomeIcon name="download" />All downloads</a>
           </div>
         </div>
       </section>
@@ -399,36 +452,34 @@ function fallbackCopy(text: string, onSuccess: () => void) {
 
     <!-- FOOTER -->
     <footer class="sws-footer">
-      <div class="sws-container sws-footer-row">
-        <a class="sws-brand" href="#top" aria-label="Static Web Server — home">
-          <img class="sws-logo sws-logo-dark" src="/assets/sws_white.svg" alt="" width="22" height="22" />
-          <img class="sws-logo sws-logo-light" src="/assets/sws.svg" alt="" width="22" height="22" />
-          <span>Static Web Server</span>
-        </a>
+      <div class="sws-container">
+        <div class="sws-footer-inner">
+          <a class="sws-brand" href="#top" aria-label="Static Web Server — home">
+            <img class="sws-logo sws-logo-dark" src="/assets/sws_white.svg" alt="" width="24" height="24" />
+            <img class="sws-logo sws-logo-light" src="/assets/sws.svg" alt="" width="24" height="24" />
+            <span>Static Web Server</span>
+          </a>
 
-        <nav class="sws-footer-nav" aria-label="Footer">
-          <a href="/v3/">Docs</a>
-          <a href="https://github.com/static-web-server/static-web-server" target="_blank" rel="noopener">GitHub</a>
-          <a href="/v3/download-install/">Releases</a>
-          <a href="https://hub.docker.com/r/joseluisq/static-web-server" target="_blank" rel="noopener">Docker Hub</a>
-          <a href="https://crates.io/crates/static-web-server" target="_blank" rel="noopener">Crates.io</a>
-          <a href="https://discord.gg/VWvtZeWAA7" target="_blank" rel="noopener">Discord</a>
-        </nav>
+          <nav class="sws-footer-nav" aria-label="Footer">
+            <a href="/v3/">Docs</a>
+            <a href="https://github.com/static-web-server/static-web-server" target="_blank" rel="noopener">GitHub</a>
+            <a href="/v3/download-install/">Releases</a>
+            <a href="https://hub.docker.com/r/joseluisq/static-web-server" target="_blank" rel="noopener">Docker Hub</a>
+            <a href="https://crates.io/crates/static-web-server" target="_blank" rel="noopener">Crates.io</a>
+            <a href="https://discord.gg/VWvtZeWAA7" target="_blank" rel="noopener">Discord</a>
+          </nav>
 
-        <p class="sws-footer-meta">
-          Copyright &copy; 2019-2026 <a href="https://static-web-server.net" target="_blank"
-            rel="noopener">Static Web Server</a> | Dual-licensed
-          <a href="https://github.com/static-web-server/static-web-server/blob/master/LICENSE-MIT" target="_blank"
-            rel="noopener">MIT</a> /
-          <a href="https://github.com/static-web-server/static-web-server/blob/master/LICENSE-APACHE" target="_blank"
-            rel="noopener">Apache-2.0</a>.
-        </p>
+          <p class="sws-footer-meta">
+            Copyright &copy; 2019-2026 <a href="https://static-web-server.net" target="_blank"
+              rel="noopener">Static Web Server</a> | Dual-licensed
+            <a href="https://github.com/static-web-server/static-web-server/blob/master/LICENSE-MIT" target="_blank"
+              rel="noopener">MIT</a> /
+            <a href="https://github.com/static-web-server/static-web-server/blob/master/LICENSE-APACHE" target="_blank"
+              rel="noopener">Apache-2.0</a>.
+          </p>
+        </div>
       </div>
     </footer>
 
   </div>
 </template>
-
-<style scoped>
-  /*  */
-</style>

@@ -6,6 +6,7 @@ type VersionFilter = 'all' | 'v3' | 'v2'
 const STORAGE_KEY = 'sws-search-version'
 const filter = ref<VersionFilter>('all')
 const open = ref(false)
+const triggerRef = ref<HTMLButtonElement | null>(null)
 
 function applyAttr(v: VersionFilter) {
   if (typeof document === 'undefined') return
@@ -19,6 +20,7 @@ function setFilter(v: VersionFilter) {
     localStorage.setItem(STORAGE_KEY, v)
   } catch {}
   applyAttr(v)
+  triggerRef.value?.focus()
 }
 
 function toggleOpen() {
@@ -30,6 +32,16 @@ function onDocClick(e: MouseEvent) {
   if (!target.closest('.sws-svf')) open.value = false
 }
 
+function onWindowKeydown(e: KeyboardEvent) {
+  if (e.key === 'Escape' && open.value) {
+    open.value = false
+    e.preventDefault()
+    e.stopPropagation()
+    e.stopImmediatePropagation()
+    triggerRef.value?.focus()
+  }
+}
+
 onMounted(() => {
   try {
     const saved = localStorage.getItem(STORAGE_KEY) as VersionFilter | null
@@ -39,10 +51,12 @@ onMounted(() => {
   } catch {}
   applyAttr(filter.value)
   document.addEventListener('click', onDocClick)
+  window.addEventListener('keydown', onWindowKeydown, true)
 })
 
 onUnmounted(() => {
   document.removeEventListener('click', onDocClick)
+  window.removeEventListener('keydown', onWindowKeydown, true)
 })
 
 watch(filter, (v) => applyAttr(v))
@@ -59,6 +73,7 @@ const OPTIONS: VersionFilter[] = Object.keys(LABEL) as VersionFilter[]
   <Teleport to="body">
     <div class="sws-svf" :data-open="open">
       <button
+        ref="triggerRef"
         class="sws-svf-trigger"
         type="button"
         :aria-expanded="open"
@@ -74,17 +89,13 @@ const OPTIONS: VersionFilter[] = Object.keys(LABEL) as VersionFilter[]
         </svg>
       </button>
 
-      <ul v-show="open" class="sws-svf-menu" role="listbox" :aria-label="`Filter results by version`">
-        <li
-          v-for="opt in OPTIONS"
-          :key="opt"
-          role="option"
-          :aria-selected="filter === opt"
-        >
+      <ul v-show="open" class="sws-svf-menu" aria-label="Filter results by version">
+        <li v-for="opt in OPTIONS" :key="opt">
           <button
             type="button"
             class="sws-svf-item"
             :class="{ 'is-active': filter === opt }"
+            :aria-pressed="filter === opt"
             @click="setFilter(opt)"
           >
             <span class="sws-svf-dot" :data-v="opt" aria-hidden="true"></span>
@@ -106,7 +117,7 @@ const OPTIONS: VersionFilter[] = Object.keys(LABEL) as VersionFilter[]
  * - Always rendered, hidden by default.
  * - Shown only when the VitePress local search modal is open
  *   (detected via :has() on the body).
- * - Positioned at the top of the modal, above the input.
+ * - Positioned cleanly above .VPLocalSearchBox .search-bar across all viewports.
  */
 
 .sws-svf {
@@ -118,7 +129,7 @@ const OPTIONS: VersionFilter[] = Object.keys(LABEL) as VersionFilter[]
 body:has(.VPLocalSearchBox) .sws-svf {
   display: block;
   position: fixed;
-  top: 12px;
+  top: 14px;
   left: 50%;
   transform: translateX(-50%);
   z-index: 1100;
@@ -129,10 +140,11 @@ body:has(.VPLocalSearchBox) .sws-svf {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  padding: 5px 10px 5px 9px;
-  font: 600 0.78rem/1 var(--vp-font-family-base);
-  color: var(--vp-c-text-2);
-  background: var(--vp-c-bg-soft);
+  min-height: 34px;
+  padding: 6px 12px 6px 10px;
+  font: 500 0.8125rem/1 var(--vp-font-family-base);
+  color: var(--vp-c-text-1);
+  background: var(--vp-c-bg);
   border: 1px solid var(--vp-c-divider);
   border-radius: 999px;
   cursor: pointer;
@@ -143,6 +155,12 @@ body:has(.VPLocalSearchBox) .sws-svf {
 .sws-svf-trigger:hover {
   color: var(--vp-c-brand-1);
   border-color: var(--vp-c-brand-1);
+}
+
+.sws-svf-trigger:focus-visible,
+.sws-svf-item:focus-visible {
+  outline: 2px solid var(--vp-c-brand-1);
+  outline-offset: 2px;
 }
 
 .sws-svf-caret {
@@ -162,11 +180,11 @@ body:has(.VPLocalSearchBox) .sws-svf {
   margin: 0;
   padding: 4px;
   list-style: none;
-  min-width: 180px;
+  min-width: 184px;
   background: var(--vp-c-bg);
   border: 1px solid var(--vp-c-divider);
-  border-radius: 8px;
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.18);
+  border-radius: 12px;
+  box-shadow: var(--sws-shadow-pop);
 }
 
 .sws-svf-menu li {
@@ -179,8 +197,9 @@ body:has(.VPLocalSearchBox) .sws-svf {
   align-items: center;
   gap: 8px;
   width: 100%;
+  min-height: 36px;
   padding: 7px 10px;
-  font: 500 0.82rem/1.2 var(--vp-font-family-base);
+  font: 500 0.875rem/1.2 var(--vp-font-family-base);
   color: var(--vp-c-text-1);
   background: transparent;
   border: none;
@@ -212,19 +231,18 @@ body:has(.VPLocalSearchBox) .sws-svf {
 }
 
 .sws-svf-dot[data-v="v3"] {
-  background: #16a34a;
+  background: #15803d;
 }
 
 .sws-svf-dot[data-v="v2"] {
-  background: #d97706;
+  background: #b45309;
 }
 
 /*
- * Tag each search result with a version badge (v3 / v2) and dim the
+ * Tag each search result with a version badge (v3 / v2) and hide the
  * "other version" rows when a lock is active.
  */
 
-/* Version badge on each result */
 .VPLocalSearchBox .result {
   position: relative;
 }
@@ -235,22 +253,21 @@ body:has(.VPLocalSearchBox) .sws-svf {
   align-items: center;
   justify-content: center;
   margin-right: 8px;
-  padding: 1px 6px;
-  font: 700 0.62rem/1.4 var(--vp-font-family-base);
-  letter-spacing: 0.04em;
-  color: #fff;
+  padding: 1px 7px;
+  font: 600 0.75rem/1.45 var(--vp-font-family-base);
+  color: #ffffff;
   border-radius: 999px;
   vertical-align: middle;
 }
 
 .VPLocalSearchBox .result[href*="/v3/"] .titles::before {
   content: "v3";
-  background: #16a34a;
+  background: #166534;
 }
 
 .VPLocalSearchBox .result[href*="/v2/"] .titles::before {
   content: "v2";
-  background: #d97706;
+  background: #9a3412;
 }
 
 /* Hide results when a version lock is active */
@@ -263,28 +280,33 @@ html[data-sws-search-version="v2"] .VPLocalSearchBox .results li:has(.result[hre
 }
 
 /*
- * Add a small breathing room at the top of the modal so the filter doesn't
- * cover the close button on small screens
+ * Touch & tablet/mobile adjustments:
+ * - Ensure >= 44px touch targets on trigger and listbox options.
+ * - At >= 768px, .VPLocalSearchBox .shell has margin-top: 64px, so top: 10px + 44px = 54px clears .shell by 10px.
+ * - At <= 767px, .VPLocalSearchBox .shell is full-screen (margin: 0), so padding-top: 64px reserves dedicated top space above .search-bar.
  */
-.VPLocalSearchBox .backdrop {
-  padding-top: 12px;
-}
-
-/*
- * Mobile adjustments
- */
-@media (max-width: 640px) {
+@media (max-width: 768px), (pointer: coarse) {
   body:has(.VPLocalSearchBox) .sws-svf {
-    top: 8px;
+    top: 10px;
   }
 
   .sws-svf-trigger {
-    font-size: 0.72rem;
-    padding: 4px 9px 4px 8px;
+    min-height: 44px;
+    min-width: 44px;
+    padding: 8px 14px 8px 12px;
+    font-size: 0.875rem;
   }
 
-  .sws-svf-menu {
-    min-width: 160px;
+  .sws-svf-item {
+    min-height: 44px;
+    padding: 10px 12px;
+    font-size: 0.9375rem;
+  }
+}
+
+@media (max-width: 767px) {
+  body .VPLocalSearchBox .shell {
+    padding-top: 64px;
   }
 }
 </style>

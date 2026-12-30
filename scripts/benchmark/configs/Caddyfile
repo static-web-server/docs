@@ -1,0 +1,9 @@
+# Defaults (access log is off by default, GOMAXPROCS follows the CPU set).
+# gzip at level 4.
+:8080 {
+	root * /public
+	encode {
+		gzip 4
+	}
+	file_server
+}

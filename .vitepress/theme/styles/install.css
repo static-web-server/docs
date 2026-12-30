@@ -1,63 +1,120 @@
+/* Install: closing ink band */
 
-/* Install */
-.sws-install-line {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    max-width: 50rem;
-    margin: 0 auto 3rem;
-    padding: 8px 8px 8px 14px;
-    background: var(--sws-code-bg);
-    border: 1px solid var(--sws-code-border);
-    border-radius: var(--sws-radius);
+.sws-install {
+  color: var(--sws-text);
+  background-color: var(--sws-bg);
 }
 
-.sws-install-line .sws-code {
-    flex: 1;
-    min-width: 0;
-    overflow-x: auto;
-    white-space: nowrap;
-    scrollbar-width: thin;
+html.dark .sws-install {
+  border-block: 1px solid var(--sws-border-soft);
 }
 
-.sws-install-no-space {
-    margin-bottom: 0;
+.sws-install .sws-tabs {
+  max-width: 1040px;
+  margin-inline: auto;
+}
+
+/* Commands wrap, so nobody copies half of one */
+.sws-install .sws-tabs .sws-code {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+/* Beta note, and the way from v2 */
+.sws-install-notes {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 40px 64px;
+  max-width: 1040px;
+  margin: 56px auto 0;
+  color: var(--sws-text-muted);
+}
+
+.sws-install-notes h3 {
+  font-size: 1.125rem;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.sws-install-notes :is(p, ul) {
+  margin: 12px 0 0;
+  line-height: 1.65;
+  text-wrap: pretty;
+}
+
+.sws-install-notes ul {
+  padding: 0;
+  list-style: none;
+}
+
+.sws-install-notes li + li {
+  margin-block-start: 8px;
+}
+
+.sws-install .sws-actions {
+  margin-block-start: 64px;
 }
 
 .sws-copy-btn {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    flex: none;
-    padding: 8px 12px;
-    font: 600 0.82rem/1 var(--sws-font-sans);
-    color: var(--sws-text-muted);
-    background: var(--sws-code-bar);
-    border: 1px solid var(--sws-code-border);
-    border-radius: 7px;
-    cursor: pointer;
-    transition: color 0.15s, border-color 0.15s;
-    margin-left: auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  flex: none;
+  min-width: 96px;
+  min-height: 44px;
+  padding: 8px 14px;
+  font: 500 0.875rem/1 var(--sws-font-sans);
+  color: var(--sws-text-strong);
+  background: var(--sws-surface-2);
+  border: 1px solid transparent;
+  border-radius: var(--sws-radius);
+  cursor: pointer;
+  transition:
+    color var(--sws-fast),
+    background-color var(--sws-fast);
 }
 
 .sws-copy-btn:hover {
-    color: var(--sws-text-strong);
-    border-color: var(--sws-accent);
+  background: var(--sws-border);
+}
+
+.sws-page .sws-copy-btn:focus-visible {
+  border-radius: var(--sws-radius);
 }
 
 .sws-page .sws-i-check {
-    display: none;
+  display: none;
 }
 
 .sws-copy-btn.ok {
-    color: var(--sws-ok);
-    border-color: var(--sws-ok);
+  color: var(--sws-ok);
 }
 
 .sws-copy-btn.ok .sws-i-copy {
-    display: none;
+  display: none;
 }
 
-.sws-copy-btn.ok .sws-i-check {
-    display: block;
+.sws-page .sws-copy-btn.ok .sws-i-check {
+  display: block;
+  stroke-dasharray: 24;
+  animation: sws-check-draw 0.3s var(--sws-ease);
+}
+
+@keyframes sws-check-draw {
+  from {
+    stroke-dashoffset: 24;
+  }
+}
+
+@media (max-width: 767px) {
+  .sws-install-notes {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 479px) {
+  .sws-actions .sws-btn {
+    flex: 1 1 auto;
+  }
 }

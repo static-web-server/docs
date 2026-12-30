@@ -8,9 +8,9 @@ The value must be greater than `0`. SWS keeps one thread in the pool on top of t
 
 Files on slow storage, such as NFS or FUSE, are also read on these threads, so the value limits how many of those reads run at once.
 
-> [!INFO] WebAssembly
+> [!INFO] Default value
 >
-> We use `20` in [Wasm](https://webassembly.org/) by default and `512` in native environments (Tokio's default). See [Tokio ` max_blocking_threads` API](https://docs.rs/tokio/latest/tokio/runtime/struct.Builder.html#method.max_blocking_threads) for more details.
+> We use `512` by default, the same as Tokio. See [Tokio ` max_blocking_threads` API](https://docs.rs/tokio/latest/tokio/runtime/struct.Builder.html#method.max_blocking_threads) for more details.
 
 Below is an example.
 

@@ -10,12 +10,12 @@ static-web-server --root ./my-public-dir
 Or if you use [Docker](https://www.docker.com/) just try
 
 ```sh
-docker run --rm -it -p 8080:8080 joseluisq/static-web-server:3.0.0-beta.2 -g info
+docker run --rm -it -p 8080:8080 -e SERVER_ROOT=/public joseluisq/static-web-server:3.0.0-beta.7 -g info
 ```
 
 > [!INFO] Docker Tip
 >
-> You can specify a Docker volume like `-v $HOME/my-public-dir:/var/public` to overwrite the default root directory. See [Docker examples](features/docker.md).
+> You can specify a Docker volume like `-v $HOME/my-public-dir:/public` to serve your own files. See [Docker examples](features/docker.md).
 
 - Type `static-web-server --help` or see the [Command-line arguments](./configuration/cli) section.
 - See how to configure the server using a [configuration file](./configuration/file) section.

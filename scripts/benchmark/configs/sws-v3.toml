@@ -1,0 +1,6 @@
+# SWS v3 without the extra headers it sends by default, as no other server here
+# sends them. sws-v3-defaults.toml is the same without this change.
+[general]
+root = "/public"
+security-headers = false
+cache-control-headers = false
