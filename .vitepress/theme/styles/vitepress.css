@@ -1,35 +1,498 @@
-/* Customize Vitepress */
+/* Documentation pages (VitePress default theme refinements) */
 
-.VPNavBarMenuLink.active {
-    font-weight: bold;
-}
-
-.results .excerpt .vp-doc :not(pre) > code {
-    padding: 0 6px;
-}
-
-@media (min-width: 1460px) {
-    .container {
-        padding-inline: 1.375rem;
-    }
-}
+/* ---------------------------------------------------------------- Shell */
 
 @media (min-width: 960px) {
-    .VPNavBarSearch {
-        padding-left: 32px;
-        justify-content: end;
-        padding-right: 12px;
-    }
+  .Layout .VPSidebar {
+    top: var(--vp-nav-height);
+    padding-top: 28px;
+    border-right: 1px solid var(--sws-border-soft);
+    scrollbar-width: thin;
+    scrollbar-color: var(--sws-border) transparent;
+  }
 
-    .VPDoc[data-v-10119189] {
-        padding: 2rem 32px 0;
-    }
+  /* The sidebar starts below the bar, so there is nothing to mask */
+  .Layout .VPSidebar .curtain {
+    display: none;
+  }
+
+  .Layout .VPDoc {
+    padding: 40px 32px 0;
+  }
+
+  .Layout .VPDoc .aside-container {
+    padding-top: calc(var(--vp-nav-height) + 40px);
+  }
 }
 
-@media (max-width: 960px) {
+.Layout .VPDoc.has-aside .content-container {
+  max-width: 744px;
+}
 
-    .vp-doc div[class*='language-'],
-    .vp-block {
-        margin: auto;
-    }
+/* -------------------------------------------------------------- Sidebar */
+
+.Layout .VPSidebar .group + .group {
+  border-top: 0;
+  padding-top: 0;
+}
+
+.Layout .VPSidebar .VPSidebarItem.level-0 {
+  padding-bottom: 28px;
+}
+
+.Layout .VPSidebarItem.level-0 > .item > .text {
+  padding-block: 0 6px;
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.Layout .VPSidebarItem:is(.level-1, .level-2) > .item > .link {
+  margin-inline: -12px;
+  padding-inline: 12px;
+  border-radius: 6px;
+  transition: background-color var(--sws-fast);
+}
+
+.Layout .VPSidebarItem:is(.level-1, .level-2) > .item > .link .text {
+  font-size: 0.875rem;
+  font-weight: 400;
+  color: var(--sws-text-muted);
+  transition: color var(--sws-fast);
+}
+
+.Layout .VPSidebarItem.is-link:not(.is-active) > .item > .link:hover {
+  background-color: var(--sws-surface);
+}
+
+.Layout .VPSidebarItem.is-link:not(.is-active) > .item > .link:hover .text {
+  color: var(--sws-text-strong);
+}
+
+.Layout .VPSidebarItem.is-active > .item > .link {
+  background-color: var(--sws-accent-soft);
+}
+
+.Layout .VPSidebarItem.is-active > .item > .link .text {
+  font-weight: 500;
+  color: var(--sws-accent);
+}
+
+/* -------------------------------------------------------------- Outline */
+
+.Layout .VPDocAsideOutline .outline-title {
+  font-size: 0.875rem;
+}
+
+/* Long headings wrap instead of ending in an ellipsis */
+.Layout .VPDocAsideOutline .outline-link {
+  padding-block: 6px;
+  font-size: 0.875rem;
+  line-height: 20px;
+  white-space: normal;
+  text-overflow: clip;
+  transition: color var(--sws-fast);
+}
+
+.Layout .VPDocAsideOutline .outline-link.active {
+  color: var(--sws-accent);
+}
+
+.Layout .VPDocAsideOutline .outline-marker {
+  background-color: var(--sws-accent);
+}
+
+/* ----------------------------------------------------------- Typography */
+
+.vp-doc {
+  color: var(--sws-text);
+}
+
+.vp-doc :is(h1, h2, h3, h4) {
+  color: var(--sws-text-strong);
+  text-wrap: balance;
+}
+
+.vp-doc h1 {
+  margin-bottom: 24px;
+  font-size: clamp(2rem, 4.2vw, 2.5rem);
+  line-height: 1.12;
+  letter-spacing: -0.035em;
+}
+
+.vp-doc h2 {
+  margin: 56px 0 16px;
+  padding-top: 0;
+  border-top: 0;
+  font-size: 1.625rem;
+  line-height: 1.25;
+  letter-spacing: -0.025em;
+}
+
+.vp-doc h2 .header-anchor {
+  top: 0;
+}
+
+.vp-doc h3 {
+  margin: 40px 0 0;
+  font-size: 1.25rem;
+  line-height: 1.35;
+  letter-spacing: -0.015em;
+}
+
+.vp-doc h4 {
+  margin-top: 32px;
+  font-size: 1.0625rem;
+}
+
+.vp-doc p {
+  line-height: 1.7;
+  text-wrap: pretty;
+}
+
+.vp-doc li {
+  line-height: 1.7;
+}
+
+.vp-doc li::marker {
+  color: var(--sws-text-dim);
+}
+
+.vp-doc :not(a) > strong {
+  color: var(--sws-text-strong);
+}
+
+.vp-doc a:not(.header-anchor, .sws-btn) {
+  text-decoration-color: var(--sws-accent-border);
+  text-underline-offset: 3px;
+  overflow-wrap: anywhere;
+  transition:
+    color var(--sws-fast),
+    text-decoration-color var(--sws-fast);
+}
+
+.vp-doc a:not(.header-anchor, .sws-btn):hover {
+  text-decoration-color: currentColor;
+}
+
+.vp-doc a:focus-visible,
+.VPDocFooter a:focus-visible {
+  outline: 2px solid var(--sws-accent);
+  outline-offset: 2px;
+  border-radius: var(--sws-radius-sm);
+}
+
+/* Links stay on the text measure on touch screens; the "#" would sit off-canvas */
+@media (hover: none) {
+  .vp-doc .header-anchor {
+    display: none;
+  }
+}
+
+.vp-doc hr {
+  margin: 40px 0;
+}
+
+.vp-doc img {
+  border-radius: var(--sws-radius);
+}
+
+/* Inline code: flags such as `-x, --compression` keep their chip when they wrap */
+.vp-doc :not(pre) > code {
+  padding: 0.15em 0.4em;
+  border-radius: var(--sws-radius-sm);
+  overflow-wrap: anywhere;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+/* ---------------------------------------------------------- Code blocks */
+
+.vp-doc div[class*="language-"] {
+  margin: 20px 0;
+  border: 1px solid var(--sws-border-soft);
+  border-radius: var(--sws-radius-lg);
+}
+
+.vp-doc [class*="language-"] pre {
+  padding: 18px 0;
+  scrollbar-width: thin;
+  scrollbar-color: var(--sws-border) transparent;
+}
+
+.vp-doc [class*="language-"] code {
+  padding: 0 20px;
+  font-size: 0.875rem;
+}
+
+.vp-doc [class*="language-"] pre:focus-visible {
+  outline: 2px solid var(--sws-accent);
+  outline-offset: -2px;
+  border-radius: var(--sws-radius-lg);
+}
+
+.vp-doc [class*="language-"] > span.lang {
+  top: 6px;
+  right: 12px;
+}
+
+.vp-doc [class*="language-"] > button.copy {
+  top: 10px;
+  right: 10px;
+  width: 36px;
+  height: 36px;
+  border-radius: var(--sws-radius);
+  background-size: 18px;
+}
+
+.vp-doc [class*="language-"] > button.copy:focus-visible {
+  outline: 2px solid var(--sws-accent);
+  outline-offset: 1px;
+}
+
+.vp-doc [class*="language-"] > button.copy.copied::before,
+.vp-doc [class*="language-"] > button.copy:hover.copied::before {
+  height: 36px;
+}
+
+/* Without hover the copy button would never appear: show it, drop the label */
+@media (hover: none) {
+  .vp-doc [class*="language-"] > button.copy {
+    top: 8px;
+    right: 8px;
+    width: 44px;
+    height: 44px;
+    opacity: 1;
+  }
+
+  .vp-doc [class*="language-"] > button.copy.copied::before,
+  .vp-doc [class*="language-"] > button.copy:hover.copied::before {
+    height: 44px;
+  }
+
+  .vp-doc [class*="language-"] > span.lang {
+    display: none;
+  }
+
+  /* Code scrolls beside the button, never underneath it */
+  .vp-doc [class*="language-"] pre {
+    margin-right: 56px;
+  }
+
+  .vp-doc [class*="language-"] code {
+    padding-right: 8px;
+  }
+}
+
+/* --------------------------------------------------------------- Tables */
+
+.vp-doc table {
+  width: fit-content;
+  max-width: 100%;
+  margin: 24px 0;
+  border: 1px solid var(--sws-border-soft);
+  border-radius: var(--sws-radius-lg);
+  scrollbar-width: thin;
+  scrollbar-color: var(--sws-border) transparent;
+}
+
+.vp-doc tr,
+.vp-doc tr:nth-child(2n) {
+  background-color: transparent;
+}
+
+.vp-doc thead tr {
+  border-top: 0;
+}
+
+.vp-doc :is(th, td) {
+  padding: 12px 20px;
+  border: 0;
+  font-size: 0.9375rem;
+  line-height: 1.55;
+  vertical-align: top;
+}
+
+.vp-doc th {
+  font-size: 0.875rem;
+  color: var(--sws-text-strong);
+}
+
+/* ------------------------------------------------------------- Callouts */
+
+.vp-doc .custom-block {
+  margin: 24px 0;
+  padding: 16px 20px;
+  border-radius: var(--sws-radius-lg);
+  color: var(--sws-text);
+}
+
+.vp-doc .custom-block p {
+  margin: 8px 0 0;
+  line-height: 1.6;
+}
+
+.vp-doc .custom-block > :last-child {
+  margin-bottom: 0;
+}
+
+.vp-doc .custom-block .custom-block-title {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin: 0;
+  color: var(--sws-text-strong);
+}
+
+.custom-block .custom-block-title::before {
+  content: "";
+  flex: none;
+  width: 18px;
+  height: 18px;
+  margin-top: calc((1.6em - 18px) / 2);
+  background: var(--sws-text-dim);
+  -webkit-mask: var(--sws-callout) center / contain no-repeat;
+  mask: var(--sws-callout) center / contain no-repeat;
+}
+
+.custom-block:is(.info, .note) {
+  --sws-callout: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.75' stroke-linecap='round'%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3Cpath d='M12 11v5M12 7.8v.1'/%3E%3C/svg%3E");
+}
+
+.custom-block.tip {
+  --sws-callout: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 17.5c0-2-3-3.6-3-7.5a6 6 0 0 1 12 0c0 3.9-3 5.5-3 7.5zM10 21h4'/%3E%3C/svg%3E");
+}
+
+.custom-block:is(.warning, .danger, .caution, .important) {
+  --sws-callout: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 3.5 2.5 20h19zM12 10v4.5M12 17.2v.1'/%3E%3C/svg%3E");
+}
+
+.custom-block.note .custom-block-title::before {
+  background: var(--sws-accent);
+}
+
+.custom-block.tip .custom-block-title::before {
+  background: var(--sws-ok);
+}
+
+.custom-block:is(.warning, .danger, .caution) .custom-block-title::before {
+  background: var(--sws-warn);
+}
+
+/* Links keep one colour everywhere; the callout tint carries the meaning */
+.vp-doc .custom-block a:not(.header-anchor),
+.vp-doc .custom-block a:not(.header-anchor) > code {
+  color: var(--sws-accent);
+}
+
+.vp-doc .custom-block :not(a, pre) > code {
+  color: var(--sws-text-strong);
+}
+
+/* --------------------------------------------------------------- Footer */
+
+.Layout .VPDocFooter .prev-next {
+  padding-top: 32px;
+  grid-gap: 16px;
+}
+
+.Layout .VPDocFooter .pager-link {
+  padding: 14px 20px 16px;
+  border-radius: var(--sws-radius-lg);
+  transition:
+    border-color var(--sws-fast),
+    background-color var(--sws-fast);
+}
+
+.Layout .VPDocFooter .pager-link:hover {
+  border-color: var(--sws-border);
+  background-color: var(--sws-surface);
+}
+
+.Layout .VPDocFooter .pager-link .desc {
+  font-size: 0.8125rem;
+  font-weight: 400;
+}
+
+.Layout .VPDocFooter .pager-link .title {
+  margin-top: 2px;
+  font-size: 1rem;
+  line-height: 24px;
+}
+
+/* ---------------------------------------------------- Overview page head */
+
+/* The overview opens with a centred logo, badges and a rule in the Markdown;
+   here they become a compact masthead aligned with the text. */
+.vp-doc p[align="center"]:first-child {
+  margin: 0 0 20px;
+  text-align: left;
+}
+
+.vp-doc p[align="center"]:first-child img {
+  width: 64px;
+  height: 64px;
+  margin: 0;
+  border-radius: 0;
+}
+
+.vp-doc p[align="center"]:first-child + br {
+  display: none;
+}
+
+.vp-doc .badges + hr {
+  margin: 28px 0 36px;
+}
+
+html.dark .vp-doc img[src$="/assets/sws.svg"] {
+  filter: brightness(0) invert(1);
+}
+
+/* ------------------------------------------- Download page: OS shortcuts */
+
+/* The generated page ships its own scoped rules for these links,
+   hence the longer selectors. */
+.Layout .vp-doc .featured-downloads {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  margin-block: 28px;
+}
+
+.Layout .vp-doc .featured-downloads a.sws-btn.sws-btn-ghost {
+  justify-content: flex-start;
+  gap: 12px;
+  min-height: 56px;
+  padding: 12px 16px;
+  color: var(--sws-text-strong);
+  background-color: var(--sws-bg);
+  border-color: var(--sws-border);
+}
+
+.Layout .vp-doc .featured-downloads a.sws-btn.sws-btn-ghost:hover {
+  color: var(--sws-accent);
+  background-color: var(--sws-accent-soft);
+  border-color: var(--sws-accent-border);
+}
+
+.Layout .vp-doc .featured-downloads a.sws-btn img {
+  width: 20px;
+  height: 20px;
+  border-radius: 0;
+  filter: none;
+}
+
+html.dark .Layout .vp-doc .featured-downloads a.sws-btn img {
+  filter: brightness(0) invert(1);
+}
+
+@media (max-width: 767px) {
+  .Layout .vp-doc .featured-downloads {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* --------------------------------------------------------------- Search */
+
+.results .excerpt .vp-doc :not(pre) > code {
+  padding: 0 6px;
 }

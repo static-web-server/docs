@@ -1,17 +1,244 @@
 /* Hero */
+
 .sws-hero {
-    padding-block: clamp(2rem, 7vw, 4rem);
+  position: relative;
+  padding-block: clamp(3rem, 7vw, 6.5rem) clamp(4rem, 9vw, 8rem);
 }
 
 .sws-hero-grid {
-    display: grid;
-    grid-template-columns: 1.05fr 1fr;
-    gap: clamp(28px, 5vw, 56px);
-    align-items: center;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr);
+  column-gap: clamp(40px, 5vw, 72px);
+  row-gap: 3rem;
+  align-items: center;
 }
 
 .sws-hero h1 {
-    font-size: clamp(2rem, 4.6vw, 2.875rem);
-    font-weight: 700;
-    letter-spacing: -0.025em;
+  font-size: clamp(2.375rem, 5vw, 3.75rem);
+  font-weight: 600;
+  line-height: 1.04;
+  letter-spacing: -0.04em;
+  text-wrap: balance;
+}
+
+.sws-lead {
+  margin: 24px 0 0;
+  max-width: 32rem;
+  color: var(--sws-text-muted);
+  font-size: clamp(1.0625rem, 1.4vw, 1.1875rem);
+  line-height: 1.6;
+  text-wrap: pretty;
+}
+
+.sws-hero .sws-actions {
+  margin-block-start: 32px;
+}
+
+.sws-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 24px;
+  margin: 28px 0 0;
+  padding: 0;
+  list-style: none;
+  color: var(--sws-text-muted);
+  font-size: 0.9375rem;
+}
+
+.sws-meta li {
+  position: relative;
+  padding-left: 24px;
+}
+
+/* Terminal with the logo's gear drawn behind it */
+.sws-hero-art {
+  position: relative;
+  min-width: 0;
+}
+
+.sws-hero-art .sws-window {
+  position: relative;
+}
+
+.sws-gear {
+  position: absolute;
+  top: 50%;
+  left: 62%;
+  width: clamp(560px, 62vw, 880px);
+  aspect-ratio: 1;
+  translate: -50% -50%;
+  pointer-events: none;
+  /* Fades out before the rule that opens the next section */
+  -webkit-mask-image: linear-gradient(#000 55%, transparent 82%);
+  mask-image: linear-gradient(#000 55%, transparent 82%);
+}
+
+.sws-gear-scroll {
+  position: absolute;
+  inset: 0;
+}
+
+.sws-page .sws-gear svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  max-width: none;
+  height: 100%;
+  fill: none;
+  stroke: var(--sws-border);
+  stroke-width: 1;
+  stroke-linejoin: round;
+}
+
+.sws-gear svg * {
+  vector-effect: non-scaling-stroke;
+}
+
+/* 180 marks. The circle's pathLength is 720, so 4 units per mark */
+.sws-page .sws-gear .sws-gear-ticks {
+  stroke-width: 7;
+  stroke-dasharray: 0.5 3.5;
+}
+
+.sws-gear .sws-gear-ticks * {
+  vector-effect: none;
+}
+
+/* Pause control: motion longer than five seconds must be stoppable (WCAG 2.2.2) */
+.sws-gear-toggle {
+  position: absolute;
+  top: calc(100% + 12px);
+  right: -12px;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  color: var(--sws-text-dim);
+  background: none;
+  border: 0;
+  border-radius: var(--sws-radius);
+  cursor: pointer;
+  transition: color var(--sws-fast);
+}
+
+.sws-gear-toggle:hover {
+  color: var(--sws-text-strong);
+}
+
+.sws-gear-toggle svg {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.75;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .sws-gear {
+    animation: sws-gear-fade 1.6s ease-out both;
+  }
+
+  /* `transform` eases the wheel in while `rotate` keeps it turning */
+  .sws-gear-wheel {
+    animation:
+      sws-gear-settle 3.2s var(--sws-ease) both,
+      sws-gear-spin 80s linear infinite;
+  }
+
+  .sws-gear-ticks {
+    animation: sws-gear-spin 200s linear infinite reverse;
+  }
+
+  .sws-gear.is-paused svg {
+    animation-play-state: paused;
+  }
+
+  .sws-gear-toggle {
+    display: inline-flex;
+  }
+
+  .sws-hero .sws-log {
+    animation: sws-log-in 0.4s var(--sws-ease) both;
+    animation-delay: calc(0.5s + var(--i) * 0.28s);
+  }
+
+  /* Scrolling winds the whole gear a little further */
+  @supports (animation-timeline: scroll()) {
+    .sws-gear-scroll {
+      animation: sws-gear-turn linear both;
+      animation-timeline: scroll(root);
+      animation-range: 0 120vh;
+    }
+  }
+}
+
+@keyframes sws-gear-fade {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes sws-gear-settle {
+  from {
+    transform: rotate(-50deg);
+  }
+}
+
+@keyframes sws-gear-spin {
+  to {
+    rotate: 360deg;
+  }
+}
+
+@keyframes sws-gear-turn {
+  to {
+    rotate: 60deg;
+  }
+}
+
+@keyframes sws-log-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+
+@media (max-width: 959px) {
+  .sws-hero-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  /* Single column: the gear moves up beside the headline */
+  .sws-hero {
+    overflow: clip;
+  }
+
+  .sws-hero-art {
+    position: static;
+  }
+
+  .sws-gear {
+    top: 200px;
+    left: calc(100% - 40px);
+    width: 460px;
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+}
+
+@media (max-width: 959px) {
+  .sws-gear-toggle {
+    top: auto;
+    right: 20px;
+    bottom: 12px;
+  }
+}
+
+@media (max-width: 719px) {
+  .sws-gear,
+  .sws-gear-toggle {
+    display: none;
+  }
 }

@@ -10,11 +10,18 @@ export default defineConfig({
   description: "Static Web Server (SWS) — Static content delivery with speed and reliability",
 
   head: [
+    ['link', { rel: 'icon', type: 'image/svg+xml', href: '/assets/sws.svg', media: '(prefers-color-scheme: light)' }],
+    ['link', { rel: 'icon', type: 'image/svg+xml', href: '/assets/sws_white.svg', media: '(prefers-color-scheme: dark)' }],
     ['link', { rel: 'icon', type: 'image/svg+xml', href: '/assets/sws.svg' }],
     ['link', { rel: 'preconnect', href: 'https://fonts.googleapis.com' }],
     ['link', { rel: 'preconnect', href: 'https://fonts.gstatic.com', crossorigin: '' }],
-    ['link', { rel: 'stylesheet', href: 'https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Fira+Code:wght@300..700&display=swap' }],
+    ['link', { rel: 'stylesheet', href: 'https://fonts.googleapis.com/css2?family=Geist:wght@400..700&family=Geist+Mono:wght@400..600&display=swap' }],
   ],
+
+  markdown: {
+    // The default GitHub themes fall below WCAG AA contrast on tinted code blocks
+    theme: { light: 'github-light-high-contrast', dark: 'github-dark-default' },
+  },
 
   themeConfig: {
     logo: { light: '/assets/sws.svg', dark: '/assets/sws_white.svg' },

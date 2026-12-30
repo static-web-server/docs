@@ -1,46 +1,94 @@
-/* Footer */
+/* Home page footer */
+
 .sws-footer {
-    padding-block: 3rem;
-    background: var(--sws-surface);
-    border-top: 1px solid var(--sws-border-soft);
+  padding-block: 48px;
+  background: var(--sws-bg);
 }
 
 .sws-footer-row {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 2.75rem;
-    text-align: center;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 24px 48px;
+}
+
+.sws-brand {
+  display: inline-flex;
+  align-items: center;
+  justify-self: start;
+  gap: 10px;
+  min-height: 44px;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  color: var(--sws-text-strong);
+}
+
+.sws-logo {
+  width: 24px;
+  height: 24px;
+}
+
+/* Logo variant follows VitePress' html.dark class, so it is right before hydration */
+html:not(.dark) .sws-logo-dark,
+html.dark .sws-logo-light {
+  display: none;
 }
 
 .sws-footer-nav {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 12px 22px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 28px;
 }
 
 .sws-footer-nav a {
-    color: var(--sws-text-muted);
-    font-size: 0.92rem;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--sws-text-muted);
+  font-size: 0.9375rem;
+  transition: color var(--sws-fast);
 }
 
 .sws-footer-nav a:hover {
-    color: var(--sws-accent);
+  color: var(--sws-text-strong);
 }
 
 .sws-footer-meta {
-    margin: 0;
-    color: var(--sws-text-dim);
-    font-size: 0.85rem;
+  grid-column: 1 / -1;
+  margin: 0;
+  padding-block-start: 24px;
+  border-top: 1px solid var(--sws-border-soft);
+  color: var(--sws-text-dim);
+  font-size: 0.875rem;
+  line-height: 1.7;
 }
 
 .sws-footer-meta a {
-    color: var(--sws-text-muted);
-    text-decoration: underline;
-    text-underline-offset: 2px;
+  color: var(--sws-text);
+  text-decoration: underline;
+  text-decoration-color: var(--sws-border);
+  text-underline-offset: 3px;
+  transition: text-decoration-color var(--sws-fast);
 }
 
 .sws-footer-meta a:hover {
-    color: var(--sws-accent);
+  text-decoration-color: currentColor;
+}
+
+@media (max-width: 959px) {
+  .sws-footer-row {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+  }
+
+  .sws-footer-meta {
+    margin-block-start: 12px;
+  }
+}
+
+@media (max-width: 479px) {
+  .sws-footer-nav {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 }

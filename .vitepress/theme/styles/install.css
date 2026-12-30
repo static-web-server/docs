@@ -1,63 +1,122 @@
+/* Install: closing ink band */
 
-/* Install */
+.sws-install {
+  color: var(--sws-text);
+  background: var(--sws-bg);
+}
+
+html.dark .sws-install {
+  border-block: 1px solid var(--sws-border-soft);
+}
+
 .sws-install-line {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    max-width: 50rem;
-    margin: 0 auto 3rem;
-    padding: 8px 8px 8px 14px;
-    background: var(--sws-code-bg);
-    border: 1px solid var(--sws-code-border);
-    border-radius: var(--sws-radius);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  max-width: 864px;
+  margin-inline: auto;
+  padding: 7px;
+  background: var(--sws-surface);
+  border: 1px solid var(--sws-border);
+  border-radius: var(--sws-radius-lg);
+  transition: border-color var(--sws-fast);
+}
+
+.sws-install-line:focus-within,
+.sws-install-line:hover {
+  border-color: var(--sws-text-dim);
 }
 
 .sws-install-line .sws-code {
-    flex: 1;
-    min-width: 0;
-    overflow-x: auto;
-    white-space: nowrap;
-    scrollbar-width: thin;
+  flex: 1;
+  min-width: 0;
+  padding: 10px 12px;
+  white-space: nowrap;
 }
 
-.sws-install-no-space {
-    margin-bottom: 0;
+.sws-install-note {
+  margin: 16px 0 40px;
+  color: var(--sws-text-muted);
+  line-height: 1.75;
+}
+
+.sws-install-prompt {
+  margin: 0 0 14px;
+  font-weight: 500;
+  color: var(--sws-text-strong);
+}
+
+.sws-install .sws-actions {
+  margin-block-start: 48px;
 }
 
 .sws-copy-btn {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    flex: none;
-    padding: 8px 12px;
-    font: 600 0.82rem/1 var(--sws-font-sans);
-    color: var(--sws-text-muted);
-    background: var(--sws-code-bar);
-    border: 1px solid var(--sws-code-border);
-    border-radius: 7px;
-    cursor: pointer;
-    transition: color 0.15s, border-color 0.15s;
-    margin-left: auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  flex: none;
+  min-width: 96px;
+  min-height: 44px;
+  padding: 8px 14px;
+  font: 500 0.875rem/1 var(--sws-font-sans);
+  color: var(--sws-text-strong);
+  background: var(--sws-surface-2);
+  border: 1px solid transparent;
+  border-radius: var(--sws-radius);
+  cursor: pointer;
+  transition:
+    color var(--sws-fast),
+    background-color var(--sws-fast);
 }
 
 .sws-copy-btn:hover {
-    color: var(--sws-text-strong);
-    border-color: var(--sws-accent);
+  background: var(--sws-border);
+}
+
+.sws-page .sws-copy-btn:focus-visible {
+  border-radius: var(--sws-radius);
 }
 
 .sws-page .sws-i-check {
-    display: none;
+  display: none;
 }
 
 .sws-copy-btn.ok {
-    color: var(--sws-ok);
-    border-color: var(--sws-ok);
+  color: var(--sws-ok);
 }
 
 .sws-copy-btn.ok .sws-i-copy {
-    display: none;
+  display: none;
 }
 
-.sws-copy-btn.ok .sws-i-check {
-    display: block;
+.sws-page .sws-copy-btn.ok .sws-i-check {
+  display: block;
+  stroke-dasharray: 24;
+  animation: sws-check-draw 0.3s var(--sws-ease);
+}
+
+@keyframes sws-check-draw {
+  from {
+    stroke-dashoffset: 24;
+  }
+}
+
+@media (max-width: 767px) {
+  .sws-install-line {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .sws-install-line .sws-code {
+    text-align: left;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
+}
+
+@media (max-width: 479px) {
+  .sws-actions .sws-btn {
+    flex: 1 1 auto;
+  }
 }

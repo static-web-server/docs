@@ -1,7 +1,78 @@
 <script setup lang="ts">
-import { useData } from 'vitepress'
+import { onMounted, onUnmounted, ref } from 'vue'
 
-const { isDark } = useData()
+// Startup log shown in the hero terminal, one JSON object per line
+const LOG = [
+  { timestamp: '2026-06-12T11:38:03.543447Z', level: 'INFO', message: 'starting Static Web Server', name: 'static-web-server', version: '2.43.0', target: 'static_web_server::server' },
+  { timestamp: '2026-06-12T11:38:03.544833Z', level: 'INFO', message: 'log level', log_level: 'info', target: 'static_web_server::server' },
+  { timestamp: '2026-06-12T11:38:03.545077Z', level: 'INFO', message: 'server bound to tcp socket', addr: '[::]:8787', target: 'static_web_server::server::listener' },
+]
+
+const PLATFORMS = [
+  { name: 'Linux', icon: 'linux' },
+  { name: 'macOS', icon: 'macos' },
+  { name: 'Windows', icon: 'windows' },
+  { name: 'FreeBSD', icon: 'freebsd' },
+  { name: 'NetBSD', icon: 'netbsd' },
+  { name: 'Android', icon: 'android' },
+  { name: 'Docker', icon: 'docker' },
+  { name: 'WebAssembly', icon: 'webassembly' },
+]
+
+// Outline of the logo's gear: every tooth is a trapezoid between two radii
+const GEAR = (() => {
+  const teeth = 36
+  const step = (Math.PI * 2) / teeth
+  const point = (radius: number, angle: number) =>
+    `${(Math.cos(angle) * radius).toFixed(2)} ${(Math.sin(angle) * radius).toFixed(2)}`
+  const points: string[] = []
+  for (let i = 0; i < teeth; i++) {
+    const a = i * step
+    points.push(point(186, a), point(198, a + step * 0.14), point(198, a + step * 0.42), point(186, a + step * 0.56))
+  }
+  return `M${points.join('L')}Z`
+})()
+
+const gear = ref<HTMLElement | null>(null)
+const gearPaused = ref(false)
+const gearVisible = ref(true)
+let gearObserver: IntersectionObserver | undefined
+
+// The gear turns continuously, so stop it while it is off screen
+onMounted(() => {
+  if (!gear.value) return
+  gearObserver = new IntersectionObserver((entries) => {
+    gearVisible.value = entries[entries.length - 1].isIntersecting
+  })
+  gearObserver.observe(gear.value)
+})
+
+onUnmounted(() => gearObserver?.disconnect())
+
+const root = ref<HTMLElement | null>(null)
+let observer: IntersectionObserver | undefined
+
+// Fade sections in as they arrive. Only what is still below the fold is hidden.
+onMounted(() => {
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return
+  observer = new IntersectionObserver((entries) => {
+    for (const { target, isIntersecting } of entries) {
+      if (!isIntersecting) continue
+      target.setAttribute('data-reveal', 'in')
+      observer?.unobserve(target)
+    }
+  }, { rootMargin: '0px 0px -6% 0px' })
+  for (const el of root.value?.querySelectorAll('[data-reveal]') ?? []) {
+    if (el.getBoundingClientRect().top < window.innerHeight) continue
+    el.setAttribute('data-reveal', 'wait')
+    observer.observe(el)
+  }
+})
+
+onUnmounted(() => observer?.disconnect())
+
+const copyStatus = ref('')
+const copyTimers = new WeakMap<HTMLButtonElement, number>()
 
 function handleCopy(event: MouseEvent) {
   const btn = event.currentTarget as HTMLButtonElement
@@ -11,13 +82,23 @@ function handleCopy(event: MouseEvent) {
   const text = raw.replace(/^[ \t]+/gm, '').replace(/^\n+|\n+$/g, '')
 
   const showSuccess = () => {
+    const prevTimer = copyTimers.get(btn)
+    if (prevTimer !== undefined) {
+      window.clearTimeout(prevTimer)
+    }
     btn.classList.add('ok')
     const span = btn.querySelector('span')
     if (span) span.textContent = 'Copied'
-    setTimeout(() => {
+    copyStatus.value = ''
+    requestAnimationFrame(() => {
+      copyStatus.value = 'Copied command to clipboard'
+    })
+    const timer = window.setTimeout(() => {
       btn.classList.remove('ok')
       if (span) span.textContent = 'Copy'
-    }, 1400)
+      copyTimers.delete(btn)
+    }, 1600)
+    copyTimers.set(btn, timer)
   }
 
   if (navigator.clipboard?.writeText) {
@@ -46,13 +127,13 @@ function fallbackCopy(text: string, onSuccess: () => void) {
 </script>
 
 <template>
-  <div class="sws-page" :data-theme="isDark ? 'dark' : 'light'">
+  <div ref="root" class="sws-page">
     <main>
       <!-- HERO -->
       <section id="top" class="sws-hero">
         <div class="sws-container sws-hero-grid">
           <div class="sws-hero-text">
-            <h1>Static content delivery with speed &amp; <span class="sws-accent">reliability</span></h1>
+            <h1>Static content delivery with speed &amp; reliability</h1>
 
             <p class="sws-lead">
               Deliver static websites confidently with a modern and Open Source web server designed for
@@ -79,71 +160,86 @@ function fallbackCopy(text: string, onSuccess: () => void) {
           </div>
 
           <div class="sws-hero-art">
-            <figure class="sws-window">
-              <figcaption class="sws-window-bar">
-                <span class="sws-window-name">~/site — static-web-server</span>
-                <span class="sws-window-controls" aria-hidden="true">
-                  <span class="sws-win-btn">—</span>
-                  <span class="sws-win-btn">▢</span>
-                  <span class="sws-win-btn sws-win-close">✕</span>
-                </span>
-              </figcaption>
+            <div ref="gear" class="sws-gear" :class="{ 'is-paused': gearPaused || !gearVisible }" aria-hidden="true">
+              <div class="sws-gear-scroll">
+                <svg class="sws-gear-wheel" viewBox="-200 -200 400 400">
+                  <path :d="GEAR" />
+                  <circle r="152" />
+                </svg>
+                <svg class="sws-gear-ticks" viewBox="-200 -200 400 400">
+                  <circle r="144" pathLength="720" />
+                </svg>
+              </div>
+            </div>
+            <figure class="sws-window sws-ink">
+              <figcaption class="sws-window-bar">~/site — static-web-server</figcaption>
               <pre
-                class="sws-code"><span class="sws-t-prompt">$</span> <span class="sws-t-cmd">static-web-server</span> <span class="sws-t-flag">--port=</span><span class="sws-t-num">8080</span> <span class="sws-t-flag">--root=</span><span class="sws-t-str">./public</span> <span class="sws-t-flag">--log=</span><span class="sws-t-str">info</span>
-<span class="sws-t-dim">{"timestamp":"2026-06-12T11:38:03.543447Z","level":"INFO","message":"starting Static Web Server","name":"static-web-server","version":"2.43.0","target":"static_web_server::server"}</span>
-<span class="sws-t-dim">{"timestamp":"2026-06-12T11:38:03.544833Z","level":"INFO","message":"log level","log_level":"info","target":"static_web_server::server"}</span>
-<span class="sws-t-dim">{"timestamp":"2026-06-12T11:38:03.545077Z","level":"INFO","message":"server bound to tcp socket","addr":"[::]:8787","target":"static_web_server::server::listener"}</span></pre>
+                class="sws-code sws-terminal"
+                tabindex="0"
+                role="region"
+                aria-label="Terminal startup log"><span class="sws-t-prompt">$</span> <span class="sws-t-cmd">static-web-server</span> <span class="sws-t-flag">--port=</span><span class="sws-t-num">8080</span> <span class="sws-t-flag">--root=</span><span class="sws-t-str">./public</span> <span class="sws-t-flag">--log=</span><span class="sws-t-str">info</span>
+<span v-for="(entry, i) in LOG" :key="i" class="sws-log" :style="{ '--i': i }">{<template v-for="(value, key, n) in entry" :key="key">{{ n ? ',' : '' }}"{{ key }}":<span :class="{ 'sws-t-ok': key === 'level', 'sws-t-strong': key === 'message' }">"{{ value }}"</span></template>}
+</span></pre>
             </figure>
+            <button
+              class="sws-gear-toggle"
+              type="button"
+              :aria-label="gearPaused ? 'Play background animation' : 'Pause background animation'"
+              @click="gearPaused = !gearPaused"
+            >
+              <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true">
+                <path v-if="gearPaused" d="M8 5.5v13l10.5-6.5z" />
+                <path v-else d="M9 6v12M15 6v12" />
+              </svg>
+            </button>
           </div>
         </div>
       </section>
 
       <!-- WHY -->
-      <section id="why" class="sws-section sws-alt">
+      <section id="why" class="sws-section sws-ruled">
         <div class="sws-container">
-          <header class="sws-head">
+          <header class="sws-head" data-reveal>
             <p class="sws-kicker">Why Static Web Server</p>
             <h2>Designed to deliver static content easily</h2>
             <p class="sws-sub">A handful of reasons teams pick SWS to ship sites and web assets in production.</p>
           </header>
 
-          <div class="sws-grid sws-grid-4">
-            <article class="sws-card">
+          <div class="sws-why">
+            <article class="sws-card" data-reveal>
               <span class="sws-card-icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24" width="20" height="20">
-                  <path d="M13 2 4 14h6l-1 8 9-12h-6l1-8z" fill="currentColor" />
+                <svg viewBox="0 0 24 24">
+                  <path d="M13 2.5 4.5 13.5H11l-1 8 8.5-11H12z" />
                 </svg>
               </span>
               <h3>High performance</h3>
               <p>Built with Rust for efficient Async I/O and excellent performance.</p>
             </article>
 
-            <article class="sws-card">
+            <article class="sws-card" data-reveal style="--sws-delay: 0.08s">
               <span class="sws-card-icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24" width="20" height="20">
-                  <path d="M12 2 4 5v7c0 5 3.4 9.3 8 10 4.6-.7 8-5 8-10V5l-8-3z" fill="currentColor" />
+                <svg viewBox="0 0 24 24">
+                  <path d="M12 2.5 4.5 5.5V11c0 5 3.1 8.9 7.5 10.5 4.4-1.6 7.5-5.5 7.5-10.5V5.5zM8.8 11.8l2.3 2.3 4.2-4.4" />
                 </svg>
               </span>
               <h3>Safe by default</h3>
               <p>Memory-safe, opinionated server defaults, TLS, security headers, Basic Auth and more.</p>
             </article>
 
-            <article class="sws-card">
+            <article class="sws-card" data-reveal style="--sws-delay: 0.16s">
               <span class="sws-card-icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24" width="20" height="20">
-                  <path
-                    d="M12 2 3 6.5v11L12 22l9-4.5v-11L12 2Zm0 2.2 6.8 3.3L12 10.8 5.2 7.5 12 4.2Zm-7 5.1 6 2.9v8.2l-6-3v-8.1Zm14 0v8.1l-6 3v-8.2l6-2.9Z"
-                    fill="currentColor" />
+                <svg viewBox="0 0 24 24">
+                  <path d="M12 2.5 3.5 7v10l8.5 4.5 8.5-4.5V7zM3.5 7l8.5 4.5L20.5 7M12 11.5v10" />
                 </svg>
               </span>
               <h3>Lightweight &amp; portable</h3>
               <p>Single ~4MB static binary, no runtime dependencies. Drops into any distro or Docker container.</p>
             </article>
 
-            <article class="sws-card">
+            <article class="sws-card" data-reveal style="--sws-delay: 0.24s">
               <span class="sws-card-icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24" width="20" height="20">
-                  <path d="M3 5h18v3H3zM3 10h12v3H3zM3 15h18v3H3z" fill="currentColor" />
+                <svg viewBox="0 0 24 24">
+                  <path d="M4 7h9M18 7h2M4 17h2M11 17h9" /><circle cx="15.5" cy="7" r="2.5" /><circle cx="8.5" cy="17" r="2.5" />
                 </svg>
               </span>
               <h3>Easy to set up</h3>
@@ -154,15 +250,15 @@ function fallbackCopy(text: string, onSuccess: () => void) {
       </section>
 
       <!-- FEATURES -->
-      <section id="features" class="sws-section">
+      <section id="features" class="sws-section sws-alt">
         <div class="sws-container">
-          <header class="sws-head">
+          <header class="sws-head" data-reveal>
             <p class="sws-kicker">Features</p>
             <h2>Batteries included, zero clutter</h2>
             <p class="sws-sub">A curated set of features for modern static hosting to opt in when you need them.</p>
           </header>
 
-          <div class="sws-grid sws-grid-4">
+          <div class="sws-ruled-grid sws-features" data-reveal>
             <div class="sws-feature">
               <h3>HTTP/2 &amp; TLS</h3>
               <p>Modern protocols with HTTPS redirects out of the box.</p>
@@ -179,7 +275,6 @@ function fallbackCopy(text: string, onSuccess: () => void) {
               <h3>Cache-Control &amp; ETag</h3>
               <p>Tune browser caching for assets and HTML.</p>
             </div>
-
             <div class="sws-feature">
               <h3>CORS &amp; preflight</h3>
               <p>Configure origins, methods &amp; headers with full preflight.</p>
@@ -196,7 +291,6 @@ function fallbackCopy(text: string, onSuccess: () => void) {
               <h3>SPA fallback</h3>
               <p>Serve <code>index.html</code> on 404 for React, Vue, Svelte.</p>
             </div>
-
             <div class="sws-feature">
               <h3>Rewrites &amp; Redirects</h3>
               <p>Glob patterns with replacements for clean URLs.</p>
@@ -213,7 +307,6 @@ function fallbackCopy(text: string, onSuccess: () => void) {
               <h3>Directory listing</h3>
               <p>Optional listing with sorting and JSON output.</p>
             </div>
-
             <div class="sws-feature">
               <h3>Custom HTTP Headers</h3>
               <p>Set custom headers for client responses on demand.</p>
@@ -230,37 +323,33 @@ function fallbackCopy(text: string, onSuccess: () => void) {
               <h3>Maintenance Mode</h3>
               <p>Display a custom page for users while performing updates.</p>
             </div>
-
             <div class="sws-feature">
               <h3>Windows Service</h3>
               <p>Run natively as a managed Windows Service.</p>
             </div>
-            <div class="sws-feature sws-feature-new"><span class="sws-tag">New</span>
-              <h3>In-memory caching</h3>
+            <div class="sws-feature">
+              <h3>In-memory caching <span class="sws-tag">New</span></h3>
               <p>Cache frequently accessed files in memory for faster response times.</p>
             </div>
-            <div class="sws-feature sws-feature-new"><span class="sws-tag">New</span>
-              <h3>FIPS-validated crypto</h3>
+            <div class="sws-feature">
+              <h3>FIPS-validated crypto <span class="sws-tag">New</span></h3>
               <p>Optional FIPS 140 builds for regulated workloads.</p>
             </div>
-            <div class="sws-feature sws-feature-new"><span class="sws-tag">New</span>
-              <h3>Unix Domain Sockets</h3>
+            <div class="sws-feature">
+              <h3>Unix Domain Sockets <span class="sws-tag">New</span></h3>
               <p>Listen on a UDS for fast, secure local proxying.</p>
             </div>
           </div>
-          <br />
-          <p>
-            <a class="sws-link-arrow" href="/v3/features/http1/">
-              See more features →
-            </a>
+          <p class="sws-section-more">
+            <a class="sws-link-arrow" href="/v3/features/http1/">See more features <span>→</span></a>
           </p>
         </div>
       </section>
 
       <!-- CONFIG -->
-      <section id="config" class="sws-section sws-alt">
+      <section id="config" class="sws-section">
         <div class="sws-container sws-two-col">
-          <div>
+          <div data-reveal>
             <p class="sws-kicker">Configuration</p>
             <h2>One file. Production-ready.</h2>
             <p class="sws-sub">
@@ -272,21 +361,12 @@ function fallbackCopy(text: string, onSuccess: () => void) {
               <li>One option each per feature set.</li>
               <li>Zero-config quickstart, point it at a folder and go.</li>
             </ul>
-            <a class="sws-link-arrow" href="/v3/configuration/file/">
-              See all options →
-            </a>
+            <a class="sws-link-arrow" href="/v3/configuration/file/">See all options <span>→</span></a>
           </div>
 
-          <figure class="sws-window">
-            <figcaption class="sws-window-bar">
-              <span class="sws-window-name">sws.toml</span>
-              <span class="sws-window-controls" aria-hidden="true">
-                <span class="sws-win-btn">—</span>
-                <span class="sws-win-btn">▢</span>
-                <span class="sws-win-btn sws-win-close">✕</span>
-              </span>
-            </figcaption>
-            <pre class="sws-code"><code><span class="sws-t-num">[general]</span>
+          <figure class="sws-window sws-ink" data-reveal>
+            <figcaption class="sws-window-bar">sws.toml</figcaption>
+            <pre class="sws-code" tabindex="0" role="region" aria-label="Example sws.toml configuration"><code><span class="sws-t-num">[general]</span>
 <span class="sws-t-comment"># Bind &amp; serve</span>
 <span class="sws-t-key">host</span> = <span class="sws-t-str">"0.0.0.0"</span>
 <span class="sws-t-key">port</span> = <span class="sws-t-num">80</span>
@@ -308,23 +388,19 @@ function fallbackCopy(text: string, onSuccess: () => void) {
       </section>
 
       <!-- PLATFORMS -->
-      <section class="sws-section">
+      <section class="sws-section sws-ruled">
         <div class="sws-container">
-          <header class="sws-head">
+          <header class="sws-head" data-reveal>
             <p class="sws-kicker">Runs anywhere</p>
             <h2>Pre-built for every platform you ship to</h2>
             <p class="sws-sub">Native binaries and Docker images for desktops, servers, mobile and the web.</p>
           </header>
 
-          <ul class="sws-pills" aria-label="Supported platforms">
-            <li>Linux</li>
-            <li>macOS</li>
-            <li>Windows</li>
-            <li>FreeBSD</li>
-            <li>NetBSD</li>
-            <li>Android</li>
-            <li>Docker</li>
-            <li>WebAssembly</li>
+          <ul class="sws-ruled-grid sws-platforms" aria-label="Supported platforms" data-reveal>
+            <li v-for="{ name, icon } in PLATFORMS" :key="icon">
+              <span class="sws-platform-icon" :style="{ '--icon': `url(/assets/${icon}.svg)` }" aria-hidden="true"></span>
+              {{ name }}
+            </li>
           </ul>
 
           <p class="sws-note">
@@ -336,18 +412,19 @@ function fallbackCopy(text: string, onSuccess: () => void) {
       </section>
 
       <!-- INSTALL -->
-      <section id="install" class="sws-section sws-alt">
+      <section id="install" class="sws-section sws-install sws-ink">
         <div class="sws-container">
-          <header class="sws-head sws-center">
+          <header class="sws-head sws-center" data-reveal>
             <p class="sws-kicker">Get started</p>
             <h2>Up and running in under a minute</h2>
             <p class="sws-sub">Install with one command in <b>Linux/BSD</b>, then point it at any folder of static
               files.</p>
           </header>
 
-          <div class="sws-install-line sws-install-no-space" role="group" aria-label="Quick install">
+          <div class="sws-install-line" data-reveal role="group" aria-label="Quick install">
             <pre
-              class="install-cmd sws-code"><span class="sws-t-cmd">curl</span> <span class="sws-t-dim">--proto</span> <span class="sws-t-str">'=https'</span> <span class="sws-t-dim">--tlsv1.2 -sSfL https://get.static-web-server.net</span> <span class="sws-t-num">|</span> <span class="sws-t-cmd">sh</span></pre>
+              class="install-cmd sws-code"
+              tabindex="0"><span class="sws-t-cmd">curl</span> <span class="sws-t-dim">--proto</span> <span class="sws-t-str">'=https'</span> <span class="sws-t-dim">--tlsv1.2 -sSfL https://get.static-web-server.net</span> <span class="sws-t-num">|</span> <span class="sws-t-cmd">sh</span></pre>
             <button class="sws-copy-btn" type="button" aria-label="Copy install command" @click="handleCopy">
               <svg class="sws-i-copy" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true">
                 <rect x="8" y="8" width="12" height="12" rx="2" fill="none" stroke="currentColor" stroke-width="1.8" />
@@ -361,21 +438,16 @@ function fallbackCopy(text: string, onSuccess: () => void) {
             </button>
           </div>
 
-          <div class="sws-head sws-center">
-            <p class="sws-sub">Or visit <a class="sws-link-arrow"
-                href="/v3/download-install/">
-                the installation page
-              </a> for other platforms and installation methods.
-            </p>
-          </div>
+          <p class="sws-install-note sws-center">Or visit <a class="sws-link" href="/v3/download-install/">the installation page</a>
+            for other platforms and installation methods.
+          </p>
 
-          <div class="sws-head sws-center">
-            <p class="sws-sub">If you use Docker, then try</p>
-          </div>
+          <p class="sws-install-prompt sws-center">If you use Docker, then try</p>
 
-          <div class="sws-install-line" role="group" aria-label="Quick install Docker">
+          <div class="sws-install-line" data-reveal role="group" aria-label="Quick install Docker">
             <pre
-              class="install-cmd sws-code"><span class="sws-t-cmd">docker</span> <span class="sws-t-dim">run -p</span> <span class="sws-t-num">8080</span>:<span class="sws-t-num">80</span> <span class="sws-t-dim">-v</span> <span class="sws-t-key">$PWD</span><span class="sws-t-dim">:/public ghcr.io/static-web-server/static-web-server:2</span></pre>
+              class="install-cmd sws-code"
+              tabindex="0"><span class="sws-t-cmd">docker</span> <span class="sws-t-dim">run -p</span> <span class="sws-t-num">8080</span>:<span class="sws-t-num">80</span> <span class="sws-t-dim">-v</span> <span class="sws-t-key">$PWD</span><span class="sws-t-dim">:/public ghcr.io/static-web-server/static-web-server:2</span></pre>
             <button class="sws-copy-btn" type="button" aria-label="Copy Docker command" @click="handleCopy">
               <svg class="sws-i-copy" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true">
                 <rect x="8" y="8" width="12" height="12" rx="2" fill="none" stroke="currentColor" stroke-width="1.8" />
@@ -389,6 +461,8 @@ function fallbackCopy(text: string, onSuccess: () => void) {
             </button>
           </div>
 
+          <span class="sws-sr-only" role="status" aria-live="polite">{{ copyStatus }}</span>
+
           <div class="sws-actions sws-center">
             <a class="sws-btn sws-btn-primary" href="/v3/">Read the docs</a>
             <a class="sws-btn sws-btn-ghost" href="/v3/download-install/">Download binaries</a>
@@ -401,8 +475,8 @@ function fallbackCopy(text: string, onSuccess: () => void) {
     <footer class="sws-footer">
       <div class="sws-container sws-footer-row">
         <a class="sws-brand" href="#top" aria-label="Static Web Server — home">
-          <img class="sws-logo sws-logo-dark" src="/assets/sws_white.svg" alt="" width="22" height="22" />
-          <img class="sws-logo sws-logo-light" src="/assets/sws.svg" alt="" width="22" height="22" />
+          <img class="sws-logo sws-logo-dark" src="/assets/sws_white.svg" alt="" width="24" height="24" />
+          <img class="sws-logo sws-logo-light" src="/assets/sws.svg" alt="" width="24" height="24" />
           <span>Static Web Server</span>
         </a>
 
@@ -428,7 +502,3 @@ function fallbackCopy(text: string, onSuccess: () => void) {
 
   </div>
 </template>
-
-<style scoped>
-  /*  */
-</style>

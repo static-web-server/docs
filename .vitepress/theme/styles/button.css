@@ -1,71 +1,95 @@
 /* Buttons */
+
 .sws-btn {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 8px;
-    padding: 11px 20px;
-    min-height: 42px;
-    border: 1px solid transparent;
-    border-radius: var(--sws-radius);
-    background: transparent;
-    color: var(--sws-text);
-    font: 600 0.94rem/1 var(--sws-font-sans);
-    cursor: pointer;
-    transition: background 0.15s, border-color 0.15s, color 0.15s;
-    text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 46px;
+  padding: 10px 20px;
+  border: 1px solid transparent;
+  border-radius: var(--sws-radius);
+  font: 500 0.9375rem/1.4 var(--sws-font-sans);
+  white-space: nowrap;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    background-color var(--sws-fast),
+    border-color var(--sws-fast),
+    color var(--sws-fast),
+    transform var(--sws-fast) var(--sws-ease);
+}
+
+.sws-btn:active {
+  transform: translateY(1px);
+}
+
+.sws-page a.sws-btn:focus-visible {
+  border-radius: var(--sws-radius);
 }
 
 .sws-btn-primary {
-    background: var(--sws-accent);
-    border-color: var(--sws-accent);
-    color: var(--sws-on-brand);
+  background: var(--sws-btn-primary-bg);
+  color: var(--sws-on-brand);
 }
 
 .sws-btn-primary:hover {
-    background: var(--sws-accent-hover);
-    border-color: var(--sws-accent-hover);
-    color: var(--sws-on-brand);
+  background: var(--sws-btn-primary-hover);
 }
 
 .sws-btn-ghost {
-    border-color: var(--sws-border);
-    color: var(--sws-text);
+  background: var(--sws-bg);
+  border-color: var(--sws-border);
+  color: var(--sws-text-strong);
 }
 
 .sws-btn-ghost:hover {
-    border-color: var(--sws-accent);
-    color: var(--sws-accent);
+  background: var(--sws-surface);
+  border-color: var(--sws-text-dim);
 }
 
-.sws-icon-btn {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    width: 38px;
-    height: 38px;
-    border: 1px solid var(--sws-border);
-    border-radius: var(--sws-radius);
-    background: var(--sws-surface);
-    color: var(--sws-text-muted);
-    cursor: pointer;
-    transition: color 0.15s, border-color 0.15s;
+.sws-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
 }
 
-.sws-icon-btn:hover {
-    color: var(--sws-accent);
-    border-color: var(--sws-accent);
+.sws-center.sws-actions {
+  justify-content: center;
 }
 
-.sws-page .sws-i-sun,
-.sws-page .sws-i-moon {
-    display: none;
+/* Text link with a nudging arrow */
+.sws-link-arrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4em;
+  min-height: 44px;
+  font-weight: 500;
+  color: var(--sws-accent);
+  transition: color var(--sws-fast);
 }
 
-.sws-page[data-theme="dark"] .sws-i-sun {
-    display: block;
+.sws-link-arrow:hover {
+  color: var(--sws-accent-hover);
 }
 
-.sws-page[data-theme="light"] .sws-i-moon {
-    display: block;
+.sws-link-arrow > span {
+  transition: transform 0.25s var(--sws-ease);
+}
+
+.sws-link-arrow:hover > span {
+  transform: translateX(4px);
+}
+
+.sws-link {
+  font-weight: 500;
+  color: var(--sws-accent);
+  text-decoration: underline !important;
+  text-decoration-color: var(--sws-accent-border) !important;
+  text-underline-offset: 3px;
+  transition: text-decoration-color var(--sws-fast);
+}
+
+.sws-link:hover {
+  text-decoration-color: currentColor !important;
 }

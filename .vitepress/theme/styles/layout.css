@@ -1,66 +1,124 @@
 /* Layout */
+
 .sws-container {
-    width: 100%;
-    /* max-width: var(--sws-maxw); */
-    max-width: calc(var(--vp-layout-max-width) - 64px);
-    margin-inline: auto;
-    padding-inline: 1.375rem;
+  width: 100%;
+  max-width: calc(var(--sws-content-w) + 64px);
+  margin-inline: auto;
+  padding-inline: 24px;
+}
+
+@media (min-width: 768px) {
+  .sws-container {
+    padding-inline: 32px;
+  }
 }
 
 .sws-section {
-    padding-block: clamp(56px, 8vw, 88px);
+  padding-block: clamp(4rem, 8vw, 7rem);
 }
 
 .sws-section.sws-alt {
-    background: var(--sws-surface);
-    border-block: 1px solid var(--sws-border-soft);
+  background: var(--sws-surface);
+  border-block: 1px solid var(--sws-border-soft);
 }
 
+/* Section that continues on the same ground: one hairline inside the measure.
+   Drawn as a background so the padding, and with it the anchor offset, stays
+   the same as in every other section. */
+.sws-section.sws-ruled {
+  background: linear-gradient(var(--sws-border-soft), var(--sws-border-soft)) top center /
+    min(var(--sws-content-w), 100% - 48px) 1px no-repeat;
+}
+
+@media (min-width: 768px) {
+  .sws-section.sws-ruled {
+    background-size: min(var(--sws-content-w), 100% - 64px) 1px;
+  }
+}
+
+/* Section header: title left, summary right */
 .sws-head {
-    max-width: 40rem;
-    margin-block-end: 2rem;
-}
-
-.sws-head.sws-center {
-    margin-inline: auto;
-    text-align: center;
+  margin-block-end: clamp(2rem, 4vw, 3.5rem);
 }
 
 .sws-kicker {
-    margin: 0 0 8px;
-    font-size: 0.78rem;
-    font-weight: 700;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    color: var(--sws-accent);
+  margin: 0 0 12px;
+  font-size: 0.9375rem;
+  font-weight: 500;
+  line-height: 1.5;
+  color: var(--sws-accent);
 }
 
-.sws-head h2 {
-    font-size: clamp(1.5rem, 2.8vw, 2rem);
-    font-weight: 700;
+.sws-section h2 {
+  font-size: clamp(1.75rem, 3.4vw, 2.5rem);
+  font-weight: 600;
+  line-height: 1.12;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
 }
 
 .sws-sub {
-    margin: 12px 0 0;
-    color: var(--sws-text-muted);
-    font-size: 1.02rem;
+  margin: 16px 0 0;
+  max-width: 34rem;
+  color: var(--sws-text-muted);
+  font-size: 1.0625rem;
+  line-height: 1.6;
+  text-wrap: pretty;
 }
 
-.sws-head.sws-center .sws-sub {
-    margin-inline: auto;
+.sws-sub b {
+  font-weight: 600;
+  color: var(--sws-text-strong);
 }
 
-.sws-grid {
+.sws-center {
+  text-align: center;
+}
+
+.sws-center .sws-sub {
+  margin-inline: auto;
+  text-wrap: balance;
+}
+
+@media (min-width: 960px) {
+  .sws-head:not(.sws-center) {
     display: grid;
-    gap: 16px;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    column-gap: 64px;
+    align-items: end;
+  }
+
+  .sws-head:not(.sws-center) .sws-kicker {
+    grid-column: 1 / -1;
+  }
+
+  .sws-head:not(.sws-center) .sws-sub {
+    margin: 0;
+    padding-block-end: 0.2rem;
+  }
 }
 
-.sws-grid-4 {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
+/* Ruled grid: hairlines between cells instead of a box around each one */
+.sws-ruled-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  background: var(--sws-border-soft);
+  border: 1px solid var(--sws-border-soft);
+  border-radius: var(--sws-radius-lg);
+  overflow: hidden;
 }
 
-.sws-grid>*,
-.sws-hero-grid>*,
-.sws-two-col>* {
-    min-width: 0;
+.sws-ruled-grid > * {
+  min-width: 0;
+  background: var(--sws-bg);
+}
+
+@media (max-width: 1023px) {
+  .sws-ruled-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 }

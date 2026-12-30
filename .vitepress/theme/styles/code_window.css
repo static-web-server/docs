@@ -1,117 +1,93 @@
-/* Code window */
+/* Terminal and file panels. Always paired with .sws-ink */
+
 .sws-window {
-    margin: 0;
-    background: var(--sws-code-bg);
-    border: 1px solid var(--sws-code-border);
-    border-radius: var(--sws-radius);
-    overflow: hidden;
+  margin: 0;
+  background: var(--sws-bg);
+  border: 1px solid var(--sws-border-soft);
+  border-radius: var(--sws-radius-lg);
+  box-shadow: var(--sws-shadow);
+  overflow: hidden;
+}
+
+html.dark .sws-window {
+  border-color: var(--sws-border);
 }
 
 .sws-window-bar {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 6px 12px;
-    background: var(--sws-win-header-bg);
-    border-bottom: 1px solid var(--sws-code-border);
-    user-select: none;
-}
-
-.sws-window-name {
-    font-family: var(--sws-font-sans);
-    font-size: 13px;
-    font-weight: 500;
-    color: var(--sws-text-muted);
-    opacity: 0.8;
-}
-
-.sws-window-controls {
-    display: flex;
-    gap: 4px;
-}
-
-.sws-win-btn {
-    background: transparent;
-    border: none;
-    color: var(--sws-text);
-    font-size: 11px;
-    width: 24px;
-    height: 24px;
-    border-radius: 50%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    cursor: pointer;
-    padding: 0;
-    line-height: 1;
-}
-
-.sws-win-btn:hover {
-    background: var(--sws-win-btn-hover);
-}
-
-.sws-win-btn.sws-win-close:hover {
-    background: var(--sws-win-btn-close-hover);
-    color: #fff;
+  padding: 12px 20px;
+  font: 500 0.8125rem/1.5 var(--sws-font-mono);
+  color: var(--sws-text-muted);
+  background: var(--sws-surface);
+  border-bottom: 1px solid var(--sws-border-soft);
 }
 
 .sws-code {
-    margin: 0;
-    padding: 0.5rem 0.74rem;
-    color: var(--sws-code-fg);
-    font-size: 0.875rem;
-    line-height: 1.7;
-    overflow-x: auto;
-    tab-size: 2;
-    background: transparent;
-    border: none;
-    border-radius: 0;
+  margin: 0;
+  padding: 20px;
+  color: var(--sws-text);
+  font-size: 0.84375rem;
+  line-height: 1.75;
+  overflow-x: auto;
+  tab-size: 2;
+  scrollbar-width: thin;
+  scrollbar-color: var(--sws-border) transparent;
+}
+
+/* Log output wraps at the panel edge like a real terminal, so no line is cut off */
+.sws-terminal {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.sws-log {
+  display: block;
+  margin-block-start: 0.7em;
+  font-size: 0.9259em;
+  line-height: 1.65;
+  word-break: break-all;
+  color: var(--sws-text-dim);
 }
 
 /* Syntax tokens */
-.sws-t-comment {
-    color: var(--sws-syn-comment);
-}
-
-.sws-t-key {
-    color: var(--sws-syn-key);
-}
-
-.sws-t-str {
-    color: var(--sws-syn-str);
-}
-
-.sws-t-num {
-    color: var(--sws-syn-num);
-}
-
-.sws-t-bool {
-    color: var(--sws-syn-bool);
-}
-
-.sws-t-cmd {
-    color: var(--sws-syn-cmd);
-    font-weight: 600;
-}
-
-.sws-t-flag {
-    color: var(--sws-syn-flag);
-}
-
-.sws-t-url {
-    color: var(--sws-syn-url);
-    text-decoration: underline;
-    text-underline-offset: 2px;
+.sws-t-comment,
+.sws-t-dim {
+  color: var(--sws-syn-comment);
 }
 
 .sws-t-prompt {
-    color: var(--sws-text-dim);
+  color: var(--sws-syn-comment);
+  user-select: none;
+}
+
+.sws-t-key {
+  color: var(--sws-syn-key);
+}
+
+.sws-t-str {
+  color: var(--sws-syn-str);
+}
+
+.sws-t-num {
+  color: var(--sws-syn-num);
+}
+
+.sws-t-bool {
+  color: var(--sws-syn-bool);
+}
+
+.sws-t-flag {
+  color: var(--sws-text-muted);
+}
+
+.sws-t-cmd,
+.sws-t-strong {
+  color: var(--sws-text-strong);
+}
+
+.sws-t-cmd {
+  font-weight: 600;
 }
 
 .sws-t-ok {
-    color: var(--sws-ok);
-}
-
-.sws-t-dim {
-    color: var(--sws-text-dim);
+  color: var(--sws-ok);
 }

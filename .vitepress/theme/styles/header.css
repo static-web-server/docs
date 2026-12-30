@@ -1,50 +1,160 @@
-/* Header */
-.sws-header {
-    position: sticky;
-    top: 0;
-    z-index: 30;
+/* Site header (VitePress nav bar), shared by the home page and the docs */
+
+.Layout .VPNav .VPNavBar,
+.Layout .VPNav .VPNavBar.has-sidebar {
+  background-color: color-mix(in srgb, var(--sws-bg) 88%, transparent);
+  -webkit-backdrop-filter: saturate(1.6) blur(12px);
+  backdrop-filter: saturate(1.6) blur(12px);
+}
+
+.Layout .VPNav .VPNavBar.screen-open {
+  background-color: var(--sws-bg);
+  border-bottom: 0;
+}
+
+.Layout .VPNav .VPNavBar .content .content-body {
+  background-color: transparent;
+}
+
+/* One continuous rule under the whole bar */
+.Layout .VPNavBar .divider,
+.Layout .VPNavBar.has-sidebar .divider {
+  padding-left: 0;
+}
+
+.Layout .VPNavBar .divider .divider-line {
+  background-color: var(--sws-border-soft);
+}
+
+/* The rule belongs to the bar's 64px, so nothing below shifts by 1px */
+.Layout .VPNavBar .divider {
+  margin-top: -1px;
+}
+
+.Layout .VPNav .VPNavBar .VPNavBarTitle .title {
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  border-bottom: 0;
+}
+
+.Layout .VPNavBarTitle .title .logo {
+  margin-right: 10px;
+}
+
+.Layout .VPNavBarMenuLink {
+  color: var(--sws-text-muted);
+  transition: color var(--sws-fast);
+}
+
+.Layout .VPNavBarMenuLink:hover {
+  color: var(--sws-text-strong);
+}
+
+.Layout .VPNavBarMenuLink.active {
+  color: var(--sws-accent);
+}
+
+/* Section links on the home page */
+.home-nav-items {
+  display: flex;
+  align-items: center;
+  margin-inline: 24px auto;
+}
+
+.home-nav-items a {
+  position: relative;
+  padding-inline: 12px;
+  font-size: 0.875rem;
+  font-weight: 500;
+  line-height: var(--vp-nav-height);
+  color: var(--sws-text-muted);
+  white-space: nowrap;
+  transition: color var(--sws-fast);
+}
+
+.home-nav-items a:hover,
+.home-nav-items a[aria-current] {
+  color: var(--sws-text-strong);
+}
+
+.home-nav-items a::after {
+  content: "";
+  position: absolute;
+  inset: auto 12px 0;
+  height: 2px;
+  background: var(--sws-accent);
+  transform: scaleX(0);
+  transition: transform 0.3s var(--sws-ease);
+}
+
+.home-nav-items a[aria-current]::after {
+  transform: scaleX(1);
+}
+
+@media (max-width: 959px) {
+  .VPNavBar .home-nav-items {
+    display: none;
+  }
+}
+
+/* Same links inside the mobile menu */
+.home-screen-items a {
+  display: block;
+  padding-block: 12px 11px;
+  border-bottom: 1px solid var(--sws-border-soft);
+  font-size: 0.875rem;
+  font-weight: 500;
+  line-height: 24px;
+  color: var(--sws-text-strong);
+}
+
+/* Search */
+.Layout .VPNavBarSearch {
+  flex-grow: 0;
+  padding-inline: 0 12px;
+}
+
+@media (min-width: 768px) {
+  .Layout .VPNavBarSearch .VPNavBarSearchButton {
+    min-width: 176px;
+    height: 36px;
+    padding: 0 6px 0 12px;
+    background-color: var(--sws-surface);
+    border: 1px solid var(--sws-border-soft);
+    border-radius: var(--sws-radius);
+    transition: border-color var(--sws-fast);
+  }
+
+  .Layout .VPNavBarSearch .VPNavBarSearchButton:hover {
+    border-color: var(--sws-border);
+  }
+
+  .Layout .VPNavBarSearchButton .keys {
+    margin-left: auto;
+    padding: 4px 6px;
     background: var(--sws-bg);
+    border-color: var(--sws-border-soft);
+    border-radius: var(--sws-radius-sm);
+  }
 }
 
-.sws-header-row {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    height: 4rem;
-    gap: 1rem;
+.VPNav :is(a, button):focus-visible,
+.VPLocalNav button:focus-visible,
+.VPSidebar :is(a, [tabindex]):focus-visible {
+  outline: 2px solid var(--sws-accent);
+  outline-offset: -2px;
+  border-radius: var(--sws-radius);
 }
 
-.sws-brand {
-    display: inline-flex;
-    align-items: center;
-    gap: 10px;
-    font-weight: 700;
-    color: var(--sws-text-strong);
-    letter-spacing: -0.01em;
+.VPNavBar .VPSwitch:focus-visible {
+  outline-offset: 2px;
+  border-radius: 11px;
 }
 
-.sws-logo {
-    width: 30px;
-    height: 30px;
-}
-
-.sws-page .sws-logo-dark,
-.sws-page .sws-logo-light {
-    display: none;
-}
-
-/* Dark logo: html.dark (pre-hydration) or explicit data-theme="dark" */
-html.dark .sws-page .sws-logo-dark,
-.sws-page[data-theme="dark"] .sws-logo-dark {
-    display: block;
-}
-
-/* Light logo: default (no html.dark, no data-theme) or explicit data-theme="light" */
-.sws-page:not([data-theme="dark"]) .sws-logo-light {
-    display: block;
-}
-
-/* When html.dark is active pre-hydration, hide light logo */
-html.dark .sws-page:not([data-theme="light"]) .sws-logo-light {
-    display: none;
+/* Finger-sized targets in the bar */
+@media (max-width: 767px) {
+  .Layout .VPNavBar :is(.VPNavBarSearchButton, .VPNavBarHamburger) {
+    min-width: 44px;
+    justify-content: center;
+  }
 }

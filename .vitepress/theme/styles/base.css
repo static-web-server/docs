@@ -1,11 +1,43 @@
-/* Base */
-.sws-page *,
-.sws-page *::before,
-.sws-page *::after {
-    box-sizing: border-box;
-}
+/* Base: document-wide defaults */
 
 html {
-    scroll-behavior: smooth;
-    scroll-padding-block-start: 4.5rem;
+  scroll-behavior: smooth;
+  scroll-padding-block-start: calc(var(--vp-nav-height) + 1.5rem);
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+/* CLI flags must read literally: no "--" or "=>" ligatures */
+code,
+pre,
+kbd,
+samp {
+  font-variant-ligatures: none;
+}
+
+.sws-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0s !important;
+    transition-duration: 0.01ms !important;
+    transition-delay: 0s !important;
+  }
 }
