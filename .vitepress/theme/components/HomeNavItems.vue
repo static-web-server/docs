@@ -11,6 +11,7 @@ const ITEMS = [
   { id: 'why', text: 'Why SWS' },
   { id: 'features', text: 'Features' },
   { id: 'config', text: 'Configure' },
+  { id: 'benchmarks', text: 'Benchmarks' },
   { id: 'install', text: 'Install' },
 ]
 

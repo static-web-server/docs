@@ -20,7 +20,7 @@ health = true
 ```
 
 > [!WARNING] `/health` was removed in v3
-> SWS v2 served a single `/health` endpoint. SWS v3 serves `/livez` and `/readyz` instead, and requests to `/health` go to the static file handler like any other path. See the [migration guide](../migration-guide.md#_10-health-endpoint-replaced-by-livez-and-readyz).
+> SWS v2 served a single `/health` endpoint. SWS v3 serves `/livez` and `/readyz` instead, and requests to `/health` go to the static file handler like any other path. See the [migration guide](../migration-guide.md#_9-health-endpoint-replaced-by-livez-and-readyz).
 
 ## Behavior
 

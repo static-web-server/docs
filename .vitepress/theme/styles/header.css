@@ -91,6 +91,30 @@
   transform: scaleX(1);
 }
 
+@media (max-width: 1099px) {
+  .VPNavBar .home-nav-items {
+    margin-inline-start: 12px;
+  }
+
+  /* The section links need the room */
+  .Layout .VPNavBar:has(.home-nav-items) .VPNavBarSearchButton {
+    min-width: 0;
+    padding-inline: 12px;
+  }
+
+  .Layout .VPNavBar:has(.home-nav-items) .VPNavBarSearchButton .keys {
+    display: none;
+  }
+
+  .VPNavBar .home-nav-items a {
+    padding-inline: 8px;
+  }
+
+  .VPNavBar .home-nav-items a::after {
+    inset-inline: 8px;
+  }
+}
+
 @media (max-width: 959px) {
   .VPNavBar .home-nav-items {
     display: none;

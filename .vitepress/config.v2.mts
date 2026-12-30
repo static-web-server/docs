@@ -68,7 +68,6 @@ export const v2: DefaultTheme.Config = {
           { text: 'Virtual Hosting', link: '/v2/features/virtual-hosting' },
           { text: 'Multiple Index Files', link: '/v2/features/multiple-index-files' },
           { text: 'Maintenance Mode', link: '/v2/features/maintenance-mode' },
-          { text: 'WebAssembly', link: '/v2/features/webassembly' },
           { text: 'Man Pages and Shell Completions', link: '/v2/features/man-pages-completions' },
           { text: 'Markdown Content Negotiation', link: '/v2/features/markdown-content-negotiation' },
           { text: 'Default Charset for Text Responses', link: '/v2/features/text-charset' },

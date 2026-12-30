@@ -8,7 +8,6 @@ These resources provide insights, tutorials and real-world applications using SW
 Projects that utilize Static Web Server as part of their infrastructure or development workflow.
 
 - [Solar Hosting on Raspberry Pi](https://scott.ee/project/solar-hosting-raspberry-pi/)
-- [Wasmer: Announcing WASIX and showcasing SWS](https://wasmer.io/posts/announcing-wasix)
 - [Wasmer: Announcing WinterJS 1.0, which allows serving static assets with SWS](https://wasmer.io/posts/winterjs-v1)
 - [Interactive Server Playgrounds - SWS](https://tech-playground.com/playgrounds/static-web-server/)
 

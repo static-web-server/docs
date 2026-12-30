@@ -58,29 +58,7 @@
   justify-content: center;
 }
 
-/* Text link with a nudging arrow */
-.sws-link-arrow {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.4em;
-  min-height: 44px;
-  font-weight: 500;
-  color: var(--sws-accent);
-  transition: color var(--sws-fast);
-}
-
-.sws-link-arrow:hover {
-  color: var(--sws-accent-hover);
-}
-
-.sws-link-arrow > span {
-  transition: transform 0.25s var(--sws-ease);
-}
-
-.sws-link-arrow:hover > span {
-  transform: translateX(4px);
-}
-
+/* Text link */
 .sws-link {
   font-weight: 500;
   color: var(--sws-accent);

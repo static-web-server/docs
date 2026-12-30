@@ -25,7 +25,7 @@
   max-width: 100%;
 }
 
-.sws-page a {
+:where(.sws-page a) {
   text-decoration: none;
 }
 
@@ -38,7 +38,7 @@
   font-family: var(--sws-font-mono);
 }
 
-.sws-page :is(.sws-feature, .sws-note) code {
+.sws-page :is(.sws-defaults, .sws-note) code {
   padding: 0.1em 0.35em;
   font-size: 0.875em;
   color: var(--sws-text-strong);
@@ -51,7 +51,7 @@
   color: var(--sws-on-brand);
 }
 
-.sws-page :where(a, button, pre[tabindex]):focus-visible {
+.sws-page :where(a, button, summary, [tabindex]):focus-visible {
   outline: 2px solid var(--sws-accent);
   outline-offset: 3px;
   border-radius: var(--sws-radius-sm);
@@ -60,6 +60,17 @@
 /* Panels clip their overflow, so the ring goes inside */
 .sws-page pre[tabindex]:focus-visible {
   outline-offset: -2px;
+}
+
+.sws-icon {
+  flex: none;
+  width: 22px;
+  height: 22px;
+  fill: none;
+  stroke: var(--sws-accent);
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
 }
 
 /* Reveal on scroll. Home.vue sets "wait" only on elements still below the

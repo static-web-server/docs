@@ -13,7 +13,7 @@ html.dark .sws-install {
   display: flex;
   align-items: center;
   gap: 8px;
-  max-width: 864px;
+  max-width: 1040px;
   margin-inline: auto;
   padding: 7px;
   background: var(--sws-surface);
@@ -31,23 +31,26 @@ html.dark .sws-install {
   flex: 1;
   min-width: 0;
   padding: 10px 12px;
-  white-space: nowrap;
-}
-
-.sws-install-note {
-  margin: 16px 0 40px;
-  color: var(--sws-text-muted);
-  line-height: 1.75;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
 }
 
 .sws-install-prompt {
-  margin: 0 0 14px;
-  font-weight: 500;
-  color: var(--sws-text-strong);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 4px 10px;
+  margin: 0 0 16px;
+  color: var(--sws-text-muted);
+}
+
+.sws-install-line + .sws-install-prompt {
+  margin-block-start: 48px;
 }
 
 .sws-install .sws-actions {
-  margin-block-start: 48px;
+  margin-block-start: 64px;
 }
 
 .sws-copy-btn {
@@ -110,8 +113,6 @@ html.dark .sws-install {
 
   .sws-install-line .sws-code {
     text-align: left;
-    white-space: pre-wrap;
-    overflow-wrap: anywhere;
   }
 }
 

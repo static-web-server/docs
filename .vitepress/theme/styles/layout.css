@@ -14,11 +14,14 @@
 }
 
 .sws-section {
-  padding-block: clamp(4rem, 8vw, 7rem);
+  --sws-section-space: clamp(4.5rem, 10vw, 9rem);
+  padding-block: var(--sws-section-space);
+  /* An anchor link lands closer to the heading than the section's edge */
+  scroll-margin-block-start: calc(var(--sws-section-space) * -0.5);
 }
 
 .sws-section.sws-alt {
-  background: var(--sws-surface);
+  background: color-mix(in srgb, var(--sws-text-dim) 6%, transparent);
   border-block: 1px solid var(--sws-border-soft);
 }
 
@@ -38,15 +41,7 @@
 
 /* Section header: title left, summary right */
 .sws-head {
-  margin-block-end: clamp(2rem, 4vw, 3.5rem);
-}
-
-.sws-kicker {
-  margin: 0 0 12px;
-  font-size: 0.9375rem;
-  font-weight: 500;
-  line-height: 1.5;
-  color: var(--sws-accent);
+  margin-block-end: clamp(2.25rem, 5vw, 4rem);
 }
 
 .sws-section h2 {
@@ -86,10 +81,6 @@
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
     column-gap: 64px;
     align-items: end;
-  }
-
-  .sws-head:not(.sws-center) .sws-kicker {
-    grid-column: 1 / -1;
   }
 
   .sws-head:not(.sws-center) .sws-sub {

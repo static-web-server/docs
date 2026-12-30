@@ -115,13 +115,7 @@ The `text-charset` key in `[general]` is now a **boolean** rather than a string.
 
 **Action:** Replace `text-charset = "utf-8"` with `text-charset = true` in your TOML config file.
 
-### 9. WebAssembly is not supported yet
-
-The v2 supports running SWS as a WASM/WASI binary (via Wasmer). However, v3 still does not support it yet.
-
-**Action:** For now, if you run SWS on WASM/WASI, stay on v2 or migrate to a native binary (Linux, macOS, Windows).
-
-### 10. Health endpoint replaced by `/livez` and `/readyz`
+### 9. Health endpoint replaced by `/livez` and `/readyz`
 
 |                 | v2         | v3                     |
 | --------------- | ---------- | ---------------------- |
@@ -135,13 +129,13 @@ v3 no longer serves `/health`. With `--health` enabled, requests to `/health` go
 
 See the [Health endpoint](./features/health-endpoint.md) page for more details.
 
-### 11. Idle connections are now closed
+### 10. Idle connections are now closed
 
 v2 kept idle connections open until the client closed them. v3 closes connections with no reads or writes for `30` seconds. See [Idle Connection Timeout](./features/idle-timeout.md).
 
 **Action:** Usually none. Use `--idle-timeout` to change the timeout, or `0` to disable it.
 
-### 12. Proxy headers are trusted only from listed proxies
+### 11. Proxy headers are trusted only from listed proxies
 
 |                           | v2             | v3            |
 | ------------------------- | -------------- | ------------- |
@@ -151,37 +145,37 @@ v2 logged `X-Forwarded-For` from any client when `--trusted-proxies` was empty, 
 
 **Action:** If you use `--log-x-real-ip`, `--log-forwarded-for` or those [access log tokens](./features/logging.md#access-log-format), set `--trusted-proxies` to your proxy IPs.
 
-### 13. Request header size is limited
+### 12. Request header size is limited
 
 v3 rejects requests whose headers exceed `16384` bytes (16 KiB) with `431 Request Header Fields Too Large`. See [Maximum Request Header Size](./features/max-header-size.md).
 
 **Action:** Usually none. Raise `--max-header-size` if clients send large headers (e.g. big cookies).
 
-### 14. Shorter `Cache-Control` for HTML
+### 13. Shorter `Cache-Control` for HTML
 
 v2 used a one-day `max-age` for HTML and other unlisted file types. v3 uses `no-cache` for them, keeps one year for immutable static assets, and uses `no-cache` for error responses. See [Cache-Control Headers](./features/cache-control-headers.md).
 
 **Action:** Usually none. Use [custom headers](./features/custom-http-headers.md) to set a different policy.
 
-### 15. Fallback page keeps `404` for missing assets
+### 14. Fallback page keeps `404` for missing assets
 
 With `--page-fallback`, requests for missing assets (e.g. `/favicon.ico` or a script) now get `404` instead of the fallback page. Page navigations still get the fallback page. See [Fallback Page](./features/error-pages.md#fallback-page-for-use-with-client-routers).
 
 **Action:** None for client-side routers.
 
-### 16. The default host `::` also binds IPv4 on every OS
+### 15. The default host `::` also binds IPv4 on every OS
 
 v3 binds the default `--host ::` as a dual-stack socket, so it accepts IPv4 too on Windows, FreeBSD and Linux with `net.ipv6.bindv6only=1`, where v2 listened on IPv6 only. It then also reserves the port for IPv4.
 
 **Action:** If another service listens on `0.0.0.0` at the same port, SWS now fails with "address in use": change one of the ports, or add `--ipv6-only` to keep `::` IPv6-only as in v2. See [IPv6-Only Host](./features/ipv6-only.md).
 
-### 17. URL rewrites no longer redirect
+### 16. URL rewrites no longer redirect
 
 v3 removes the `redirect` key of `[[advanced.rewrites]]` and fails to start when a rule sets it.
 
 **Action:** Move such rules to `[[advanced.redirects]]` and set `kind` to `301` or `302`. See [URL Redirects](./features/url-redirects.md).
 
-### 18. Stricter rule sources and destinations
+### 17. Stricter rule sources and destinations
 
 Redirect, rewrite and custom header sources match the request path as it is served: decoded, without empty or `.` segments. SWS also validates rules at startup instead of answering `500` per request. See [path matching](./features/url-redirects.md#path-matching).
 
@@ -193,19 +187,19 @@ Redirect, rewrite and custom header sources match the request path as it is serv
 
 **Action:** Fix the rules SWS reports at startup, percent-encode destinations, and write sources as the served path.
 
-### 19. A file requested as a directory answers `404`
+### 18. A file requested as a directory answers `404`
 
 Earlier versions served `app.js` for `/app.js/`. v3 answers `404 Not Found`.
 
 **Action:** Usually none. Fix links that add a trailing slash to a file.
 
-### 20. The fallback page must be inside the root
+### 19. The fallback page must be inside the root
 
 v2 read `--page-fallback` from any path. v3 fails to start when the page resolves outside the root directory, after following `..` and symlinks. See [Fallback Page](./features/error-pages.md#fallback-page-for-use-with-client-routers).
 
 **Action:** Move the fallback page into the root directory.
 
-### 21. Directory listings skip entries matched by URL rules
+### 20. Directory listings skip entries matched by URL rules
 
 v2 listed every entry of a directory. v3 leaves out entries whose URL matches a redirect or rewrite source for the request host. See [Directory Listing](./features/directory-listing.md#entries-matched-by-url-rules).
 
@@ -221,16 +215,15 @@ v2 listed every entry of a directory. v3 leaves out entries whose URL matches a 
 6. **Security headers:** Remove explicit `--security-headers true`. Add `--security-headers false` to opt out.
 7. **Logging:** Add `--log-format pretty` if you prefer old-style human-readable logs.
 8. **TOML `text-charset`:** Change `"utf-8"` string to `true` boolean.
-9. **WebAssembly:** Migrate to a native binary — Wasm is no longer supported.
-10. **Health endpoint:** Replace `/health` with `/livez` (liveness) and `/readyz` (readiness) in probes and checks.
-11. **Idle timeout:** No action needed (now on by default, `30` seconds). Add `--idle-timeout 0` to turn off.
-12. **Trusted proxies:** Set `--trusted-proxies` if you log `X-Real-IP` or `X-Forwarded-For`.
-13. **Header size:** Raise `--max-header-size` if clients send headers over 16 KiB.
-14. **Cache-Control:** No action needed. HTML now gets `no-cache`.
-15. **Fallback page:** No action needed. Missing assets keep their `404`.
-16. **Dual-stack:** Make sure no other service uses the same port on `0.0.0.0`, or add `--ipv6-only`.
-17. **Rewrites:** Move rewrites with `redirect` to `[[advanced.redirects]]` with `kind`.
-18. **URL rules:** Fix the redirect, rewrite and header rules SWS reports at startup.
-19. **Trailing slash on files:** No action needed. `/file/` answers `404`.
-20. **Fallback page:** Keep the `--page-fallback` file inside the root directory.
-21. **Directory listing:** No action needed. Entries matched by redirect or rewrite rules are not listed.
+9. **Health endpoint:** Replace `/health` with `/livez` (liveness) and `/readyz` (readiness) in probes and checks.
+10. **Idle timeout:** No action needed (now on by default, `30` seconds). Add `--idle-timeout 0` to turn off.
+11. **Trusted proxies:** Set `--trusted-proxies` if you log `X-Real-IP` or `X-Forwarded-For`.
+12. **Header size:** Raise `--max-header-size` if clients send headers over 16 KiB.
+13. **Cache-Control:** No action needed. HTML now gets `no-cache`.
+14. **Fallback page:** No action needed. Missing assets keep their `404`.
+15. **Dual-stack:** Make sure no other service uses the same port on `0.0.0.0`, or add `--ipv6-only`.
+16. **Rewrites:** Move rewrites with `redirect` to `[[advanced.redirects]]` with `kind`.
+17. **URL rules:** Fix the redirect, rewrite and header rules SWS reports at startup.
+18. **Trailing slash on files:** No action needed. `/file/` answers `404`.
+19. **Fallback page:** Keep the `--page-fallback` file inside the root directory.
+20. **Directory listing:** No action needed. Entries matched by redirect or rewrite rules are not listed.
